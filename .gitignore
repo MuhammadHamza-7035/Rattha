@@ -44,8 +44,20 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# Firebase config (added by the user, never committed)
+android/app/google-services.json
+
+# Graphify knowledge graph output (regenerate with `graphify update .`)
+/graphify-out/
+
+# Drift generated code (*.g.dart) IS committed on purpose — do not ignore it.
+
 # Widget Preview related
 .widget_preview/
 
 .agents
 skills-lock.json
+AGENTS.md
+design
+docs
+reference

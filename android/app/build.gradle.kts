@@ -6,10 +6,14 @@ plugins {
 
 android {
     namespace = "com.example.rattha"
-    compileSdk = flutter.compileSdkVersion
+    // Some current plugin releases (androidx.core 1.19.x) require compiling
+    // against API 37. The SDK platform is installed locally.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // flutter_local_notifications needs the java.time backport on older APIs.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -36,6 +40,10 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 kotlin {

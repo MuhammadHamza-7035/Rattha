@@ -1,0 +1,105 @@
+{
+  "@@locale": "en",
+  "appName": "Rattha",
+  "@appName": {
+    "description": "The application name shown in the UI and launcher."
+  },
+  "tagline": "Learn fast. Remember forever.",
+  "@tagline": {
+    "description": "Marketing tagline shown on onboarding and auth screens."
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Theme option that follows the device light/dark setting."
+  },
+  "themePaper": "Paper",
+  "@themePaper": {
+    "description": "Warm Paper light surface theme."
+  },
+  "themeSlate": "Slate",
+  "@themeSlate": {
+    "description": "Matcha Slate dark surface theme."
+  },
+  "themeSepia": "Sepia",
+  "@themeSepia": {
+    "description": "Sepia Ink reading surface theme."
+  },
+  "ratingAgain": "Again",
+  "@ratingAgain": {
+    "description": "FSRS rating button label: repeat soon."
+  },
+  "ratingHard": "Hard",
+  "@ratingHard": {
+    "description": "FSRS rating button label: difficult."
+  },
+  "ratingGood": "Good",
+  "@ratingGood": {
+    "description": "FSRS rating button label: normal recall."
+  },
+  "ratingEasy": "Easy",
+  "@ratingEasy": {
+    "description": "FSRS rating button label: easy recall."
+  },
+  "welcomeBadge": "SPACED REPETITION",
+  "@welcomeBadge": {
+    "description": "Amber pill above the welcome title."
+  },
+  "welcomeTitle": "Turn notes into lasting memory.",
+  "@welcomeTitle": {
+    "description": "Welcome screen headline."
+  },
+  "welcomeSubtitle": "Import Markdown decks, study completely offline, and keep your daily streak alive.",
+  "@welcomeSubtitle": {
+    "description": "Welcome screen supporting text."
+  },
+  "continueWithGoogle": "Continue with Google",
+  "@continueWithGoogle": {
+    "description": "Google sign-in button on the welcome screen."
+  },
+  "continueWithEmail": "Continue with Email",
+  "@continueWithEmail": {
+    "description": "Email sign-in button on the welcome screen."
+  },
+  "skipForNow": "Skip for now (Guest mode)",
+  "@skipForNow": {
+    "description": "Text button that enters guest mode without an account."
+  },
+  "comingSoon": "Coming soon",
+  "@comingSoon": {
+    "description": "Snack bar shown for features wired in a later milestone."
+  },
+  "notificationTitle": "Keep your streak alive",
+  "@notificationTitle": {
+    "description": "Headline of the notification-permission screen."
+  },
+  "notificationBody": "A gentle {time} nudge when cards are due—never spammy, and customizable anytime.",
+  "@notificationBody": {
+    "description": "Explains the daily reminder before the system prompt.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "8:00 PM"
+      }
+    }
+  },
+  "enableReminders": "Enable reminders",
+  "@enableReminders": {
+    "description": "Requests the Android notification permission."
+  },
+  "notNow": "Not now",
+  "@notNow": {
+    "description": "Skips the notification permission prompt."
+  },
+  "tabHome": "Home",
+  "@tabHome": {
+    "description": "Bottom navigation label for the Home tab."
+  },
+  "tabLeaderboard": "Leaderboard",
+  "@tabLeaderboard": {
+    "description": "Bottom navigation label for the Leaderboard tab."
+  },
+  "tabProfile": "Profile",
+  "@tabProfile": {
+    "description": "Bottom navigation label for the Profile tab."
+  }
+}
