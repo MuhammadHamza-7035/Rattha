@@ -101,5 +101,523 @@
   "tabProfile": "Profile",
   "@tabProfile": {
     "description": "Bottom navigation label for the Profile tab."
+  },
+  "homeGreetingMorning": "Good morning",
+  "@homeGreetingMorning": {
+    "description": "Home greeting before noon."
+  },
+  "homeGreetingAfternoon": "Good afternoon",
+  "@homeGreetingAfternoon": {
+    "description": "Home greeting between noon and 17:00."
+  },
+  "homeGreetingEvening": "Good evening",
+  "@homeGreetingEvening": {
+    "description": "Home greeting after 17:00."
+  },
+  "homeGreetingPlaceholderName": "Hi there",
+  "@homeGreetingPlaceholderName": {
+    "description": "Shown instead of a name for guests or when no profile name exists yet."
+  },
+  "homeLevelPill": "Lvl {level}",
+  "@homeLevelPill": {
+    "description": "Level pill next to the name on Home.",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "homeXpOfLevel": "{xp} / {target} XP",
+  "@homeXpOfLevel": {
+    "description": "XP earned inside the current level, both numbers already formatted.",
+    "placeholders": {
+      "xp": {
+        "type": "String",
+        "example": "1,640"
+      },
+      "target": {
+        "type": "String",
+        "example": "2,000"
+      }
+    }
+  },
+  "homeXpToNextLevel": "{remaining} to Lvl {nextLevel}",
+  "@homeXpToNextLevel": {
+    "description": "XP still needed before the next level.",
+    "placeholders": {
+      "remaining": {
+        "type": "int",
+        "example": "360"
+      },
+      "nextLevel": {
+        "type": "int",
+        "example": "13"
+      }
+    }
+  },
+  "homeDailyLabel": "Daily",
+  "@homeDailyLabel": {
+    "description": "Small eyebrow above the daily goal ring."
+  },
+  "homeGoalLabel": "Goal",
+  "@homeGoalLabel": {
+    "description": "Label of the daily goal ring."
+  },
+  "homeGuestTitle": "Guest mode",
+  "@homeGuestTitle": {
+    "description": "Headline of the guest banner that replaces the XP card."
+  },
+  "homeGuestBody": "Sign in to unlock XP & leaderboards",
+  "@homeGuestBody": {
+    "description": "Explains what signing in unlocks."
+  },
+  "homeGuestSignIn": "Sign in",
+  "@homeGuestSignIn": {
+    "description": "Opens the welcome screen from the guest banner."
+  },
+  "homeStudyAllDue": "Study all due ({count})",
+  "@homeStudyAllDue": {
+    "description": "Primary action of the Home tab with the total due count.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "homeYourDecks": "Your Decks",
+  "@homeYourDecks": {
+    "description": "Header above the deck tree on Home."
+  },
+  "homeCountsLegend": "Due · New · Learn",
+  "@homeCountsLegend": {
+    "description": "Legend for the three pills on every deck row."
+  },
+  "homeDuePill": "Due",
+  "@homeDuePill": {
+    "description": "Spoken prefix of the due-count pill."
+  },
+  "homeNewPill": "New",
+  "@homeNewPill": {
+    "description": "Accessibility label for the new-count pill."
+  },
+  "homeLearningPill": "Learning",
+  "@homeLearningPill": {
+    "description": "Accessibility label for the learning-count pill."
+  },
+  "homeExpandDeck": "Expand deck",
+  "@homeExpandDeck": {
+    "description": "Accessibility label of the collapsed deck chevron."
+  },
+  "homeCollapseDeck": "Collapse deck",
+  "@homeCollapseDeck": {
+    "description": "Accessibility label of the expanded deck chevron."
+  },
+  "homeEmptyTitle": "No decks yet!",
+  "@homeEmptyTitle": {
+    "description": "First-run empty state headline on Home."
+  },
+  "homeEmptyBody": "Paste AI-generated Q&A notes or import a .md file to build your first deck in seconds.",
+  "@homeEmptyBody": {
+    "description": "First-run empty state supporting text."
+  },
+  "homeImportFirstDeck": "Import your first Markdown deck",
+  "@homeImportFirstDeck": {
+    "description": "Call to action of the first-run empty state."
+  },
+  "homeImportTooltip": "Import Markdown",
+  "@homeImportTooltip": {
+    "description": "Tooltip of the import floating action button on Home."
+  },
+  "importTitle": "Import Cards",
+  "@importTitle": {
+    "description": "Screen 08 title of the import flow."
+  },
+  "importMagicTitle": "✨ Magic Markdown Import",
+  "@importMagicTitle": {
+    "description": "Headline of the highlighted card on screen 08."
+  },
+  "importMagicBody": "Copy our prompt, feed it to any AI with your lecture notes, and bring the Markdown back here.",
+  "@importMagicBody": {
+    "description": "Explains the AI-assisted Markdown import on screen 08."
+  },
+  "importCopyPrompt": "Copy Prompt",
+  "@importCopyPrompt": {
+    "description": "Copies the AI prompt for the Markdown format to the clipboard."
+  },
+  "importPromptCopied": "Prompt copied to clipboard",
+  "@importPromptCopied": {
+    "description": "Confirmation snack bar after copying the AI prompt."
+  },
+  "importStep1": "Copy the Rattha AI prompt",
+  "@importStep1": {
+    "description": "First step of the 3-step import guide."
+  },
+  "importStep2": "Generate Markdown Q&A cards",
+  "@importStep2": {
+    "description": "Second step of the 3-step import guide."
+  },
+  "importStep3": "Paste text or pick a .md file",
+  "@importStep3": {
+    "description": "Third step of the 3-step import guide."
+  },
+  "importGoToPaste": "Go to Paste / Pick File",
+  "@importGoToPaste": {
+    "description": "Secondary action on screen 08 that opens the paste / pick file screen."
+  },
+  "importPasteTitle": "Paste or Pick File",
+  "@importPasteTitle": {
+    "description": "Screen 09 title."
+  },
+  "importPaste": "Paste",
+  "@importPaste": {
+    "description": "Reads Markdown from the clipboard into the import text box."
+  },
+  "importClipboardEmpty": "Nothing to paste—the clipboard is empty.",
+  "@importClipboardEmpty": {
+    "description": "Shown when the clipboard has no text to paste."
+  },
+  "importPasteHintTitle": "Need an AI prompt?",
+  "@importPasteHintTitle": {
+    "description": "Inline reminder on screen 09 above the Markdown editor."
+  },
+  "importPasteHintBody": "Format notes into Q:/A: cards",
+  "@importPasteHintBody": {
+    "description": "Explains what the copied prompt produces."
+  },
+  "importMarkdownHint": "Paste or type Markdown here",
+  "@importMarkdownHint": {
+    "description": "Placeholder for the Markdown input box on screen 09."
+  },
+  "importOr": "— OR —",
+  "@importOr": {
+    "description": "Divider between the paste box and the file picker."
+  },
+  "importPickFile": "Pick a .md file",
+  "@importPickFile": {
+    "description": "Button label for browsing device storage for a Markdown file."
+  },
+  "importPickFileBody": "Tap to browse device storage",
+  "@importPickFileBody": {
+    "description": "Supporting text under the file picker."
+  },
+  "importPreviewAction": "Preview Import",
+  "@importPreviewAction": {
+    "description": "Parses the Markdown and opens the import preview."
+  },
+  "importNothingToImport": "Paste some Markdown first.",
+  "@importNothingToImport": {
+    "description": "Shown when the user asks for a preview without any Markdown."
+  },
+  "importFileReadError": "Could not read that file. Try another .md file.",
+  "@importFileReadError": {
+    "description": "Shown when the picked file cannot be read."
+  },
+  "importPreviewTitle": "Import Preview",
+  "@importPreviewTitle": {
+    "description": "Screen 10 title."
+  },
+  "importDeckName": "Deck Name",
+  "@importDeckName": {
+    "description": "Label of the editable deck name on the preview screen."
+  },
+  "importDeckNameAutoFilled": "Auto-filled",
+  "@importDeckNameAutoFilled": {
+    "description": "Pill showing that the deck name came from the top Markdown heading."
+  },
+  "importCardsOkCount": "{count, plural, =1{1 card OK} other{{count} cards OK}}",
+  "@importCardsOkCount": {
+    "description": "Pill with the number of valid cards in the preview.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "example": "110"
+      }
+    }
+  },
+  "importCardsNeedFixing": "{count, plural, =1{1 needs fixing} other{{count} need fixing}}",
+  "@importCardsNeedFixing": {
+    "description": "Pill with the number of cards that need fixing.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "example": "3"
+      }
+    }
+  },
+  "importDuplicatesFound": "{count, plural, =1{1 duplicate found} other{{count} duplicates found}}",
+  "@importDuplicatesFound": {
+    "description": "Row telling how many duplicate cards will be skipped.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "example": "2"
+      }
+    }
+  },
+  "importView": "View",
+  "@importView": {
+    "description": "Opens the list of duplicate cards."
+  },
+  "importEdit": "Edit",
+  "@importEdit": {
+    "description": "Opens the fix-card screen for a flagged card."
+  },
+  "importDelete": "Delete",
+  "@importDelete": {
+    "description": "Removes a flagged card from the import."
+  },
+  "importSkipBad": "Skip bad cards",
+  "@importSkipBad": {
+    "description": "Ignores cards that still need fixing."
+  },
+  "importSkipBadEnabled": "Skipping bad cards",
+  "@importSkipBadEnabled": {
+    "description": "Label shown when bad cards will be skipped on import."
+  },
+  "importCreateDeck": "Create Deck",
+  "@importCreateDeck": {
+    "description": "Commits the preview and creates the deck."
+  },
+  "importFixOrDeleteBad": "Fix or delete the bad cards, or skip them before creating.",
+  "@importFixOrDeleteBad": {
+    "description": "Validation message when bad cards would block the import."
+  },
+  "importCommitFailed": "Import failed. Please try again.",
+  "@importCommitFailed": {
+    "description": "Generic error shown when the import could not be committed."
+  },
+  "importCardIssueHeader": "Card #{number} · {issue}",
+  "@importCardIssueHeader": {
+    "description": "Header of a flagged card in the preview.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "42"
+      },
+      "issue": {
+        "type": "String",
+        "example": "Missing answer"
+      }
+    }
+  },
+  "importIssueAnswerEmpty": "Missing answer",
+  "@importIssueAnswerEmpty": {
+    "description": "Short reason for a flagged card with an empty answer."
+  },
+  "importIssueQuestionEmpty": "Missing question",
+  "@importIssueQuestionEmpty": {
+    "description": "Short reason for a flagged card with an empty question."
+  },
+  "importIssueFenceOpen": "Unclosed code block",
+  "@importIssueFenceOpen": {
+    "description": "Short reason for a flagged card with an unclosed code fence."
+  },
+  "importIssueDuplicate": "Duplicate question",
+  "@importIssueDuplicate": {
+    "description": "Short reason for a card that duplicates another card."
+  },
+  "importIssueGeneric": "Needs fixing",
+  "@importIssueGeneric": {
+    "description": "Fallback reason when a flagged card issue is unknown."
+  },
+  "importQuestionPrefix": "Q: {question}",
+  "@importQuestionPrefix": {
+    "description": "Question preview of a flagged card.",
+    "placeholders": {
+      "question": {
+        "type": "String",
+        "example": "What is the time complexity of BFS?"
+      }
+    }
+  },
+  "importFixCardTitle": "Fix Card #{number}",
+  "@importFixCardTitle": {
+    "description": "Screen 11 title.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "importIssueLabel": "Issue",
+  "@importIssueLabel": {
+    "description": "Label above the reason why a card needs fixing."
+  },
+  "importQuestionLabel": "Question",
+  "@importQuestionLabel": {
+    "description": "Form label for the card question."
+  },
+  "importAnswerLabel": "Answer (Markdown)",
+  "@importAnswerLabel": {
+    "description": "Form label for the card answer."
+  },
+  "importAnswerHint": "Type answer here...",
+  "@importAnswerHint": {
+    "description": "Placeholder for an empty answer field."
+  },
+  "importHintLabel": "Hint",
+  "@importHintLabel": {
+    "description": "Form label for the optional hint field."
+  },
+  "importSourceLabel": "Source",
+  "@importSourceLabel": {
+    "description": "Form label for the optional source field."
+  },
+  "importTagsLabel": "Tags",
+  "@importTagsLabel": {
+    "description": "Form label for the comma-separated tags field."
+  },
+  "importTagsHelper": "Comma separated",
+  "@importTagsHelper": {
+    "description": "Helper text explaining the tags field format."
+  },
+  "importSaveCard": "Save card",
+  "@importSaveCard": {
+    "description": "Saves the flagged card edits and returns to the preview."
+  },
+  "importQuestionRequired": "Question can't be empty.",
+  "@importQuestionRequired": {
+    "description": "Validation error when the fixed card has no question."
+  },
+  "importAnswerRequired": "Answer can't be empty.",
+  "@importAnswerRequired": {
+    "description": "Validation error when the fixed card has no answer."
+  },
+  "importCardNotFound": "Card not found.",
+  "@importCardNotFound": {
+    "description": "Shown when the fix-card screen is opened without a card."
+  },
+  "importNameDeckBadge": "No # heading found",
+  "@importNameDeckBadge": {
+    "description": "Pill on the name-your-deck dialog."
+  },
+  "importNameDeckTitle": "Name your deck",
+  "@importNameDeckTitle": {
+    "description": "Screen 12 dialog title."
+  },
+  "importNameDeckBody": "Your Markdown had no top heading. Give this deck a memorable name.",
+  "@importNameDeckBody": {
+    "description": "Explains why the name-your-deck dialog appeared."
+  },
+  "importDeckNameLabel": "Deck name",
+  "@importDeckNameLabel": {
+    "description": "Label of the deck name field in the dialog."
+  },
+  "importCancel": "Cancel",
+  "@importCancel": {
+    "description": "Dismisses a dialog without changing anything."
+  },
+  "importContinue": "Continue",
+  "@importContinue": {
+    "description": "Confirms the deck name in the dialog."
+  },
+  "importDeckNameRequired": "Enter a deck name.",
+  "@importDeckNameRequired": {
+    "description": "Validation error for an empty deck name."
+  },
+  "importSameNameTitle": "\"{deckName}\" already exists",
+  "@importSameNameTitle": {
+    "description": "Screen 13 dialog title naming the conflicting deck.",
+    "placeholders": {
+      "deckName": {
+        "type": "String",
+        "example": "Algorithms"
+      }
+    }
+  },
+  "importSameNameBody": "Asked once for the whole import.",
+  "@importSameNameBody": {
+    "description": "Explains that the same-name decision applies to the whole import."
+  },
+  "importMerge": "Merge",
+  "@importMerge": {
+    "description": "Same-name choice: keep the existing deck and add new cards."
+  },
+  "importMergeBody": "Keep progress and add new cards.",
+  "@importMergeBody": {
+    "description": "Explains the Merge choice."
+  },
+  "importReplace": "Replace",
+  "@importReplace": {
+    "description": "Same-name choice: overwrite the existing deck."
+  },
+  "importReplaceBody": "Overwrites existing deck & review history.",
+  "@importReplaceBody": {
+    "description": "Explains the Replace choice."
+  },
+  "importLosesProgress": "Loses progress",
+  "@importLosesProgress": {
+    "description": "Warning pill on the Replace choice."
+  },
+  "importCreateCopy": "Create copy",
+  "@importCreateCopy": {
+    "description": "Same-name choice: import as a numbered copy."
+  },
+  "importCreateCopyBody": "Import as \"{deckName} (2)\".",
+  "@importCreateCopyBody": {
+    "description": "Explains the Create copy choice.",
+    "placeholders": {
+      "deckName": {
+        "type": "String",
+        "example": "Algorithms"
+      }
+    }
+  },
+  "importConfirmChoice": "Confirm choice",
+  "@importConfirmChoice": {
+    "description": "Commits the picked same-name decision."
+  },
+  "importDuplicatesTitle": "Duplicates",
+  "@importDuplicatesTitle": {
+    "description": "Title of the sheet listing duplicate cards."
+  },
+  "importDuplicatesBody": "These cards are skipped by default.",
+  "@importDuplicatesBody": {
+    "description": "Explains that duplicate cards are not imported."
+  },
+  "importSuccessTitle": "Deck ready to roll! 🎉",
+  "@importSuccessTitle": {
+    "description": "Screen 14 headline after a successful import."
+  },
+  "importCardsAdded": "{count, plural, =1{1 card added} other{{count} cards added}}",
+  "@importCardsAdded": {
+    "description": "Success pill with the number of imported cards.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "example": "110"
+      }
+    }
+  },
+  "importSubDecks": "{count, plural, =1{1 sub-deck} other{{count} sub-decks}}",
+  "@importSubDecks": {
+    "description": "Success pill with the number of sub-decks that were created.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "example": "3"
+      }
+    }
+  },
+  "importDuplicatesSkipped": "{count, plural, =1{1 dupe skipped} other{{count} dupes skipped}}",
+  "@importDuplicatesSkipped": {
+    "description": "Success pill with the number of skipped duplicates.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "example": "2"
+      }
+    }
+  },
+  "importStudyNow": "Study now",
+  "@importStudyNow": {
+    "description": "Starts a study session for the freshly imported deck."
+  },
+  "importBackToHome": "Back to Home",
+  "@importBackToHome": {
+    "description": "Leaves the import flow and returns to the Home tab."
   }
 }

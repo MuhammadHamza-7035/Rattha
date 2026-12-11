@@ -13,6 +13,7 @@ class ImportSessionState {
     this.error,
     this.isCommitting = false,
     this.result,
+    this.sameNamePromptShown = false,
   });
 
   final String rawText;
@@ -21,6 +22,7 @@ class ImportSessionState {
   final String? error;
   final bool isCommitting;
   final ImportCommitResult? result;
+  final bool sameNamePromptShown;
 
   ImportSessionState copyWith({
     String? rawText,
@@ -29,6 +31,7 @@ class ImportSessionState {
     Object? error = _notSet,
     bool? isCommitting,
     Object? result = _notSet,
+    bool? sameNamePromptShown,
   }) => ImportSessionState(
     rawText: rawText ?? this.rawText,
     preview: identical(preview, _notSet)
@@ -40,6 +43,7 @@ class ImportSessionState {
     result: identical(result, _notSet)
         ? this.result
         : result as ImportCommitResult?,
+    sameNamePromptShown: sameNamePromptShown ?? this.sameNamePromptShown,
   );
 }
 
@@ -48,6 +52,9 @@ const _notSet = Object();
 class ImportSessionNotifier extends Notifier<ImportSessionState> {
   @override
   ImportSessionState build() => const ImportSessionState();
+
+  /// Clears the flow so a new import starts from a blank slate.
+  void reset() => state = const ImportSessionState();
 
   Future<void> setText(String text) => _loadText(text);
 
@@ -60,6 +67,7 @@ class ImportSessionNotifier extends Notifier<ImportSessionState> {
       preview: null,
       error: null,
       result: null,
+      sameNamePromptShown: false,
     );
     try {
       final parsed = ref.read(parseImportProvider)(text);
@@ -74,6 +82,32 @@ class ImportSessionNotifier extends Notifier<ImportSessionState> {
 
   void setOptions(ImportOptions options) {
     state = state.copyWith(options: options);
+  }
+
+  /// Enables or disables skipping cards that still need fixing.
+  void setSkipBad(bool skipBad) =>
+      state = state.copyWith(options: state.options.copyWith(skipBad: skipBad));
+
+  /// Renames the preview's top deck (and the fallback name used when the
+  /// Markdown had no top heading).
+  void renameRootDeck(String name) {
+    final preview = state.preview;
+    final cleanName = name.trim();
+    state = state.copyWith(
+      options: state.options.copyWith(deckNameIfMissing: cleanName),
+    );
+    if (preview == null || preview.tree.isEmpty) return;
+    final tree = <ParsedDeckNode>[
+      preview.tree.first.copyWith(name: cleanName),
+      ...preview.tree.skip(1),
+    ];
+    state = state.copyWith(preview: preview.copyWith(tree: tree));
+  }
+
+  /// Records that the same-name dialog was shown so it appears only once.
+  void markSameNamePromptShown() {
+    if (state.sameNamePromptShown) return;
+    state = state.copyWith(sameNamePromptShown: true);
   }
 
   void fixCard(
