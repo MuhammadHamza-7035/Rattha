@@ -122,6 +122,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           );
         },
       ),
+      GoRoute(
+        path: AppRoutePaths.stats,
+        name: AppRouteNames.stats,
+        builder: (context, state) => const ProfileStatsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.badges,
+        name: AppRouteNames.badges,
+        builder: (context, state) => const BadgesGalleryScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             AppShell(navigationShell: navigationShell),

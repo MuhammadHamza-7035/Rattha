@@ -1,0 +1,240 @@
+/// Local profile statistics contracts and calculations.
+library;
+
+/// One answer from the review log, with the state before that answer.
+class ProfileReviewEntry {
+  const ProfileReviewEntry({
+    required this.reviewedAt,
+    required this.rating,
+    required this.previousState,
+  });
+
+  final DateTime reviewedAt;
+  final int rating;
+  final String previousState;
+}
+
+/// Scheduling fields needed to place a card in a maturity bucket.
+class ProfileCardEntry {
+  const ProfileCardEntry({required this.state, required this.stability});
+
+  final String state;
+  final double? stability;
+}
+
+class DailyReviewCount {
+  const DailyReviewCount({required this.day, required this.count});
+
+  final DateTime day;
+  final int count;
+}
+
+class StreakCalendarDay {
+  const StreakCalendarDay({required this.day, required this.reviews});
+
+  final DateTime day;
+  final int reviews;
+}
+
+class CardMaturityBreakdown {
+  const CardMaturityBreakdown({
+    required this.newCards,
+    required this.learning,
+    required this.young,
+    required this.mature,
+  });
+
+  final int newCards;
+  final int learning;
+  final int young;
+  final int mature;
+
+  int get total => newCards + learning + young + mature;
+}
+
+class ProfileOverview {
+  ProfileOverview({
+    required this.displayName,
+    required this.avatarId,
+    required this.isGuest,
+    required this.totalXp,
+    required this.level,
+    required this.xpInLevel,
+    required this.xpForNextLevel,
+    required this.currentStreak,
+    required this.bestStreak,
+    required this.cardsReviewed,
+    required this.totalCards,
+    required this.joinedAt,
+    required List<String> showcaseBadgeIds,
+  }) : showcaseBadgeIds = List.unmodifiable(showcaseBadgeIds);
+
+  final String? displayName;
+  final String avatarId;
+  final bool isGuest;
+  final int totalXp;
+  final int level;
+  final int xpInLevel;
+  final int xpForNextLevel;
+  final int currentStreak;
+  final int bestStreak;
+  final int cardsReviewed;
+  final int totalCards;
+  final DateTime joinedAt;
+  final List<String> showcaseBadgeIds;
+}
+
+class ProfileStatsSnapshot {
+  ProfileStatsSnapshot({
+    required List<ProfileReviewEntry> reviews,
+    required List<ProfileCardEntry> cards,
+  }) : reviews = List.unmodifiable(reviews),
+       cards = List.unmodifiable(cards);
+
+  final List<ProfileReviewEntry> reviews;
+  final List<ProfileCardEntry> cards;
+}
+
+class BadgeProgress {
+  const BadgeProgress({
+    required this.familyId,
+    required this.value,
+    required this.earnedTier,
+    required this.earnedAt,
+    required this.progressFrom,
+    required this.nextTier,
+    required this.nextThreshold,
+  });
+
+  final String familyId;
+  final int value;
+  final String? earnedTier;
+  final DateTime? earnedAt;
+  final int progressFrom;
+  final String? nextTier;
+  final int? nextThreshold;
+}
+
+abstract interface class ProfileRepository {
+  Future<ProfileOverview> loadOverview();
+  Future<ProfileStatsSnapshot> loadStats();
+  Future<List<BadgeProgress>> loadBadges();
+  Future<void> saveShowcaseBadgeIds(List<String> badgeIds);
+}
+
+/// Computes local-calendar-day review counts for a fixed-size trailing range.
+class BuildReviewsPerDay {
+  const BuildReviewsPerDay();
+
+  List<DailyReviewCount> call(
+    Iterable<ProfileReviewEntry> reviews, {
+    required DateTime now,
+    required int days,
+  }) {
+    if (days < 1) return const [];
+    final end = _localDay(now);
+    final start = end.subtract(Duration(days: days - 1));
+    final counts = <DateTime, int>{};
+    for (final review in reviews) {
+      final day = _localDay(review.reviewedAt.toLocal());
+      if (day.isBefore(start) || day.isAfter(end)) continue;
+      counts.update(day, (count) => count + 1, ifAbsent: () => 1);
+    }
+    return List.unmodifiable([
+      for (var index = 0; index < days; index++)
+        DailyReviewCount(
+          day: start.add(Duration(days: index)),
+          count: counts[start.add(Duration(days: index))] ?? 0,
+        ),
+    ]);
+  }
+}
+
+/// Creates a trailing calendar (including zero-review days) for the heatmap.
+class BuildStreakCalendar {
+  const BuildStreakCalendar();
+
+  List<StreakCalendarDay> call(
+    Iterable<ProfileReviewEntry> reviews, {
+    required DateTime now,
+    int days = 56,
+  }) {
+    final perDay = const BuildReviewsPerDay()(reviews, now: now, days: days);
+    return List.unmodifiable([
+      for (final item in perDay)
+        StreakCalendarDay(day: item.day, reviews: item.count),
+    ]);
+  }
+}
+
+/// Good and Easy answers divided by all review-state answers over the period.
+class CalculateRetentionRate {
+  const CalculateRetentionRate();
+
+  double call(Iterable<ProfileReviewEntry> reviews, {required DateTime now}) {
+    final start = _localDay(now).subtract(const Duration(days: 29));
+    var reviewAnswers = 0;
+    var remembered = 0;
+    for (final review in reviews) {
+      final day = _localDay(review.reviewedAt.toLocal());
+      if (day.isBefore(start) || day.isAfter(_localDay(now))) continue;
+      if (review.previousState != 'review') continue;
+      reviewAnswers++;
+      if (review.rating == 2 || review.rating == 3) remembered++;
+    }
+    return reviewAnswers == 0 ? 0 : remembered / reviewAnswers;
+  }
+}
+
+/// Counts new, learning, young-review (<21d stability), and mature-review cards.
+class BreakDownCardMaturity {
+  const BreakDownCardMaturity({this.matureAfterDays = 21});
+
+  final int matureAfterDays;
+
+  CardMaturityBreakdown call(Iterable<ProfileCardEntry> cards) {
+    var newCards = 0;
+    var learning = 0;
+    var young = 0;
+    var mature = 0;
+    for (final card in cards) {
+      if (card.state == 'new') {
+        newCards++;
+      } else if (card.state != 'review') {
+        learning++;
+      } else if ((card.stability ?? 0) >= matureAfterDays) {
+        mature++;
+      } else {
+        young++;
+      }
+    }
+    return CardMaturityBreakdown(
+      newCards: newCards,
+      learning: learning,
+      young: young,
+      mature: mature,
+    );
+  }
+}
+
+/// Adds or removes one earned badge from a maximum-three showcase selection.
+const showcaseBadgeLimit = 3;
+
+List<String> toggleShowcaseBadge(Iterable<String> selected, String badgeId) {
+  final result = selected.toSet().take(showcaseBadgeLimit).toList();
+  final familyId = badgeId.split(':').first;
+  final currentForFamily = result.indexWhere(
+    (selectedId) => selectedId.split(':').first == familyId,
+  );
+  if (currentForFamily >= 0) {
+    result.removeAt(currentForFamily);
+  } else if (result.length < showcaseBadgeLimit) {
+    result.add(badgeId);
+  }
+  return List.unmodifiable(result);
+}
+
+DateTime _localDay(DateTime value) {
+  final local = value.toLocal();
+  return DateTime(local.year, local.month, local.day);
+}

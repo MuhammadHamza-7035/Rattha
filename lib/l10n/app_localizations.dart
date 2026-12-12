@@ -1560,6 +1560,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dismiss'**
   String get rewardStreakLostDismiss;
+
+  /// No description provided for @profileGuestName.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get profileGuestName;
+
+  /// Player's current level in the profile header.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String profileLevel(int level);
+
+  /// No description provided for @profileCurrentStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get profileCurrentStreak;
+
+  /// Best streak value.
+  ///
+  /// In en, this message translates to:
+  /// **'Best {days}'**
+  String profileBestStreak(int days);
+
+  /// No description provided for @profileCardsReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards reviewed'**
+  String get profileCardsReviewed;
+
+  /// Full join date shown on a local profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined {date}'**
+  String profileJoined(String date);
+
+  /// No description provided for @profileTotalXp.
+  ///
+  /// In en, this message translates to:
+  /// **'Total XP'**
+  String get profileTotalXp;
+
+  /// No description provided for @profileShowcase.
+  ///
+  /// In en, this message translates to:
+  /// **'3 Showcase Badges'**
+  String get profileShowcase;
+
+  /// No description provided for @profileStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get profileStats;
+
+  /// No description provided for @profileBadges.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges'**
+  String get profileBadges;
+
+  /// No description provided for @profileFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get profileFriends;
+
+  /// No description provided for @profileSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileSettings;
+
+  /// No description provided for @profileGuestSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your progress yours'**
+  String get profileGuestSignInTitle;
+
+  /// No description provided for @profileGuestSignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to add friends and keep your profile with you.'**
+  String get profileGuestSignInBody;
+
+  /// No description provided for @profileStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Study Stats'**
+  String get profileStatsTitle;
+
+  /// No description provided for @profileReviewsPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews per day'**
+  String get profileReviewsPerDay;
+
+  /// Selectable review chart range.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String profileDaysToggle(int days);
+
+  /// No description provided for @profileStreakCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak Calendar'**
+  String get profileStreakCalendar;
+
+  /// Current streak duration beside the streak heatmap.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String profileStreakDays(int days);
+
+  /// No description provided for @profileRetentionRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Retention Rate'**
+  String get profileRetentionRate;
+
+  /// No description provided for @profileRetentionTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target: 90%'**
+  String get profileRetentionTarget;
+
+  /// No description provided for @profileCardMaturity.
+  ///
+  /// In en, this message translates to:
+  /// **'Card Maturity'**
+  String get profileCardMaturity;
+
+  /// No description provided for @profileNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get profileNew;
+
+  /// No description provided for @profileLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get profileLearning;
+
+  /// No description provided for @profileYoung.
+  ///
+  /// In en, this message translates to:
+  /// **'Young'**
+  String get profileYoung;
+
+  /// No description provided for @profileMature.
+  ///
+  /// In en, this message translates to:
+  /// **'Mature'**
+  String get profileMature;
+
+  /// No description provided for @profileBadgesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges'**
+  String get profileBadgesTitle;
+
+  /// Count of pinned showcase badges.
+  ///
+  /// In en, this message translates to:
+  /// **'Showcase {selected}/3'**
+  String profileShowcaseCount(int selected);
+
+  /// No description provided for @profilePinned.
+  ///
+  /// In en, this message translates to:
+  /// **'★ Pinned'**
+  String get profilePinned;
+
+  /// No description provided for @profilePin.
+  ///
+  /// In en, this message translates to:
+  /// **'☆ Pin'**
+  String get profilePin;
+
+  /// Earned badge date.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned {date}'**
+  String profileEarnedDate(String date);
+
+  /// Progress toward the next badge tier.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}/{target} to {tier}'**
+  String profileProgress(int value, int target, String tier);
+
+  /// No description provided for @profileAllTiersEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'All tiers earned'**
+  String get profileAllTiersEarned;
+
+  /// Retention rate percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String profileRetentionPercent(int percent);
+
+  /// No description provided for @profileEmptyShowcase.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn a badge to pin it here.'**
+  String get profileEmptyShowcase;
+
+  /// No description provided for @profileSignInAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get profileSignInAction;
+
+  /// No description provided for @profileReviewsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews on this day'**
+  String get profileReviewsTooltip;
 }
 
 class _AppLocalizationsDelegate

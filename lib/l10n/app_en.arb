@@ -1201,5 +1201,82 @@
   "rewardStreakLostDismiss": "Dismiss",
   "@rewardStreakLostDismiss": {
     "description": "Secondary button on the streak-lost pop-up."
-  }
+  },
+  "profileGuestName": "Guest",
+  "profileLevel": "Level {level}",
+  "@profileLevel": {
+    "description": "Player's current level in the profile header.",
+    "placeholders": { "level": { "type": "int", "example": "12" } }
+  },
+  "profileCurrentStreak": "Current streak",
+  "profileBestStreak": "Best {days}",
+  "@profileBestStreak": {
+    "description": "Best streak value.",
+    "placeholders": { "days": { "type": "int", "example": "34" } }
+  },
+  "profileCardsReviewed": "Cards reviewed",
+  "profileJoined": "Joined {date}",
+  "@profileJoined": {
+    "description": "Full join date shown on a local profile.",
+    "placeholders": { "date": { "type": "String", "example": "December 12, 2026" } }
+  },
+  "profileTotalXp": "Total XP",
+  "profileShowcase": "3 Showcase Badges",
+  "profileStats": "Stats",
+  "profileBadges": "Badges",
+  "profileFriends": "Friends",
+  "profileSettings": "Settings",
+  "profileGuestSignInTitle": "Make your progress yours",
+  "profileGuestSignInBody": "Sign in to add friends and keep your profile with you.",
+  "profileStatsTitle": "Study Stats",
+  "profileReviewsPerDay": "Reviews per day",
+  "profileDaysToggle": "{days} days",
+  "@profileDaysToggle": {
+    "description": "Selectable review chart range.",
+    "placeholders": { "days": { "type": "int", "example": "30" } }
+  },
+  "profileStreakCalendar": "Streak Calendar",
+  "profileStreakDays": "{days} days",
+  "@profileStreakDays": {
+    "description": "Current streak duration beside the streak heatmap.",
+    "placeholders": { "days": { "type": "int", "example": "14" } }
+  },
+  "profileRetentionRate": "Retention Rate",
+  "profileRetentionTarget": "Target: 90%",
+  "profileCardMaturity": "Card Maturity",
+  "profileNew": "New",
+  "profileLearning": "Learning",
+  "profileYoung": "Young",
+  "profileMature": "Mature",
+  "profileBadgesTitle": "Badges",
+  "profileShowcaseCount": "Showcase {selected}/3",
+  "@profileShowcaseCount": {
+    "description": "Count of pinned showcase badges.",
+    "placeholders": { "selected": { "type": "int", "example": "2" } }
+  },
+  "profilePinned": "★ Pinned",
+  "profilePin": "☆ Pin",
+  "profileEarnedDate": "Earned {date}",
+  "@profileEarnedDate": {
+    "description": "Earned badge date.",
+    "placeholders": { "date": { "type": "String", "example": "Oct 12" } }
+  },
+  "profileProgress": "{value}/{target} to {tier}",
+  "@profileProgress": {
+    "description": "Progress toward the next badge tier.",
+    "placeholders": {
+      "value": { "type": "int", "example": "14" },
+      "target": { "type": "int", "example": "30" },
+      "tier": { "type": "String", "example": "Silver" }
+    }
+  },
+  "profileAllTiersEarned": "All tiers earned",
+  "profileRetentionPercent": "{percent}%",
+  "@profileRetentionPercent": {
+    "description": "Retention rate percentage.",
+    "placeholders": { "percent": { "type": "int", "example": "91" } }
+  },
+  "profileEmptyShowcase": "Earn a badge to pin it here.",
+  "profileSignInAction": "Sign in",
+  "profileReviewsTooltip": "Reviews on this day"
 }

@@ -854,4 +854,134 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rewardStreakLostDismiss => 'Dismiss';
+
+  @override
+  String get profileGuestName => 'Guest';
+
+  @override
+  String profileLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get profileCurrentStreak => 'Current streak';
+
+  @override
+  String profileBestStreak(int days) {
+    return 'Best $days';
+  }
+
+  @override
+  String get profileCardsReviewed => 'Cards reviewed';
+
+  @override
+  String profileJoined(String date) {
+    return 'Joined $date';
+  }
+
+  @override
+  String get profileTotalXp => 'Total XP';
+
+  @override
+  String get profileShowcase => '3 Showcase Badges';
+
+  @override
+  String get profileStats => 'Stats';
+
+  @override
+  String get profileBadges => 'Badges';
+
+  @override
+  String get profileFriends => 'Friends';
+
+  @override
+  String get profileSettings => 'Settings';
+
+  @override
+  String get profileGuestSignInTitle => 'Make your progress yours';
+
+  @override
+  String get profileGuestSignInBody =>
+      'Sign in to add friends and keep your profile with you.';
+
+  @override
+  String get profileStatsTitle => 'Study Stats';
+
+  @override
+  String get profileReviewsPerDay => 'Reviews per day';
+
+  @override
+  String profileDaysToggle(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get profileStreakCalendar => 'Streak Calendar';
+
+  @override
+  String profileStreakDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get profileRetentionRate => 'Retention Rate';
+
+  @override
+  String get profileRetentionTarget => 'Target: 90%';
+
+  @override
+  String get profileCardMaturity => 'Card Maturity';
+
+  @override
+  String get profileNew => 'New';
+
+  @override
+  String get profileLearning => 'Learning';
+
+  @override
+  String get profileYoung => 'Young';
+
+  @override
+  String get profileMature => 'Mature';
+
+  @override
+  String get profileBadgesTitle => 'Badges';
+
+  @override
+  String profileShowcaseCount(int selected) {
+    return 'Showcase $selected/3';
+  }
+
+  @override
+  String get profilePinned => '★ Pinned';
+
+  @override
+  String get profilePin => '☆ Pin';
+
+  @override
+  String profileEarnedDate(String date) {
+    return 'Earned $date';
+  }
+
+  @override
+  String profileProgress(int value, int target, String tier) {
+    return '$value/$target to $tier';
+  }
+
+  @override
+  String get profileAllTiersEarned => 'All tiers earned';
+
+  @override
+  String profileRetentionPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get profileEmptyShowcase => 'Earn a badge to pin it here.';
+
+  @override
+  String get profileSignInAction => 'Sign in';
+
+  @override
+  String get profileReviewsTooltip => 'Reviews on this day';
 }
