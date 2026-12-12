@@ -14,6 +14,8 @@ import 'package:rattha/core/widgets/r_pill.dart';
 import 'package:rattha/core/widgets/r_progress_bar.dart';
 import 'package:rattha/core/widgets/streak_flame.dart';
 import 'package:rattha/features/decks/domain/deck_domain.dart';
+import 'package:rattha/features/gamification/gamification_providers.dart';
+import 'package:rattha/features/gamification/presentation/reward_presenter.dart';
 import 'package:rattha/features/home/presentation/home_providers.dart';
 import 'package:rattha/features/home/presentation/widgets/home_deck_tree.dart';
 import 'package:rattha/l10n/app_localizations.dart';
@@ -22,11 +24,41 @@ import 'package:rattha/l10n/app_localizations.dart';
 ///
 /// Three states share one layout: signed-in (level bar + daily goal), guest
 /// (sign-in banner instead of XP), and first run (flip-card empty state).
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  bool _safeToCheckPopups = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showStreakPopups());
+  }
+
+  Future<void> _showStreakPopups() async {
+    if (_safeToCheckPopups) return;
+    _safeToCheckPopups = true;
+    final events = await ref.read(pendingStreakEventsProvider.future);
+    if (!mounted || events.isEmpty) return;
+    final popups = popupsForStreakEvents(events);
+    if (popups.isEmpty) return;
+    await RewardPresenter.show(
+      context,
+      popups,
+      onStartStudying: () {
+        if (!mounted) return;
+        context.push('${AppRoutePaths.study}?deck=all');
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final summary = ref.watch(homeSummaryProvider).value;
     final tree = ref.watch(homeDeckTreeProvider);
     final totalDue = ref.watch(homeDueTotalProvider);
@@ -117,19 +149,14 @@ class HomeScreen extends ConsumerWidget {
   }
 
   void _openDeck(BuildContext context, DeckTreeNode node) {
-    // P08 registers the Deck Detail screen declared in [AppRouteNames.deckDetail].
     context.pushNamed(
       AppRouteNames.deckDetail,
-      pathParameters: {'deckId': node.deck.id},
+      pathParameters: {'id': node.deck.id},
     );
   }
 
   void _studyAllDue(BuildContext context) {
-    // P09 registers AppRoutePaths.study and AppRoutePaths.nothingDue; until
-    // then this mirrors the P06 "Study now" stub.
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context).comingSoon)),
-    );
+    context.push('${AppRoutePaths.study}?deck=all');
   }
 }
 

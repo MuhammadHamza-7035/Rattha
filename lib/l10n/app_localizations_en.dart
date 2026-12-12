@@ -466,4 +466,392 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importBackToHome => 'Back to Home';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String deckStudy(int count) {
+    return 'Study ($count)';
+  }
+
+  @override
+  String get deckStudyAnyway => 'Study anyway';
+
+  @override
+  String deckDuePill(int count) {
+    return '$count due';
+  }
+
+  @override
+  String deckNewPill(int count) {
+    return '$count new';
+  }
+
+  @override
+  String deckLearningPill(int count) {
+    return '$count learning';
+  }
+
+  @override
+  String get deckSearchHint => 'Search cards...';
+
+  @override
+  String get deckTagAll => 'All';
+
+  @override
+  String get deckBadgeReversed => 'Reversed';
+
+  @override
+  String get deckBadgeSuspended => 'Suspended';
+
+  @override
+  String get deckEmptyCards => 'No cards match your search.';
+
+  @override
+  String get deckNoCards => 'This deck has no cards yet.';
+
+  @override
+  String get deckNotFound => 'Deck not found.';
+
+  @override
+  String get deckSettingsTooltip => 'Deck Settings';
+
+  @override
+  String get deckDeleteTooltip => 'Delete Deck';
+
+  @override
+  String get deckDeleteDestructive => 'DESTRUCTIVE ACTION';
+
+  @override
+  String deckDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String deckDeleteBody(int count) {
+    return 'This permanently removes all $count cards and spaced-repetition history in this deck.';
+  }
+
+  @override
+  String get deckDeleteConfirm => 'Delete deck';
+
+  @override
+  String get deckSettingsTitle => 'Deck Settings';
+
+  @override
+  String deckSettingsInherited(String parent) {
+    return 'Inherited from $parent';
+  }
+
+  @override
+  String get deckSettingsInheritedFallback => 'Inherited from parent';
+
+  @override
+  String get deckSettingsDefaults => 'Using app defaults';
+
+  @override
+  String get deckSettingsDefaultsBody =>
+      'No parent deck sets these values yet.';
+
+  @override
+  String get deckSettingsInheritedBody =>
+      'Changes here create custom settings for this deck.';
+
+  @override
+  String get deckSettingsCustom => 'Custom settings';
+
+  @override
+  String get deckSettingsCustomBody => 'This deck overrides its parent.';
+
+  @override
+  String get deckSettingsCustomize => 'Customize';
+
+  @override
+  String get deckSettingsNewPerDay => 'New cards / day';
+
+  @override
+  String get deckSettingsMaxReviews => 'Max reviews / day';
+
+  @override
+  String get deckSettingsShuffleNew => 'Shuffle new cards';
+
+  @override
+  String get deckSettingsShuffleReviews => 'Shuffle reviews';
+
+  @override
+  String get deckSettingsRetention => 'Target retention';
+
+  @override
+  String get cardEditTitle => 'Edit Card';
+
+  @override
+  String get cardEditReversedLabel => 'Reversed Pair:';
+
+  @override
+  String get cardEditReversedInfo => 'Editing updates both sides of this note.';
+
+  @override
+  String get cardQuestionRequired => 'Question can\'t be empty.';
+
+  @override
+  String get cardAnswerRequired => 'Answer can\'t be empty.';
+
+  @override
+  String get cardEditSave => 'Save';
+
+  @override
+  String get cardEditQuestionLabel => 'Question';
+
+  @override
+  String get cardEditAnswerLabel => 'Answer (Markdown)';
+
+  @override
+  String get cardEditHintLabel => 'Hint';
+
+  @override
+  String get cardEditSourceLabel => 'Source';
+
+  @override
+  String get cardEditTagsLabel => 'Tags';
+
+  @override
+  String get cardSuspend => 'Suspend';
+
+  @override
+  String get cardUnsuspend => 'Unsuspend';
+
+  @override
+  String get cardDelete => 'Delete';
+
+  @override
+  String get cardNotFound => 'Card not found.';
+
+  @override
+  String get studyAllDecks => 'All decks';
+
+  @override
+  String studyCount(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get studyExitTooltip => 'Exit session';
+
+  @override
+  String get studyUndoTooltip => 'Undo last rating';
+
+  @override
+  String get studyToolsTooltip => 'Card tools';
+
+  @override
+  String get studyExitTitle => 'End session?';
+
+  @override
+  String get studyExitBody => 'Your progress is saved. End this session now?';
+
+  @override
+  String get studyKeepStudying => 'Keep studying';
+
+  @override
+  String get studyEndSession => 'End session';
+
+  @override
+  String get studyFrontPill => 'FRONT';
+
+  @override
+  String get studyAnswerPill => 'ANSWER';
+
+  @override
+  String get studyHintLabel => 'Hint';
+
+  @override
+  String get studyHideHint => 'Hide hint';
+
+  @override
+  String get studyHintPrefix => 'Hint:';
+
+  @override
+  String get studyHintPrompt => 'Think first, then reveal';
+
+  @override
+  String get studyShowAnswer => 'Show Answer';
+
+  @override
+  String get studyFrontSide => 'Front';
+
+  @override
+  String studySource(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get studyMenuTextSize => 'A+ Text size';
+
+  @override
+  String get studyMenuSuspend => 'Suspend';
+
+  @override
+  String get studyMenuEditCard => 'Edit card';
+
+  @override
+  String get studyNoCards => 'No cards in this session.';
+
+  @override
+  String get summaryTitle => 'Session complete!';
+
+  @override
+  String get summaryGoalCrushed => 'Daily goal crushed! 🎉';
+
+  @override
+  String get summaryCardsDone => 'Cards done';
+
+  @override
+  String get summaryAccuracy => 'Accuracy';
+
+  @override
+  String get summaryXpEarned => 'XP earned';
+
+  @override
+  String get summaryTimeSpent => 'Time spent';
+
+  @override
+  String get summaryAwesome => 'Awesome!';
+
+  @override
+  String get summaryStreak => '🔥 Streak updated';
+
+  @override
+  String summaryStreakDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get summaryLevelProgress => '⬆ Level progress';
+
+  @override
+  String summaryLevels(int from, int to) {
+    return 'Lvl $from → $to';
+  }
+
+  @override
+  String get summaryBadge => '🏅 Badge unlocked';
+
+  @override
+  String get summaryXpPlaceholder => '—';
+
+  @override
+  String summaryXpValue(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String get nothingDueTitle => 'All caught up!';
+
+  @override
+  String get nothingDueBody => 'Take a breather—your memory is locked in.';
+
+  @override
+  String nothingDueNext(String time) {
+    return 'Next card in $time';
+  }
+
+  @override
+  String get nothingDueNoCards => 'No cards yet—import a deck to get started.';
+
+  @override
+  String get studyAnyway => 'Study anyway';
+
+  @override
+  String get studyBackToHome => 'Back to Home';
+
+  @override
+  String get badgeFamilyStreak => 'Streak';
+
+  @override
+  String get badgeFamilyDecksCreated => 'Decks Created';
+
+  @override
+  String get badgeFamilyGoalsHit => 'Goals Hit';
+
+  @override
+  String get badgeFamilyNightOwl => 'Night Owl';
+
+  @override
+  String get badgeFamilyCardsReviewed => 'Cards Reviewed';
+
+  @override
+  String get badgeFamilyXpEarned => 'XP Earned';
+
+  @override
+  String get badgeFamilyDaysStudied => 'Days Studied';
+
+  @override
+  String get badgeFamilyEarlyBird => 'Early Bird';
+
+  @override
+  String get badgeTierBronze => 'Bronze';
+
+  @override
+  String get badgeTierSilver => 'Silver';
+
+  @override
+  String get badgeTierGold => 'Gold';
+
+  @override
+  String get badgeTierPlatinum => 'Platinum';
+
+  @override
+  String get badgeTierDiamond => 'Diamond';
+
+  @override
+  String get rewardLevelUpPill => '✨ LEVEL UP';
+
+  @override
+  String rewardLevelUpTitle(int level) {
+    return 'Level $level Reached!';
+  }
+
+  @override
+  String get rewardLevelUpBody =>
+      'You reached a new level. Keep the streak alive!';
+
+  @override
+  String get rewardLevelUpAction => 'Awesome!';
+
+  @override
+  String rewardBadgeTitle(String family, String tier) {
+    return '$family — $tier Tier';
+  }
+
+  @override
+  String get rewardBadgeBody => 'Badge unlocked. Keep going for the next tier.';
+
+  @override
+  String get rewardBadgeAction => 'Awesome!';
+
+  @override
+  String get rewardFreezeTitle => 'Close call!';
+
+  @override
+  String rewardFreezeBody(int days) {
+    return 'Your streak freeze saved your $days-day streak.';
+  }
+
+  @override
+  String get rewardFreezeAction => 'Phew, got it!';
+
+  @override
+  String rewardStreakLostTitle(int days) {
+    return 'Your $days-day streak ended';
+  }
+
+  @override
+  String get rewardStreakLostBody => 'Ready to spark a brand-new one today?';
+
+  @override
+  String get rewardStreakLostStart => 'Start studying';
+
+  @override
+  String get rewardStreakLostDismiss => 'Dismiss';
 }

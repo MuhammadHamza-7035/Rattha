@@ -219,8 +219,29 @@ abstract interface class DeckRepository {
   Future<void> updateSettings(String deckId, DeckSettings settings);
 }
 
+/// A card joined with the note that supplies its question / answer content.
+///
+/// Reversed notes own two cards (forward + reverse); both entries share the
+/// same [note].
+class DeckCardEntry {
+  const DeckCardEntry({required this.card, required this.note});
+
+  final Card card;
+  final Note note;
+}
+
 abstract interface class CardRepository {
   Stream<List<Card>> watchByDeck(String deckId, {String? search, String? tag});
+
+  /// Every card (both directions) of [deckId] with its note content.
+  ///
+  /// Deck Detail filters this list in presentation so the tag list and the
+  /// total card count stay available while a search is active.
+  Stream<List<DeckCardEntry>> watchDeckCards(String deckId);
+
+  /// One card plus its note, or `null` when the card no longer exists.
+  Future<DeckCardEntry?> findCard(String cardId);
+
   Future<Note> addNote(Note note);
   Future<void> updateNote(Note note);
   Future<void> delete(String noteId);

@@ -8,6 +8,7 @@ import 'package:rattha/core/di/providers.dart';
 import 'package:rattha/core/theme/app_theme.dart';
 import 'package:rattha/features/decks/domain/deck_domain.dart';
 import 'package:rattha/features/gamification/domain/gamification_summary.dart';
+import 'package:rattha/features/gamification/domain/streak.dart';
 import 'package:rattha/features/gamification/gamification_providers.dart';
 import 'package:rattha/features/home/presentation/screens/home_screen.dart';
 import 'package:rattha/features/importer/data/drift_import_repository.dart';
@@ -69,6 +70,10 @@ class _FakeGamificationSummaryRepository
 
   @override
   Future<GamificationSummary> getSummary() async => summary;
+
+  @override
+  Future<List<StreakEvent>> resolvePendingStreak(DateTime now) async =>
+      const [];
 }
 
 DeckTreeNode _node(

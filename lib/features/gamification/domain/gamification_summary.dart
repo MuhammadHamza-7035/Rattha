@@ -1,7 +1,8 @@
+import 'package:rattha/features/gamification/domain/streak.dart';
+
 /// Snapshot of the player's progress, shown on the Home tab.
 ///
-/// Pure Dart. The real XP / level / streak engine lands in P10; until then the
-/// values come from a temporary in-memory repository.
+/// Pure Dart. Values come from the Drift-backed gamification engine.
 class GamificationSummary {
   const GamificationSummary({
     required this.level,
@@ -33,7 +34,7 @@ class GamificationSummary {
 
   /// Local profile name, or `null` when there is none yet.
   ///
-  /// Temporary home for the profile name until P10/P11 own the profile.
+  /// Filled by the Profile feature in P11.
   final String? displayName;
 
   GamificationSummary copyWith({
@@ -58,8 +59,12 @@ class GamificationSummary {
 }
 
 /// Source of the XP, level, streak, and daily-goal numbers.
-///
-/// P10 replaces the temporary implementation with the real gamification engine.
 abstract interface class GamificationSummaryRepository {
   Future<GamificationSummary> getSummary();
+
+  /// Resolves a streak that was broken while the app was closed.
+  ///
+  /// Returns the events that should be shown as pop-ups (freeze used or streak
+  /// lost). The state is persisted so the same event is not emitted twice.
+  Future<List<StreakEvent>> resolvePendingStreak(DateTime now);
 }

@@ -858,6 +858,708 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to Home'**
   String get importBackToHome;
+
+  /// Dismisses a confirmation sheet without changing anything.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// Primary action of Deck Detail with the number of cards to study today.
+  ///
+  /// In en, this message translates to:
+  /// **'Study ({count})'**
+  String deckStudy(int count);
+
+  /// Deck Detail action label when nothing is due or new.
+  ///
+  /// In en, this message translates to:
+  /// **'Study anyway'**
+  String get deckStudyAnyway;
+
+  /// Due-count pill on Deck Detail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} due'**
+  String deckDuePill(int count);
+
+  /// New-count pill on Deck Detail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String deckNewPill(int count);
+
+  /// Learning-count pill on Deck Detail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} learning'**
+  String deckLearningPill(int count);
+
+  /// Placeholder of the card search field on Deck Detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Search cards...'**
+  String get deckSearchHint;
+
+  /// Tag filter chip that clears the tag selection.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get deckTagAll;
+
+  /// Pill marking a card that belongs to a reversed note pair.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed'**
+  String get deckBadgeReversed;
+
+  /// Pill marking a suspended card.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get deckBadgeSuspended;
+
+  /// Shown when search and tag filters hide every card.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards match your search.'**
+  String get deckEmptyCards;
+
+  /// Shown when a deck has no cards at all.
+  ///
+  /// In en, this message translates to:
+  /// **'This deck has no cards yet.'**
+  String get deckNoCards;
+
+  /// Shown when a deck screen opens without a valid deck.
+  ///
+  /// In en, this message translates to:
+  /// **'Deck not found.'**
+  String get deckNotFound;
+
+  /// Accessibility label of the settings icon on Deck Detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Deck Settings'**
+  String get deckSettingsTooltip;
+
+  /// Accessibility label of the delete icon on Deck Detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Deck'**
+  String get deckDeleteTooltip;
+
+  /// Danger pill at the top of the delete-deck sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'DESTRUCTIVE ACTION'**
+  String get deckDeleteDestructive;
+
+  /// Title of the delete-deck confirmation sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String deckDeleteTitle(String name);
+
+  /// Warns that deleting a deck loses review progress.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes all {count} cards and spaced-repetition history in this deck.'**
+  String deckDeleteBody(int count);
+
+  /// Confirms the deck deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete deck'**
+  String get deckDeleteConfirm;
+
+  /// Screen 17 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Deck Settings'**
+  String get deckSettingsTitle;
+
+  /// Shown when a sub-deck uses its parent's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Inherited from {parent}'**
+  String deckSettingsInherited(String parent);
+
+  /// Inherited label when the parent deck name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Inherited from parent'**
+  String get deckSettingsInheritedFallback;
+
+  /// Shown for a top-level deck without custom settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Using app defaults'**
+  String get deckSettingsDefaults;
+
+  /// Explains the app-defaults state on Deck Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'No parent deck sets these values yet.'**
+  String get deckSettingsDefaultsBody;
+
+  /// Explains what editing an inherited deck does.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes here create custom settings for this deck.'**
+  String get deckSettingsInheritedBody;
+
+  /// Shown when the deck overrides its parent settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom settings'**
+  String get deckSettingsCustom;
+
+  /// Explains the custom-settings state on Deck Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'This deck overrides its parent.'**
+  String get deckSettingsCustomBody;
+
+  /// Creates custom settings for this deck.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize'**
+  String get deckSettingsCustomize;
+
+  /// Deck Settings row label.
+  ///
+  /// In en, this message translates to:
+  /// **'New cards / day'**
+  String get deckSettingsNewPerDay;
+
+  /// Deck Settings row label.
+  ///
+  /// In en, this message translates to:
+  /// **'Max reviews / day'**
+  String get deckSettingsMaxReviews;
+
+  /// Deck Settings row label.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle new cards'**
+  String get deckSettingsShuffleNew;
+
+  /// Deck Settings row label.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle reviews'**
+  String get deckSettingsShuffleReviews;
+
+  /// Deck Settings slider label.
+  ///
+  /// In en, this message translates to:
+  /// **'Target retention'**
+  String get deckSettingsRetention;
+
+  /// Screen 16 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Card'**
+  String get cardEditTitle;
+
+  /// Bold prefix of the reversed-pair info card.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed Pair:'**
+  String get cardEditReversedLabel;
+
+  /// Explains that a reversed note keeps both cards in sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing updates both sides of this note.'**
+  String get cardEditReversedInfo;
+
+  /// Validation error for an empty question on the card editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Question can\'t be empty.'**
+  String get cardQuestionRequired;
+
+  /// Validation error for an empty answer on the card editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer can\'t be empty.'**
+  String get cardAnswerRequired;
+
+  /// Saves card edits.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get cardEditSave;
+
+  /// Form label for the card question.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get cardEditQuestionLabel;
+
+  /// Form label for the card answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer (Markdown)'**
+  String get cardEditAnswerLabel;
+
+  /// Form label for the optional hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint'**
+  String get cardEditHintLabel;
+
+  /// Form label for the optional source.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get cardEditSourceLabel;
+
+  /// Form label for the comma-separated tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get cardEditTagsLabel;
+
+  /// Suspends the card from future study sessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend'**
+  String get cardSuspend;
+
+  /// Brings a suspended card back into study.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsuspend'**
+  String get cardUnsuspend;
+
+  /// Deletes the card's note and both of its cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get cardDelete;
+
+  /// Shown when the card editor opens without a valid card.
+  ///
+  /// In en, this message translates to:
+  /// **'Card not found.'**
+  String get cardNotFound;
+
+  /// Deck title in the study top bar when studying every deck.
+  ///
+  /// In en, this message translates to:
+  /// **'All decks'**
+  String get studyAllDecks;
+
+  /// Progress counter in the study top bar.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {total}'**
+  String studyCount(int current, int total);
+
+  /// Accessibility label of the study close button.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit session'**
+  String get studyExitTooltip;
+
+  /// Accessibility label of the study undo button.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last rating'**
+  String get studyUndoTooltip;
+
+  /// Accessibility label of the study overflow menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Card tools'**
+  String get studyToolsTooltip;
+
+  /// Title of the confirmation when leaving a started session.
+  ///
+  /// In en, this message translates to:
+  /// **'End session?'**
+  String get studyExitTitle;
+
+  /// Body of the leave-session confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is saved. End this session now?'**
+  String get studyExitBody;
+
+  /// Dismisses the leave-session confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep studying'**
+  String get studyKeepStudying;
+
+  /// Confirms leaving the study session.
+  ///
+  /// In en, this message translates to:
+  /// **'End session'**
+  String get studyEndSession;
+
+  /// Pill marking the question side of a study card.
+  ///
+  /// In en, this message translates to:
+  /// **'FRONT'**
+  String get studyFrontPill;
+
+  /// Pill marking the answer side of a study card.
+  ///
+  /// In en, this message translates to:
+  /// **'ANSWER'**
+  String get studyAnswerPill;
+
+  /// Button that reveals the card hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint'**
+  String get studyHintLabel;
+
+  /// Button that hides the card hint again.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide hint'**
+  String get studyHideHint;
+
+  /// Prefix inside the amber hint box.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint:'**
+  String get studyHintPrefix;
+
+  /// Small reminder next to the hint button.
+  ///
+  /// In en, this message translates to:
+  /// **'Think first, then reveal'**
+  String get studyHintPrompt;
+
+  /// Primary button that flips the card to its answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Answer'**
+  String get studyShowAnswer;
+
+  /// Small button that flips an answer back to the question.
+  ///
+  /// In en, this message translates to:
+  /// **'Front'**
+  String get studyFrontSide;
+
+  /// Source line beneath a card answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String studySource(String source);
+
+  /// Study overflow action that cycles the card text size.
+  ///
+  /// In en, this message translates to:
+  /// **'A+ Text size'**
+  String get studyMenuTextSize;
+
+  /// Study overflow action that suspends the current card.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend'**
+  String get studyMenuSuspend;
+
+  /// Study overflow action that opens the card editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit card'**
+  String get studyMenuEditCard;
+
+  /// Fallback shown when the study queue is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards in this session.'**
+  String get studyNoCards;
+
+  /// Session summary headline when the daily goal is not hit.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete!'**
+  String get summaryTitle;
+
+  /// Session summary headline when the daily goal was hit.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal crushed! 🎉'**
+  String get summaryGoalCrushed;
+
+  /// Summary stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards done'**
+  String get summaryCardsDone;
+
+  /// Summary stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get summaryAccuracy;
+
+  /// Summary stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'XP earned'**
+  String get summaryXpEarned;
+
+  /// Summary stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Time spent'**
+  String get summaryTimeSpent;
+
+  /// Primary button on the session summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Awesome!'**
+  String get summaryAwesome;
+
+  /// Summary section for the streak reward.
+  ///
+  /// In en, this message translates to:
+  /// **'🔥 Streak updated'**
+  String get summaryStreak;
+
+  /// Number of days in the updated streak.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String summaryStreakDays(int days);
+
+  /// Summary section for a level-up.
+  ///
+  /// In en, this message translates to:
+  /// **'⬆ Level progress'**
+  String get summaryLevelProgress;
+
+  /// Old and new level after a level-up.
+  ///
+  /// In en, this message translates to:
+  /// **'Lvl {from} → {to}'**
+  String summaryLevels(int from, int to);
+
+  /// Summary section for a newly unlocked badge.
+  ///
+  /// In en, this message translates to:
+  /// **'🏅 Badge unlocked'**
+  String get summaryBadge;
+
+  /// Shown instead of XP until gamification lands in P10.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get summaryXpPlaceholder;
+
+  /// XP earned in the session summary.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String summaryXpValue(int xp);
+
+  /// Headline of the nothing-due empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up!'**
+  String get nothingDueTitle;
+
+  /// Supporting text of the nothing-due empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a breather—your memory is locked in.'**
+  String get nothingDueBody;
+
+  /// Time until the next card becomes due.
+  ///
+  /// In en, this message translates to:
+  /// **'Next card in {time}'**
+  String nothingDueNext(String time);
+
+  /// Shown when nothing is scheduled because no cards exist.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards yet—import a deck to get started.'**
+  String get nothingDueNoCards;
+
+  /// Starts a session that ignores due dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Study anyway'**
+  String get studyAnyway;
+
+  /// Leaves the nothing-due screen for the Home tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get studyBackToHome;
+
+  /// Badge family name.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get badgeFamilyStreak;
+
+  /// Badge family name.
+  ///
+  /// In en, this message translates to:
+  /// **'Decks Created'**
+  String get badgeFamilyDecksCreated;
+
+  /// Badge family name.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals Hit'**
+  String get badgeFamilyGoalsHit;
+
+  /// Badge family name.
+  ///
+  /// In en, this message translates to:
+  /// **'Night Owl'**
+  String get badgeFamilyNightOwl;
+
+  /// Badge family name.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards Reviewed'**
+  String get badgeFamilyCardsReviewed;
+
+  /// Badge family name.
+  ///
+  /// In en, this message translates to:
+  /// **'XP Earned'**
+  String get badgeFamilyXpEarned;
+
+  /// Badge family name.
+  ///
+  /// In en, this message translates to:
+  /// **'Days Studied'**
+  String get badgeFamilyDaysStudied;
+
+  /// Badge family name.
+  ///
+  /// In en, this message translates to:
+  /// **'Early Bird'**
+  String get badgeFamilyEarlyBird;
+
+  /// Badge tier name.
+  ///
+  /// In en, this message translates to:
+  /// **'Bronze'**
+  String get badgeTierBronze;
+
+  /// Badge tier name.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver'**
+  String get badgeTierSilver;
+
+  /// Badge tier name.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get badgeTierGold;
+
+  /// Badge tier name.
+  ///
+  /// In en, this message translates to:
+  /// **'Platinum'**
+  String get badgeTierPlatinum;
+
+  /// Badge tier name.
+  ///
+  /// In en, this message translates to:
+  /// **'Diamond'**
+  String get badgeTierDiamond;
+
+  /// Pill above the level-up pop-up title.
+  ///
+  /// In en, this message translates to:
+  /// **'✨ LEVEL UP'**
+  String get rewardLevelUpPill;
+
+  /// Level-up pop-up title.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} Reached!'**
+  String rewardLevelUpTitle(int level);
+
+  /// Level-up pop-up supporting text.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached a new level. Keep the streak alive!'**
+  String get rewardLevelUpBody;
+
+  /// Primary button on the level-up pop-up.
+  ///
+  /// In en, this message translates to:
+  /// **'Awesome!'**
+  String get rewardLevelUpAction;
+
+  /// Badge pop-up title.
+  ///
+  /// In en, this message translates to:
+  /// **'{family} — {tier} Tier'**
+  String rewardBadgeTitle(String family, String tier);
+
+  /// Badge pop-up supporting text.
+  ///
+  /// In en, this message translates to:
+  /// **'Badge unlocked. Keep going for the next tier.'**
+  String get rewardBadgeBody;
+
+  /// Primary button on the badge pop-up.
+  ///
+  /// In en, this message translates to:
+  /// **'Awesome!'**
+  String get rewardBadgeAction;
+
+  /// Streak-freeze pop-up title.
+  ///
+  /// In en, this message translates to:
+  /// **'Close call!'**
+  String get rewardFreezeTitle;
+
+  /// Streak-freeze pop-up supporting text.
+  ///
+  /// In en, this message translates to:
+  /// **'Your streak freeze saved your {days}-day streak.'**
+  String rewardFreezeBody(int days);
+
+  /// Primary button on the streak-freeze pop-up.
+  ///
+  /// In en, this message translates to:
+  /// **'Phew, got it!'**
+  String get rewardFreezeAction;
+
+  /// Streak-lost pop-up title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {days}-day streak ended'**
+  String rewardStreakLostTitle(int days);
+
+  /// Streak-lost pop-up supporting text.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to spark a brand-new one today?'**
+  String get rewardStreakLostBody;
+
+  /// Primary button on the streak-lost pop-up.
+  ///
+  /// In en, this message translates to:
+  /// **'Start studying'**
+  String get rewardStreakLostStart;
+
+  /// Secondary button on the streak-lost pop-up.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get rewardStreakLostDismiss;
 }
 
 class _AppLocalizationsDelegate

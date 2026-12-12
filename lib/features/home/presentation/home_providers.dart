@@ -50,6 +50,11 @@ class HomeSummary {
 class HomeSummaryNotifier extends AsyncNotifier<HomeSummary> {
   @override
   Future<HomeSummary> build() async {
+    // Rebuild after studying or un-doing an answer.
+    ref.watch(gamificationRevisionProvider);
+    // Resolve a freeze/loss from a day the app was closed before reading.
+    await ref.watch(pendingStreakEventsProvider.future);
+
     final onboarding = ref.watch(onboardingRepositoryProvider);
     final gamification = ref.watch(gamificationSummaryRepositoryProvider);
 

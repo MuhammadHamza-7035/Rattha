@@ -120,6 +120,41 @@ void main() {
     expect(found?.id, inserted.id);
     expect(await cards.findByContentHash('missing'), isNull);
   });
+
+  test('watchDeckCards joins note content for both directions', () async {
+    final deck = await decks.create('Deck');
+    await cards.addNote(_note(deck.id, id: 'forward-only'));
+    await cards.addNote(_note(deck.id, id: 'reversed', reversed: true));
+
+    final entries = await cards.watchDeckCards(deck.id).first;
+    expect(entries, hasLength(3));
+    expect(
+      entries.where((entry) => entry.card.direction == 'reverse'),
+      hasLength(1),
+    );
+    final reversedEntry = entries.firstWhere(
+      (entry) => entry.card.direction == 'reverse',
+    );
+    expect(reversedEntry.note.question, 'Question reversed');
+    expect(reversedEntry.note.reversed, isTrue);
+
+    final found = await cards.findCard(entries.first.card.id);
+    expect(found?.note.question, entries.first.note.question);
+    expect(await cards.findCard('missing'), isNull);
+  });
+
+  test('deleting a note removes both of its cards', () async {
+    final deck = await decks.create('Deck');
+    final note = await cards.addNote(
+      _note(deck.id, id: 'delete-me', reversed: true),
+    );
+    expect(await _cardsFor(database, note.id), hasLength(2));
+
+    await cards.delete(note.id);
+
+    expect(await _cardsFor(database, note.id), isEmpty);
+    expect(await database.select(database.notes).get(), isEmpty);
+  });
 }
 
 Future<List<CardRow>> _cardsFor(AppDatabase database, String noteId) =>

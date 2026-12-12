@@ -14,6 +14,7 @@ class BuildStudyQueue {
   Future<List<Card>> call({
     String? deckId,
     bool allDue = false,
+    bool ignoreDue = false,
     DateTime? now,
   }) async {
     final currentTime = now ?? DateTime.now();
@@ -26,7 +27,8 @@ class BuildStudyQueue {
       final eligible = group.cards
           .where(
             (entry) =>
-                !entry.card.suspended && !entry.card.due.isAfter(currentTime),
+                !entry.card.suspended &&
+                (ignoreDue || !entry.card.due.isAfter(currentTime)),
           )
           .toList();
       final reviews =

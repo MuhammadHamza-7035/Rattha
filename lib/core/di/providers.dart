@@ -6,6 +6,8 @@ import 'package:rattha/features/study/data/study_repository_impl.dart';
 import 'package:rattha/features/study/domain/scheduler.dart';
 import 'package:rattha/features/study/domain/study_repository.dart';
 import 'package:rattha/features/study/domain/usecases/study_use_cases.dart';
+import 'package:rattha/features/settings/data/shared_preferences_settings_repository.dart';
+import 'package:rattha/features/settings/domain/settings_repository.dart';
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
   final database = AppDatabase();
@@ -50,4 +52,9 @@ final getNextDueTimeProvider = Provider<GetNextDueTime>((ref) {
 
 final suspendCardProvider = Provider<SuspendCard>((ref) {
   return SuspendCard(ref.watch(studyRepositoryProvider));
+});
+
+/// Temporary settings implementation for P09 (real persistence in P12).
+final settingsRepositoryProvider = Provider<SettingsRepository>((ref) {
+  return const SharedPreferencesSettingsRepository();
 });

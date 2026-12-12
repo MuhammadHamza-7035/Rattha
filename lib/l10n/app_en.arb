@@ -619,5 +619,587 @@
   "importBackToHome": "Back to Home",
   "@importBackToHome": {
     "description": "Leaves the import flow and returns to the Home tab."
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Dismisses a confirmation sheet without changing anything."
+  },
+  "deckStudy": "Study ({count})",
+  "@deckStudy": {
+    "description": "Primary action of Deck Detail with the number of cards to study today.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "deckStudyAnyway": "Study anyway",
+  "@deckStudyAnyway": {
+    "description": "Deck Detail action label when nothing is due or new."
+  },
+  "deckDuePill": "{count} due",
+  "@deckDuePill": {
+    "description": "Due-count pill on Deck Detail.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "deckNewPill": "{count} new",
+  "@deckNewPill": {
+    "description": "New-count pill on Deck Detail.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "deckLearningPill": "{count} learning",
+  "@deckLearningPill": {
+    "description": "Learning-count pill on Deck Detail.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "deckSearchHint": "Search cards...",
+  "@deckSearchHint": {
+    "description": "Placeholder of the card search field on Deck Detail."
+  },
+  "deckTagAll": "All",
+  "@deckTagAll": {
+    "description": "Tag filter chip that clears the tag selection."
+  },
+  "deckBadgeReversed": "Reversed",
+  "@deckBadgeReversed": {
+    "description": "Pill marking a card that belongs to a reversed note pair."
+  },
+  "deckBadgeSuspended": "Suspended",
+  "@deckBadgeSuspended": {
+    "description": "Pill marking a suspended card."
+  },
+  "deckEmptyCards": "No cards match your search.",
+  "@deckEmptyCards": {
+    "description": "Shown when search and tag filters hide every card."
+  },
+  "deckNoCards": "This deck has no cards yet.",
+  "@deckNoCards": {
+    "description": "Shown when a deck has no cards at all."
+  },
+  "deckNotFound": "Deck not found.",
+  "@deckNotFound": {
+    "description": "Shown when a deck screen opens without a valid deck."
+  },
+  "deckSettingsTooltip": "Deck Settings",
+  "@deckSettingsTooltip": {
+    "description": "Accessibility label of the settings icon on Deck Detail."
+  },
+  "deckDeleteTooltip": "Delete Deck",
+  "@deckDeleteTooltip": {
+    "description": "Accessibility label of the delete icon on Deck Detail."
+  },
+  "deckDeleteDestructive": "DESTRUCTIVE ACTION",
+  "@deckDeleteDestructive": {
+    "description": "Danger pill at the top of the delete-deck sheet."
+  },
+  "deckDeleteTitle": "Delete \"{name}\"?",
+  "@deckDeleteTitle": {
+    "description": "Title of the delete-deck confirmation sheet.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Algorithms"
+      }
+    }
+  },
+  "deckDeleteBody": "This permanently removes all {count} cards and spaced-repetition history in this deck.",
+  "@deckDeleteBody": {
+    "description": "Warns that deleting a deck loses review progress.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "58"
+      }
+    }
+  },
+  "deckDeleteConfirm": "Delete deck",
+  "@deckDeleteConfirm": {
+    "description": "Confirms the deck deletion."
+  },
+  "deckSettingsTitle": "Deck Settings",
+  "@deckSettingsTitle": {
+    "description": "Screen 17 title."
+  },
+  "deckSettingsInherited": "Inherited from {parent}",
+  "@deckSettingsInherited": {
+    "description": "Shown when a sub-deck uses its parent's settings.",
+    "placeholders": {
+      "parent": {
+        "type": "String",
+        "example": "Computer Science"
+      }
+    }
+  },
+  "deckSettingsInheritedFallback": "Inherited from parent",
+  "@deckSettingsInheritedFallback": {
+    "description": "Inherited label when the parent deck name is unknown."
+  },
+  "deckSettingsDefaults": "Using app defaults",
+  "@deckSettingsDefaults": {
+    "description": "Shown for a top-level deck without custom settings."
+  },
+  "deckSettingsDefaultsBody": "No parent deck sets these values yet.",
+  "@deckSettingsDefaultsBody": {
+    "description": "Explains the app-defaults state on Deck Settings."
+  },
+  "deckSettingsInheritedBody": "Changes here create custom settings for this deck.",
+  "@deckSettingsInheritedBody": {
+    "description": "Explains what editing an inherited deck does."
+  },
+  "deckSettingsCustom": "Custom settings",
+  "@deckSettingsCustom": {
+    "description": "Shown when the deck overrides its parent settings."
+  },
+  "deckSettingsCustomBody": "This deck overrides its parent.",
+  "@deckSettingsCustomBody": {
+    "description": "Explains the custom-settings state on Deck Settings."
+  },
+  "deckSettingsCustomize": "Customize",
+  "@deckSettingsCustomize": {
+    "description": "Creates custom settings for this deck."
+  },
+  "deckSettingsNewPerDay": "New cards / day",
+  "@deckSettingsNewPerDay": {
+    "description": "Deck Settings row label."
+  },
+  "deckSettingsMaxReviews": "Max reviews / day",
+  "@deckSettingsMaxReviews": {
+    "description": "Deck Settings row label."
+  },
+  "deckSettingsShuffleNew": "Shuffle new cards",
+  "@deckSettingsShuffleNew": {
+    "description": "Deck Settings row label."
+  },
+  "deckSettingsShuffleReviews": "Shuffle reviews",
+  "@deckSettingsShuffleReviews": {
+    "description": "Deck Settings row label."
+  },
+  "deckSettingsRetention": "Target retention",
+  "@deckSettingsRetention": {
+    "description": "Deck Settings slider label."
+  },
+  "cardEditTitle": "Edit Card",
+  "@cardEditTitle": {
+    "description": "Screen 16 title."
+  },
+  "cardEditReversedLabel": "Reversed Pair:",
+  "@cardEditReversedLabel": {
+    "description": "Bold prefix of the reversed-pair info card."
+  },
+  "cardEditReversedInfo": "Editing updates both sides of this note.",
+  "@cardEditReversedInfo": {
+    "description": "Explains that a reversed note keeps both cards in sync."
+  },
+  "cardQuestionRequired": "Question can't be empty.",
+  "@cardQuestionRequired": {
+    "description": "Validation error for an empty question on the card editor."
+  },
+  "cardAnswerRequired": "Answer can't be empty.",
+  "@cardAnswerRequired": {
+    "description": "Validation error for an empty answer on the card editor."
+  },
+  "cardEditSave": "Save",
+  "@cardEditSave": {
+    "description": "Saves card edits."
+  },
+  "cardEditQuestionLabel": "Question",
+  "@cardEditQuestionLabel": {
+    "description": "Form label for the card question."
+  },
+  "cardEditAnswerLabel": "Answer (Markdown)",
+  "@cardEditAnswerLabel": {
+    "description": "Form label for the card answer."
+  },
+  "cardEditHintLabel": "Hint",
+  "@cardEditHintLabel": {
+    "description": "Form label for the optional hint."
+  },
+  "cardEditSourceLabel": "Source",
+  "@cardEditSourceLabel": {
+    "description": "Form label for the optional source."
+  },
+  "cardEditTagsLabel": "Tags",
+  "@cardEditTagsLabel": {
+    "description": "Form label for the comma-separated tags."
+  },
+  "cardSuspend": "Suspend",
+  "@cardSuspend": {
+    "description": "Suspends the card from future study sessions."
+  },
+  "cardUnsuspend": "Unsuspend",
+  "@cardUnsuspend": {
+    "description": "Brings a suspended card back into study."
+  },
+  "cardDelete": "Delete",
+  "@cardDelete": {
+    "description": "Deletes the card's note and both of its cards."
+  },
+  "cardNotFound": "Card not found.",
+  "@cardNotFound": {
+    "description": "Shown when the card editor opens without a valid card."
+  },
+  "studyAllDecks": "All decks",
+  "@studyAllDecks": {
+    "description": "Deck title in the study top bar when studying every deck."
+  },
+  "studyCount": "{current} / {total}",
+  "@studyCount": {
+    "description": "Progress counter in the study top bar.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "12"
+      },
+      "total": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "studyExitTooltip": "Exit session",
+  "@studyExitTooltip": {
+    "description": "Accessibility label of the study close button."
+  },
+  "studyUndoTooltip": "Undo last rating",
+  "@studyUndoTooltip": {
+    "description": "Accessibility label of the study undo button."
+  },
+  "studyToolsTooltip": "Card tools",
+  "@studyToolsTooltip": {
+    "description": "Accessibility label of the study overflow menu."
+  },
+  "studyExitTitle": "End session?",
+  "@studyExitTitle": {
+    "description": "Title of the confirmation when leaving a started session."
+  },
+  "studyExitBody": "Your progress is saved. End this session now?",
+  "@studyExitBody": {
+    "description": "Body of the leave-session confirmation."
+  },
+  "studyKeepStudying": "Keep studying",
+  "@studyKeepStudying": {
+    "description": "Dismisses the leave-session confirmation."
+  },
+  "studyEndSession": "End session",
+  "@studyEndSession": {
+    "description": "Confirms leaving the study session."
+  },
+  "studyFrontPill": "FRONT",
+  "@studyFrontPill": {
+    "description": "Pill marking the question side of a study card."
+  },
+  "studyAnswerPill": "ANSWER",
+  "@studyAnswerPill": {
+    "description": "Pill marking the answer side of a study card."
+  },
+  "studyHintLabel": "Hint",
+  "@studyHintLabel": {
+    "description": "Button that reveals the card hint."
+  },
+  "studyHideHint": "Hide hint",
+  "@studyHideHint": {
+    "description": "Button that hides the card hint again."
+  },
+  "studyHintPrefix": "Hint:",
+  "@studyHintPrefix": {
+    "description": "Prefix inside the amber hint box."
+  },
+  "studyHintPrompt": "Think first, then reveal",
+  "@studyHintPrompt": {
+    "description": "Small reminder next to the hint button."
+  },
+  "studyShowAnswer": "Show Answer",
+  "@studyShowAnswer": {
+    "description": "Primary button that flips the card to its answer."
+  },
+  "studyFrontSide": "Front",
+  "@studyFrontSide": {
+    "description": "Small button that flips an answer back to the question."
+  },
+  "studySource": "Source: {source}",
+  "@studySource": {
+    "description": "Source line beneath a card answer.",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "CLRS Ch. 22"
+      }
+    }
+  },
+  "studyMenuTextSize": "A+ Text size",
+  "@studyMenuTextSize": {
+    "description": "Study overflow action that cycles the card text size."
+  },
+  "studyMenuSuspend": "Suspend",
+  "@studyMenuSuspend": {
+    "description": "Study overflow action that suspends the current card."
+  },
+  "studyMenuEditCard": "Edit card",
+  "@studyMenuEditCard": {
+    "description": "Study overflow action that opens the card editor."
+  },
+  "studyNoCards": "No cards in this session.",
+  "@studyNoCards": {
+    "description": "Fallback shown when the study queue is empty."
+  },
+  "summaryTitle": "Session complete!",
+  "@summaryTitle": {
+    "description": "Session summary headline when the daily goal is not hit."
+  },
+  "summaryGoalCrushed": "Daily goal crushed! 🎉",
+  "@summaryGoalCrushed": {
+    "description": "Session summary headline when the daily goal was hit."
+  },
+  "summaryCardsDone": "Cards done",
+  "@summaryCardsDone": {
+    "description": "Summary stat label."
+  },
+  "summaryAccuracy": "Accuracy",
+  "@summaryAccuracy": {
+    "description": "Summary stat label."
+  },
+  "summaryXpEarned": "XP earned",
+  "@summaryXpEarned": {
+    "description": "Summary stat label."
+  },
+  "summaryTimeSpent": "Time spent",
+  "@summaryTimeSpent": {
+    "description": "Summary stat label."
+  },
+  "summaryAwesome": "Awesome!",
+  "@summaryAwesome": {
+    "description": "Primary button on the session summary."
+  },
+  "summaryStreak": "🔥 Streak updated",
+  "@summaryStreak": {
+    "description": "Summary section for the streak reward."
+  },
+  "summaryStreakDays": "{days} days",
+  "@summaryStreakDays": {
+    "description": "Number of days in the updated streak.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "15"
+      }
+    }
+  },
+  "summaryLevelProgress": "⬆ Level progress",
+  "@summaryLevelProgress": {
+    "description": "Summary section for a level-up."
+  },
+  "summaryLevels": "Lvl {from} → {to}",
+  "@summaryLevels": {
+    "description": "Old and new level after a level-up.",
+    "placeholders": {
+      "from": {
+        "type": "int",
+        "example": "12"
+      },
+      "to": {
+        "type": "int",
+        "example": "13"
+      }
+    }
+  },
+  "summaryBadge": "🏅 Badge unlocked",
+  "@summaryBadge": {
+    "description": "Summary section for a newly unlocked badge."
+  },
+  "summaryXpPlaceholder": "—",
+  "@summaryXpPlaceholder": {
+    "description": "Shown instead of XP until gamification lands in P10."
+  },
+  "summaryXpValue": "+{xp} XP",
+  "@summaryXpValue": {
+    "description": "XP earned in the session summary.",
+    "placeholders": {
+      "xp": {
+        "type": "int",
+        "example": "210"
+      }
+    }
+  },
+  "nothingDueTitle": "All caught up!",
+  "@nothingDueTitle": {
+    "description": "Headline of the nothing-due empty state."
+  },
+  "nothingDueBody": "Take a breather—your memory is locked in.",
+  "@nothingDueBody": {
+    "description": "Supporting text of the nothing-due empty state."
+  },
+  "nothingDueNext": "Next card in {time}",
+  "@nothingDueNext": {
+    "description": "Time until the next card becomes due.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3h 40m"
+      }
+    }
+  },
+  "nothingDueNoCards": "No cards yet—import a deck to get started.",
+  "@nothingDueNoCards": {
+    "description": "Shown when nothing is scheduled because no cards exist."
+  },
+  "studyAnyway": "Study anyway",
+  "@studyAnyway": {
+    "description": "Starts a session that ignores due dates."
+  },
+  "studyBackToHome": "Back to Home",
+  "@studyBackToHome": {
+    "description": "Leaves the nothing-due screen for the Home tab."
+  },
+  "badgeFamilyStreak": "Streak",
+  "@badgeFamilyStreak": {
+    "description": "Badge family name."
+  },
+  "badgeFamilyDecksCreated": "Decks Created",
+  "@badgeFamilyDecksCreated": {
+    "description": "Badge family name."
+  },
+  "badgeFamilyGoalsHit": "Goals Hit",
+  "@badgeFamilyGoalsHit": {
+    "description": "Badge family name."
+  },
+  "badgeFamilyNightOwl": "Night Owl",
+  "@badgeFamilyNightOwl": {
+    "description": "Badge family name."
+  },
+  "badgeFamilyCardsReviewed": "Cards Reviewed",
+  "@badgeFamilyCardsReviewed": {
+    "description": "Badge family name."
+  },
+  "badgeFamilyXpEarned": "XP Earned",
+  "@badgeFamilyXpEarned": {
+    "description": "Badge family name."
+  },
+  "badgeFamilyDaysStudied": "Days Studied",
+  "@badgeFamilyDaysStudied": {
+    "description": "Badge family name."
+  },
+  "badgeFamilyEarlyBird": "Early Bird",
+  "@badgeFamilyEarlyBird": {
+    "description": "Badge family name."
+  },
+  "badgeTierBronze": "Bronze",
+  "@badgeTierBronze": {
+    "description": "Badge tier name."
+  },
+  "badgeTierSilver": "Silver",
+  "@badgeTierSilver": {
+    "description": "Badge tier name."
+  },
+  "badgeTierGold": "Gold",
+  "@badgeTierGold": {
+    "description": "Badge tier name."
+  },
+  "badgeTierPlatinum": "Platinum",
+  "@badgeTierPlatinum": {
+    "description": "Badge tier name."
+  },
+  "badgeTierDiamond": "Diamond",
+  "@badgeTierDiamond": {
+    "description": "Badge tier name."
+  },
+  "rewardLevelUpPill": "✨ LEVEL UP",
+  "@rewardLevelUpPill": {
+    "description": "Pill above the level-up pop-up title."
+  },
+  "rewardLevelUpTitle": "Level {level} Reached!",
+  "@rewardLevelUpTitle": {
+    "description": "Level-up pop-up title.",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "example": "13"
+      }
+    }
+  },
+  "rewardLevelUpBody": "You reached a new level. Keep the streak alive!",
+  "@rewardLevelUpBody": {
+    "description": "Level-up pop-up supporting text."
+  },
+  "rewardLevelUpAction": "Awesome!",
+  "@rewardLevelUpAction": {
+    "description": "Primary button on the level-up pop-up."
+  },
+  "rewardBadgeTitle": "{family} — {tier} Tier",
+  "@rewardBadgeTitle": {
+    "description": "Badge pop-up title.",
+    "placeholders": {
+      "family": {
+        "type": "String",
+        "example": "Cards Reviewed"
+      },
+      "tier": {
+        "type": "String",
+        "example": "Gold"
+      }
+    }
+  },
+  "rewardBadgeBody": "Badge unlocked. Keep going for the next tier.",
+  "@rewardBadgeBody": {
+    "description": "Badge pop-up supporting text."
+  },
+  "rewardBadgeAction": "Awesome!",
+  "@rewardBadgeAction": {
+    "description": "Primary button on the badge pop-up."
+  },
+  "rewardFreezeTitle": "Close call!",
+  "@rewardFreezeTitle": {
+    "description": "Streak-freeze pop-up title."
+  },
+  "rewardFreezeBody": "Your streak freeze saved your {days}-day streak.",
+  "@rewardFreezeBody": {
+    "description": "Streak-freeze pop-up supporting text.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "14"
+      }
+    }
+  },
+  "rewardFreezeAction": "Phew, got it!",
+  "@rewardFreezeAction": {
+    "description": "Primary button on the streak-freeze pop-up."
+  },
+  "rewardStreakLostTitle": "Your {days}-day streak ended",
+  "@rewardStreakLostTitle": {
+    "description": "Streak-lost pop-up title.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "14"
+      }
+    }
+  },
+  "rewardStreakLostBody": "Ready to spark a brand-new one today?",
+  "@rewardStreakLostBody": {
+    "description": "Streak-lost pop-up supporting text."
+  },
+  "rewardStreakLostStart": "Start studying",
+  "@rewardStreakLostStart": {
+    "description": "Primary button on the streak-lost pop-up."
+  },
+  "rewardStreakLostDismiss": "Dismiss",
+  "@rewardStreakLostDismiss": {
+    "description": "Secondary button on the streak-lost pop-up."
   }
 }

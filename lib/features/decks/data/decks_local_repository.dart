@@ -321,6 +321,40 @@ class DriftCardRepository implements CardRepository {
   }
 
   @override
+  Stream<List<DeckCardEntry>> watchDeckCards(String deckId) {
+    final query =
+        _database.select(_database.cards).join([
+            innerJoin(
+              _database.notes,
+              _database.notes.id.equalsExp(_database.cards.noteId),
+            ),
+          ])
+          ..where(_database.notes.deckId.equals(deckId))
+          ..orderBy([
+            OrderingTerm.asc(_database.notes.createdAt),
+            OrderingTerm.asc(_database.cards.direction),
+          ]);
+    return query.watch().map((rows) => [for (final row in rows) _entry(row)]);
+  }
+
+  @override
+  Future<DeckCardEntry?> findCard(String cardId) async {
+    final query = _database.select(_database.cards).join([
+      innerJoin(
+        _database.notes,
+        _database.notes.id.equalsExp(_database.cards.noteId),
+      ),
+    ])..where(_database.cards.id.equals(cardId));
+    final row = await query.getSingleOrNull();
+    return row == null ? null : _entry(row);
+  }
+
+  DeckCardEntry _entry(TypedResult row) => DeckCardEntry(
+    card: _cardFromRow(row.readTable(_database.cards)),
+    note: _noteFromRow(row.readTable(_database.notes)),
+  );
+
+  @override
   Future<Note> addNote(Note note) async {
     final id = note.id.isEmpty ? _uuid.v4() : note.id;
     final now = note.updatedAt;
@@ -375,9 +409,25 @@ class DriftCardRepository implements CardRepository {
 
   @override
   Future<void> delete(String noteId) async {
-    await (_database.delete(
-      _database.notes,
-    )..where((note) => note.id.equals(noteId))).go();
+    // Foreign-key cascades are not guaranteed on every platform, so remove
+    // the cards and their review logs explicitly.
+    await _database.transaction(() async {
+      final cardRows = await (_database.select(
+        _database.cards,
+      )..where((card) => card.noteId.equals(noteId))).get();
+      final cardIds = cardRows.map((card) => card.id).toSet();
+      if (cardIds.isNotEmpty) {
+        await (_database.delete(
+          _database.reviewLogs,
+        )..where((log) => log.cardId.isIn(cardIds))).go();
+        await (_database.delete(
+          _database.cards,
+        )..where((card) => card.id.isIn(cardIds))).go();
+      }
+      await (_database.delete(
+        _database.notes,
+      )..where((note) => note.id.equals(noteId))).go();
+    });
   }
 
   @override

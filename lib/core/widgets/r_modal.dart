@@ -7,14 +7,23 @@ class RDialog extends StatelessWidget {
     super.key,
     required this.title,
     this.message,
+    this.header,
     this.content,
     this.actions = const [],
+    this.centered = false,
   });
 
   final String title;
   final String? message;
+
+  /// Optional illustration shown above the title (celebration dialogs).
+  final Widget? header;
+
   final Widget? content;
   final List<Widget> actions;
+
+  /// Centers the title and message for celebration dialogs.
+  final bool centered;
 
   @override
   Widget build(BuildContext context) {
@@ -42,10 +51,14 @@ class RDialog extends StatelessWidget {
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: centered
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.start,
         children: [
+          if (header != null) ...[header!, const SizedBox(height: 10)],
           Text(
             title,
+            textAlign: centered ? TextAlign.center : TextAlign.start,
             style: TextStyle(
               fontFamily: 'Nunito',
               fontSize: 18,
@@ -57,6 +70,7 @@ class RDialog extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               message!,
+              textAlign: centered ? TextAlign.center : TextAlign.start,
               style: TextStyle(
                 fontFamily: 'Nunito',
                 fontSize: 12,

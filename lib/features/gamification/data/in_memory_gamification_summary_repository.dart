@@ -1,10 +1,11 @@
 import 'package:rattha/features/gamification/domain/gamification_summary.dart';
+import 'package:rattha/features/gamification/domain/streak.dart';
 
-/// Placeholder gamification data for the Home tab.
+/// Legacy placeholder from P07, kept only so older tests and imports compile.
 ///
-/// REPLACED IN P10 by the real XP / level / streak engine backed by Drift.
-/// Nothing here is persisted; the numbers are copied from the design sample so
-/// Home can be built and reviewed before the engine exists.
+/// REPLACED IN P10 by `DriftGamificationRepository`. Nothing in the app wires
+/// this class any more.
+@Deprecated('Use DriftGamificationRepository (wired by gamification_providers)')
 class InMemoryGamificationSummaryRepository
     implements GamificationSummaryRepository {
   const InMemoryGamificationSummaryRepository({
@@ -24,4 +25,8 @@ class InMemoryGamificationSummaryRepository
 
   @override
   Future<GamificationSummary> getSummary() async => summary;
+
+  @override
+  Future<List<StreakEvent>> resolvePendingStreak(DateTime now) async =>
+      const [];
 }

@@ -3,10 +3,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rattha/core/router/routes.dart';
+import 'package:rattha/core/di/providers.dart';
 import 'package:rattha/core/theme/ratt_tokens.dart';
 import 'package:rattha/core/widgets/confetti_overlay.dart';
 import 'package:rattha/core/widgets/r_button.dart';
 import 'package:rattha/core/widgets/r_pill.dart';
+import 'package:rattha/features/decks/domain/deck_domain.dart';
 import 'package:rattha/features/importer/domain/markdown_card_parser.dart';
 import 'package:rattha/features/importer/presentation/import_session_notifier.dart';
 import 'package:rattha/l10n/app_localizations.dart';
@@ -89,7 +91,7 @@ class ImportSuccessScreen extends ConsumerWidget {
                 RButton(
                   label: l10n.importStudyNow,
                   icon: Icons.bolt,
-                  onPressed: () => _studyNow(context),
+                  onPressed: () => _studyNow(context, ref),
                 ),
                 const SizedBox(height: 10),
                 RButton(
@@ -108,11 +110,27 @@ class ImportSuccessScreen extends ConsumerWidget {
     );
   }
 
-  void _studyNow(BuildContext context) {
-    // P09 registers AppRoutePaths.study; the import result only carries deck
-    // names, so the flow returns a stub until the study screen exists.
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context).comingSoon)),
+  Future<void> _studyNow(BuildContext context, WidgetRef ref) async {
+    final result = ref.read(importSessionNotifierProvider).result;
+    String? deckId;
+    if (result != null && result.deckNames.isNotEmpty) {
+      final nodes = await ref.read(deckRepositoryProvider).watchTree().first;
+      deckId = _findDeckId(nodes, result.deckNames.first);
+    }
+    if (!context.mounted) return;
+    context.pushReplacementNamed(
+      AppRouteNames.study,
+      queryParameters: {'deck': deckId ?? 'all'},
     );
+    ref.read(importSessionNotifierProvider.notifier).reset();
+  }
+
+  String? _findDeckId(List<DeckTreeNode> nodes, String name) {
+    for (final node in nodes) {
+      if (node.deck.name == name) return node.deck.id;
+      final nested = _findDeckId(node.children, name);
+      if (nested != null) return nested;
+    }
+    return null;
   }
 }

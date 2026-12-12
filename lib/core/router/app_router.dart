@@ -2,6 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rattha/core/router/app_shell.dart';
 import 'package:rattha/core/router/routes.dart';
+import 'package:rattha/features/decks/presentation/screens/card_edit_screen.dart';
+import 'package:rattha/features/decks/presentation/screens/deck_detail_screen.dart';
+import 'package:rattha/features/decks/presentation/screens/deck_settings_screen.dart';
 import 'package:rattha/features/home/presentation/screens/home_screen.dart';
 import 'package:rattha/features/importer/presentation/screens/import_fix_card_screen.dart';
 import 'package:rattha/features/importer/presentation/screens/import_input_screen.dart';
@@ -13,6 +16,10 @@ import 'package:rattha/features/onboarding/presentation/screens/notification_per
 import 'package:rattha/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:rattha/features/onboarding/presentation/screens/welcome_screen.dart';
 import 'package:rattha/features/profile/presentation/screens/profile_screen.dart';
+import 'package:rattha/features/study/domain/session_rewards.dart';
+import 'package:rattha/features/study/presentation/nothing_due_screen.dart';
+import 'package:rattha/features/study/presentation/session_summary_screen.dart';
+import 'package:rattha/features/study/presentation/study_screen.dart';
 
 /// The app router. Only the P02 screens exist so far; constants for the
 /// remaining screens live in `routes.dart`.
@@ -63,6 +70,57 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutePaths.importSuccess,
         name: AppRouteNames.importSuccess,
         builder: (context, state) => const ImportSuccessScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.deckDetail,
+        name: AppRouteNames.deckDetail,
+        builder: (context, state) =>
+            DeckDetailScreen(deckId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutePaths.deckSettings,
+        name: AppRouteNames.deckSettings,
+        builder: (context, state) =>
+            DeckSettingsScreen(deckId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutePaths.cardDetail,
+        name: AppRouteNames.cardDetail,
+        builder: (context, state) =>
+            CardEditScreen(cardId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutePaths.study,
+        name: AppRouteNames.study,
+        builder: (context, state) {
+          final deck = state.uri.queryParameters['deck'];
+          return StudyScreen(
+            deckId: deck == null || deck == 'all' ? null : deck,
+            anyway: state.uri.queryParameters['anyway'] == 'true',
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutePaths.studySummary,
+        name: AppRouteNames.studySummary,
+        builder: (context, state) {
+          return SessionSummaryScreen(
+            goalHit: state.uri.queryParameters['goalHit'] == 'true',
+            rewards: state.extra is SessionRewards
+                ? state.extra! as SessionRewards
+                : SessionRewards.empty,
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutePaths.nothingDue,
+        name: AppRouteNames.nothingDue,
+        builder: (context, state) {
+          final deck = state.uri.queryParameters['deck'];
+          return NothingDueScreen(
+            deckId: deck == null || deck == 'all' ? null : deck,
+          );
+        },
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
