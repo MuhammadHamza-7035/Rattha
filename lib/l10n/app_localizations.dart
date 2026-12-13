@@ -1782,6 +1782,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reviews on this day'**
   String get profileReviewsTooltip;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsStudySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get settingsStudySection;
+
+  /// No description provided for @settingsDailyGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get settingsDailyGoal;
+
+  /// No description provided for @settingsDailyGoalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} cards'**
+  String settingsDailyGoalValue(int count);
+
+  /// No description provided for @settingsLearningSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning steps'**
+  String get settingsLearningSteps;
+
+  /// No description provided for @settingsSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get settingsSound;
+
+  /// No description provided for @settingsHaptics.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptics'**
+  String get settingsHaptics;
+
+  /// No description provided for @settingsReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get settingsReminders;
+
+  /// No description provided for @settingsDailyNudge.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily nudge'**
+  String get settingsDailyNudge;
+
+  /// No description provided for @settingsReminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get settingsReminderTime;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsSupportLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Support & legal'**
+  String get settingsSupportLegal;
+
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settingsPrivacyPolicy;
+
+  /// No description provided for @settingsTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get settingsTerms;
+
+  /// No description provided for @settingsContactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get settingsContactSupport;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsBackupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & Restore'**
+  String get settingsBackupRestore;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String settingsVersion(String version);
+
+  /// No description provided for @settingsDailyGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get settingsDailyGoalTitle;
+
+  /// No description provided for @settingsDailyGoalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards per day'**
+  String get settingsDailyGoalHint;
+
+  /// No description provided for @settingsLearningStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Global learning steps'**
+  String get settingsLearningStepsTitle;
+
+  /// No description provided for @settingsLearningStepsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes, separated by commas'**
+  String get settingsLearningStepsHint;
+
+  /// No description provided for @settingsMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}m'**
+  String settingsMinutes(int minutes);
+
+  /// No description provided for @settingsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get settingsSave;
+
+  /// No description provided for @settingsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get settingsCancel;
+
+  /// No description provided for @settingsLegalPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'This text will be added from the project documentation before release.'**
+  String get settingsLegalPlaceholder;
+
+  /// No description provided for @settingsReminderNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to review your cards'**
+  String get settingsReminderNotification;
+
+  /// No description provided for @settingsReminderChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily review reminders'**
+  String get settingsReminderChannelName;
+
+  /// No description provided for @settingsReminderChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'A once-daily study reminder.'**
+  String get settingsReminderChannel;
+
+  /// No description provided for @settingsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your settings.'**
+  String get settingsSaveFailed;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & Restore'**
+  String get backupTitle;
+
+  /// No description provided for @backupExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export backup'**
+  String get backupExportTitle;
+
+  /// No description provided for @backupExportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Save all decks, review history, and settings into one portable JSON file.'**
+  String get backupExportDescription;
+
+  /// No description provided for @backupImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from file'**
+  String get backupImportTitle;
+
+  /// No description provided for @backupImportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a previously exported Rattha backup.'**
+  String get backupImportDescription;
+
+  /// No description provided for @backupExportButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Export backup'**
+  String get backupExportButton;
+
+  /// No description provided for @backupChooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose backup file'**
+  String get backupChooseFile;
+
+  /// No description provided for @backupConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace local data?'**
+  String get backupConfirmTitle;
+
+  /// No description provided for @backupConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces all local data. This cannot be undone.'**
+  String get backupConfirmMessage;
+
+  /// No description provided for @backupRestoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore backup'**
+  String get backupRestoreAction;
+
+  /// No description provided for @backupCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get backupCancel;
+
+  /// No description provided for @backupExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup ready to share.'**
+  String get backupExported;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored.'**
+  String get backupRestored;
+
+  /// No description provided for @backupInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a valid Rattha backup.'**
+  String get backupInvalid;
+
+  /// No description provided for @backupExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export the backup.'**
+  String get backupExportFailed;
+
+  /// No description provided for @backupRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not restore the backup.'**
+  String get backupRestoreFailed;
 }
 
 class _AppLocalizationsDelegate

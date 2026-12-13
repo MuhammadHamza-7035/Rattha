@@ -5,6 +5,7 @@ import 'package:rattha/core/router/routes.dart';
 import 'package:rattha/features/decks/presentation/screens/card_edit_screen.dart';
 import 'package:rattha/features/decks/presentation/screens/deck_detail_screen.dart';
 import 'package:rattha/features/decks/presentation/screens/deck_settings_screen.dart';
+import 'package:rattha/features/backup/presentation/backup_restore_screen.dart';
 import 'package:rattha/features/home/presentation/screens/home_screen.dart';
 import 'package:rattha/features/importer/presentation/screens/import_fix_card_screen.dart';
 import 'package:rattha/features/importer/presentation/screens/import_input_screen.dart';
@@ -20,6 +21,7 @@ import 'package:rattha/features/study/domain/session_rewards.dart';
 import 'package:rattha/features/study/presentation/nothing_due_screen.dart';
 import 'package:rattha/features/study/presentation/session_summary_screen.dart';
 import 'package:rattha/features/study/presentation/study_screen.dart';
+import 'package:rattha/features/settings/presentation/settings_screen.dart';
 
 /// The app router. Only the P02 screens exist so far; constants for the
 /// remaining screens live in `routes.dart`.
@@ -131,6 +133,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutePaths.badges,
         name: AppRouteNames.badges,
         builder: (context, state) => const BadgesGalleryScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.settings,
+        name: AppRouteNames.settings,
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.backupRestore,
+        name: AppRouteNames.backupRestore,
+        builder: (context, state) => const BackupRestoreScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.legalText,
+        name: AppRouteNames.legalText,
+        builder: (context, state) =>
+            LegalTextScreen(document: state.pathParameters['document']!),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>

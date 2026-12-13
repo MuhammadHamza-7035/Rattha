@@ -36,6 +36,7 @@ abstract final class AppRouteNames {
   static const account = 'account';
   static const blockedUsers = 'blocked-users';
   static const backupRestore = 'backup-restore';
+  static const legalText = 'legal-text';
 }
 
 /// Paths for every Rattha screen. Dynamic screens carry their ids as params.
@@ -72,4 +73,5 @@ abstract final class AppRoutePaths {
   static const account = '/settings/account';
   static const blockedUsers = '/settings/blocked';
   static const backupRestore = '/settings/backup';
+  static const legalText = '/settings/legal/:document';
 }

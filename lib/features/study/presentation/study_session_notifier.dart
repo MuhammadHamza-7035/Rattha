@@ -7,6 +7,8 @@ import 'package:rattha/features/gamification/domain/gamification_repository.dart
 import 'package:rattha/features/gamification/domain/streak.dart';
 import 'package:rattha/features/gamification/domain/xp.dart';
 import 'package:rattha/features/gamification/gamification_providers.dart';
+import 'package:rattha/features/settings/domain/settings_repository.dart';
+import 'package:rattha/features/settings/presentation/settings_providers.dart';
 import 'package:rattha/features/study/domain/scheduler.dart';
 import 'package:rattha/features/study/domain/session_rewards.dart';
 import 'package:rattha/features/study/domain/study_repository.dart' as study;
@@ -177,10 +179,16 @@ class StudySessionNotifier extends Notifier<StudySessionState> {
     if (card == null || !state.flipped) {
       return;
     }
+    final repository = ref.read(settingsRepositoryProvider);
+    final learningSteps = repository is SettingsPreferencesRepository
+        ? (await (repository as SettingsPreferencesRepository).readSnapshot())
+              .learningSteps
+        : const [Duration(minutes: 1), Duration(minutes: 10)];
     final event = await ref.read(answerCardProvider)(
       cardId: card.id,
       rating: rating,
       now: DateTime.now(),
+      learningSteps: learningSteps,
     );
     if (event == null) return;
     final recorded = await ref
@@ -286,6 +294,15 @@ class StudySessionNotifier extends Notifier<StudySessionState> {
     _finalized = true;
     state = state.copyWith(rewards: _lastRewards);
     ref.read(gamificationRevisionProvider.notifier).bump();
+    final settingsRepository = ref.read(settingsRepositoryProvider);
+    if (settingsRepository is SettingsPreferencesRepository) {
+      final settings =
+          await (settingsRepository as SettingsPreferencesRepository)
+              .readSnapshot();
+      if (settings.remindersEnabled) {
+        await ref.read(reminderServiceProvider).reschedule(settings);
+      }
+    }
     return _lastRewards;
   }
 
@@ -340,6 +357,11 @@ class StudySessionNotifier extends Notifier<StudySessionState> {
     final cardWithSettings = await ref
         .read(studyRepositoryProvider)
         .getCardWithSettings(card.id);
+    final repository = ref.read(settingsRepositoryProvider);
+    final learningSteps = repository is SettingsPreferencesRepository
+        ? (await (repository as SettingsPreferencesRepository).readSnapshot())
+              .learningSteps
+        : const [Duration(minutes: 1), Duration(minutes: 10)];
     final preview = cardWithSettings == null
         ? null
         : ref
@@ -350,6 +372,7 @@ class StudySessionNotifier extends Notifier<StudySessionState> {
                 ScheduleParams(
                   desiredRetention:
                       cardWithSettings.settings.targetRetention ?? 0.9,
+                  learningSteps: learningSteps,
                 ),
               );
 

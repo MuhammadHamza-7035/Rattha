@@ -14,6 +14,7 @@ import 'package:rattha/core/widgets/r_progress_bar.dart';
 import 'package:rattha/core/widgets/r_top_bar.dart';
 import 'package:rattha/core/widgets/rating_button.dart';
 import 'package:rattha/features/decks/domain/deck_domain.dart';
+import 'package:rattha/features/settings/domain/settings_repository.dart';
 import 'package:rattha/features/study/domain/study_repository.dart' as study;
 import 'package:rattha/features/study/presentation/study_session_notifier.dart';
 import 'package:rattha/features/study/presentation/widgets/answer_markdown.dart';
@@ -86,11 +87,17 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   }
 
   Future<void> _rate(study.Rating rating) async {
-    final haptics = await ref
-        .read(settingsRepositoryProvider)
-        .isHapticsEnabled();
+    final repository = ref.read(settingsRepositoryProvider);
+    final snapshot = repository is SettingsPreferencesRepository
+        ? await (repository as SettingsPreferencesRepository).readSnapshot()
+        : null;
+    final haptics =
+        snapshot?.hapticsEnabled ?? await repository.isHapticsEnabled();
     if (haptics) {
       await HapticFeedback.mediumImpact();
+    }
+    if (snapshot?.soundEnabled ?? false) {
+      await SystemSound.play(SystemSoundType.click);
     }
     await ref.read(studySessionNotifierProvider.notifier).rate(rating);
     if (!mounted) return;

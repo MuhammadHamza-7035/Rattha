@@ -984,4 +984,152 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileReviewsTooltip => 'Reviews on this day';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsStudySection => 'Study';
+
+  @override
+  String get settingsDailyGoal => 'Daily goal';
+
+  @override
+  String settingsDailyGoalValue(int count) {
+    return '$count cards';
+  }
+
+  @override
+  String get settingsLearningSteps => 'Learning steps';
+
+  @override
+  String get settingsSound => 'Sound';
+
+  @override
+  String get settingsHaptics => 'Haptics';
+
+  @override
+  String get settingsReminders => 'Reminders';
+
+  @override
+  String get settingsDailyNudge => 'Daily nudge';
+
+  @override
+  String get settingsReminderTime => 'Reminder time';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsSupportLegal => 'Support & legal';
+
+  @override
+  String get settingsPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get settingsTerms => 'Terms';
+
+  @override
+  String get settingsContactSupport => 'Contact support';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String get settingsBackupRestore => 'Backup & Restore';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get settingsDailyGoalTitle => 'Daily goal';
+
+  @override
+  String get settingsDailyGoalHint => 'Cards per day';
+
+  @override
+  String get settingsLearningStepsTitle => 'Global learning steps';
+
+  @override
+  String get settingsLearningStepsHint => 'Minutes, separated by commas';
+
+  @override
+  String settingsMinutes(int minutes) {
+    return '${minutes}m';
+  }
+
+  @override
+  String get settingsSave => 'Save';
+
+  @override
+  String get settingsCancel => 'Cancel';
+
+  @override
+  String get settingsLegalPlaceholder =>
+      'This text will be added from the project documentation before release.';
+
+  @override
+  String get settingsReminderNotification => 'Time to review your cards';
+
+  @override
+  String get settingsReminderChannelName => 'Daily review reminders';
+
+  @override
+  String get settingsReminderChannel => 'A once-daily study reminder.';
+
+  @override
+  String get settingsSaveFailed => 'Could not save your settings.';
+
+  @override
+  String get backupTitle => 'Backup & Restore';
+
+  @override
+  String get backupExportTitle => 'Export backup';
+
+  @override
+  String get backupExportDescription =>
+      'Save all decks, review history, and settings into one portable JSON file.';
+
+  @override
+  String get backupImportTitle => 'Import from file';
+
+  @override
+  String get backupImportDescription =>
+      'Restore from a previously exported Rattha backup.';
+
+  @override
+  String get backupExportButton => 'Export backup';
+
+  @override
+  String get backupChooseFile => 'Choose backup file';
+
+  @override
+  String get backupConfirmTitle => 'Replace local data?';
+
+  @override
+  String get backupConfirmMessage =>
+      'Replaces all local data. This cannot be undone.';
+
+  @override
+  String get backupRestoreAction => 'Restore backup';
+
+  @override
+  String get backupCancel => 'Cancel';
+
+  @override
+  String get backupExported => 'Backup ready to share.';
+
+  @override
+  String get backupRestored => 'Backup restored.';
+
+  @override
+  String get backupInvalid => 'This file is not a valid Rattha backup.';
+
+  @override
+  String get backupExportFailed => 'Could not export the backup.';
+
+  @override
+  String get backupRestoreFailed => 'Could not restore the backup.';
 }
