@@ -183,7 +183,7 @@ class _GreetingHeader extends StatelessWidget {
 
     return Row(
       children: [
-        const RAvatar(size: 40),
+        RAvatar(avatarId: summary?.avatarId ?? 'owl', size: 40),
         const SizedBox(width: 10),
         Expanded(
           child: Column(

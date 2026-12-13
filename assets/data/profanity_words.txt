@@ -1,0 +1,60 @@
+# Rattha profanity list (one word per line).
+# Lowercase, ASCII. The matcher also normalizes leetspeak (0->o, 1->i, 3->e,
+# 4->a, 5->s, 7->t, @->a, $->s) and ignores separators like _ . -
+# Keep this list short and unambiguous: it is a first line of defense, not a
+# complete moderation system.
+ass
+asshole
+assholes
+bastard
+bastards
+bitch
+bitches
+bitchy
+blowjob
+bollocks
+bullshit
+cunt
+cunts
+dick
+dickhead
+dildo
+douche
+douchebag
+fag
+faggot
+faggots
+fuck
+fucked
+fucker
+fuckers
+fucking
+handjob
+hitler
+jizz
+kike
+motherfucker
+nazi
+nigga
+nigger
+niggers
+penis
+porn
+porno
+prick
+pussy
+rape
+rapist
+retard
+retarded
+shit
+shits
+shitty
+slut
+sluts
+spic
+tranny
+twat
+wanker
+whore
+whores

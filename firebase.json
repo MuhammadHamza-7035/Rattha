@@ -1,0 +1,24 @@
+{
+  "firestore": {
+    "rules": "firebase/firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "rattha-281a7",
+          "appId": "1:533998002757:android:0f20252e93a885f218392c",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "rattha-281a7",
+          "configurations": {
+            "android": "1:533998002757:android:0f20252e93a885f218392c"
+          }
+        }
+      }
+    }
+  }
+}

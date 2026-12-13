@@ -82,6 +82,29 @@ class ProfileOverview {
   final int totalCards;
   final DateTime joinedAt;
   final List<String> showcaseBadgeIds;
+
+  ProfileOverview copyWith({
+    String? displayName,
+    String? avatarId,
+    bool? isGuest,
+    List<String>? showcaseBadgeIds,
+  }) {
+    return ProfileOverview(
+      displayName: displayName ?? this.displayName,
+      avatarId: avatarId ?? this.avatarId,
+      isGuest: isGuest ?? this.isGuest,
+      totalXp: totalXp,
+      level: level,
+      xpInLevel: xpInLevel,
+      xpForNextLevel: xpForNextLevel,
+      currentStreak: currentStreak,
+      bestStreak: bestStreak,
+      cardsReviewed: cardsReviewed,
+      totalCards: totalCards,
+      joinedAt: joinedAt,
+      showcaseBadgeIds: showcaseBadgeIds ?? this.showcaseBadgeIds,
+    );
+  }
 }
 
 class ProfileStatsSnapshot {

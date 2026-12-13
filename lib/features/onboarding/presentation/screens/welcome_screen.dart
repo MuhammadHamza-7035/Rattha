@@ -6,29 +6,52 @@ import 'package:rattha/core/router/routes.dart';
 import 'package:rattha/core/theme/ratt_tokens.dart';
 import 'package:rattha/core/widgets/r_button.dart';
 import 'package:rattha/core/widgets/r_pill.dart';
+import 'package:rattha/features/auth/auth_providers.dart';
+import 'package:rattha/features/auth/domain/auth_failure.dart';
+import 'package:rattha/features/auth/presentation/auth_error_text.dart';
+import 'package:rattha/features/auth/presentation/auth_flow.dart';
 import 'package:rattha/features/onboarding/presentation/providers/onboarding_providers.dart';
 import 'package:rattha/l10n/app_localizations.dart';
 
 /// Screen 02 — first-run entry point with Google / Email / guest options.
-class WelcomeScreen extends ConsumerWidget {
+class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
 
-  void _showComingSoon(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context).comingSoon)),
-    );
-  }
+  @override
+  ConsumerState<WelcomeScreen> createState() => _WelcomeScreenState();
+}
 
-  Future<void> _continueAsGuest(BuildContext context, WidgetRef ref) async {
+class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
+  bool _busy = false;
+
+  Future<void> _continueAsGuest() async {
     await ref.read(onboardingRepositoryProvider).setGuestMode(guest: true);
-    if (!context.mounted) {
-      return;
-    }
+    if (!mounted) return;
     context.go(AppRoutePaths.notificationPermission);
   }
 
+  Future<void> _continueWithGoogle() async {
+    if (_busy) return;
+    final l10n = AppLocalizations.of(context);
+    setState(() => _busy = true);
+    try {
+      await ref.read(authRepositoryProvider).signInGoogle();
+      if (!mounted) return;
+      await finishAuthFlow(context, ref, createdAccount: false);
+    } on AuthFailure catch (failure) {
+      if (!mounted) return;
+      if (failure.code != AuthFailureCode.cancelled) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(authFailureText(l10n, failure))));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final colors = context.colors;
     final l10n = AppLocalizations.of(context);
 
@@ -88,20 +111,22 @@ class WelcomeScreen extends ConsumerWidget {
               RButton(
                 label: l10n.continueWithGoogle,
                 icon: Icons.g_mobiledata,
-                onPressed: () => _showComingSoon(context),
+                onPressed: _busy ? null : _continueWithGoogle,
               ),
               const SizedBox(height: 12),
               RButton(
                 label: l10n.continueWithEmail,
                 variant: RButtonVariant.secondary,
                 icon: Icons.mail_outline,
-                onPressed: () => _showComingSoon(context),
+                onPressed: _busy
+                    ? null
+                    : () => context.pushNamed(AppRouteNames.emailAuth),
               ),
               const SizedBox(height: 6),
               RButton(
                 label: l10n.skipForNow,
                 variant: RButtonVariant.text,
-                onPressed: () => _continueAsGuest(context, ref),
+                onPressed: _busy ? null : _continueAsGuest,
               ),
             ],
           ),

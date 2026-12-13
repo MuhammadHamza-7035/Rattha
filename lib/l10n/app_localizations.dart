@@ -2058,6 +2058,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not restore the backup.'**
   String get backupRestoreFailed;
+
+  /// No description provided for @emailAuthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Account'**
+  String get emailAuthTitle;
+
+  /// No description provided for @authSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get authSignIn;
+
+  /// No description provided for @authSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get authSignUp;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get authEmailLabel;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authConfirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirmPasswordLabel;
+
+  /// No description provided for @authEmailLooksGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks good!'**
+  String get authEmailLooksGood;
+
+  /// No description provided for @authEmailEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address.'**
+  String get authEmailEmpty;
+
+  /// No description provided for @authEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get authEmailInvalid;
+
+  /// No description provided for @authPasswordEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get authPasswordEmpty;
+
+  /// No description provided for @authPasswordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be at least 8 characters.'**
+  String get authPasswordTooShort;
+
+  /// No description provided for @authPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get authPasswordMismatch;
+
+  /// No description provided for @authForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get authForgotPassword;
+
+  /// No description provided for @authTogglePasswordVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide password'**
+  String get authTogglePasswordVisibility;
+
+  /// No description provided for @forgotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get forgotTitle;
+
+  /// No description provided for @forgotHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked out?'**
+  String get forgotHeadline;
+
+  /// No description provided for @forgotBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we\'ll send a fresh reset link right away.'**
+  String get forgotBody;
+
+  /// No description provided for @forgotSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get forgotSend;
+
+  /// No description provided for @forgotSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent!'**
+  String get forgotSentTitle;
+
+  /// No description provided for @forgotSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox—reset links arrive within 60 seconds.'**
+  String get forgotSentBody;
+
+  /// No description provided for @forgotBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get forgotBack;
+
+  /// No description provided for @createProfileStep.
+  ///
+  /// In en, this message translates to:
+  /// **'STEP 1 OF 2'**
+  String get createProfileStep;
+
+  /// No description provided for @createProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your identity'**
+  String get createProfileTitle;
+
+  /// No description provided for @createProfileUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Unique username'**
+  String get createProfileUsername;
+
+  /// No description provided for @createProfileUsernameAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available · Profanity-safe'**
+  String get createProfileUsernameAvailable;
+
+  /// No description provided for @createProfileUsernameChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking availability…'**
+  String get createProfileUsernameChecking;
+
+  /// No description provided for @createProfileUsernameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a username.'**
+  String get createProfileUsernameEmpty;
+
+  /// No description provided for @createProfileUsernameLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 3–16 characters.'**
+  String get createProfileUsernameLength;
+
+  /// No description provided for @createProfileUsernameCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Use only a–z, 0–9 and _.'**
+  String get createProfileUsernameCharacters;
+
+  /// No description provided for @createProfileUsernameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'That username is taken.'**
+  String get createProfileUsernameTaken;
+
+  /// No description provided for @createProfileUsernameProfane.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a friendlier username.'**
+  String get createProfileUsernameProfane;
+
+  /// No description provided for @createProfileAvatarHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a built-in avatar (12)'**
+  String get createProfileAvatarHeading;
+
+  /// No description provided for @createProfileSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Continue'**
+  String get createProfileSave;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountTitle;
+
+  /// No description provided for @accountConnectedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'CONNECTED ACCOUNT'**
+  String get accountConnectedLabel;
+
+  /// No description provided for @accountGoogleLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Google linked'**
+  String get accountGoogleLinked;
+
+  /// No description provided for @accountEmailLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Email account'**
+  String get accountEmailLinked;
+
+  /// No description provided for @accountGuestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re browsing as a guest'**
+  String get accountGuestTitle;
+
+  /// No description provided for @accountLinkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your local decks & review history when upgrading from Guest mode.'**
+  String get accountLinkBody;
+
+  /// No description provided for @accountLocalData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your local decks and review history stay on this device.'**
+  String get accountLocalData;
+
+  /// No description provided for @accountLinkAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to account'**
+  String get accountLinkAction;
+
+  /// No description provided for @accountSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get accountSignOut;
+
+  /// No description provided for @accountSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out. You\'re back in guest mode with all your local data.'**
+  String get accountSignedOut;
+
+  /// No description provided for @accountDangerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger Zone'**
+  String get accountDangerTitle;
+
+  /// No description provided for @accountDangerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires re-authentication and confirmation.'**
+  String get accountDangerBody;
+
+  /// No description provided for @accountDeleteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get accountDeleteButton;
+
+  /// No description provided for @accountDeleteDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get accountDeleteDialogTitle;
+
+  /// No description provided for @accountDeleteDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Type DELETE below, then confirm with your password or Google. Local decks and review history stay on this device.'**
+  String get accountDeleteDialogBody;
+
+  /// No description provided for @accountDeleteConfirmWord.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get accountDeleteConfirmWord;
+
+  /// No description provided for @accountDeleteConfirmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type DELETE'**
+  String get accountDeleteConfirmHint;
+
+  /// No description provided for @accountDeletePasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password'**
+  String get accountDeletePasswordHint;
+
+  /// No description provided for @accountDeleteWrongWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Type DELETE exactly to continue.'**
+  String get accountDeleteWrongWord;
+
+  /// No description provided for @accountDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete forever'**
+  String get accountDeleteConfirm;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deleted. You\'re now a guest; your local decks are safe.'**
+  String get accountDeleted;
+
+  /// No description provided for @authErrorInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get authErrorInvalidEmail;
+
+  /// No description provided for @authErrorWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a stronger password (8+ characters).'**
+  String get authErrorWeakPassword;
+
+  /// No description provided for @authErrorEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'An account already exists for this email.'**
+  String get authErrorEmailInUse;
+
+  /// No description provided for @authErrorWrongCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or password is incorrect.'**
+  String get authErrorWrongCredentials;
+
+  /// No description provided for @authErrorUserDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been disabled.'**
+  String get authErrorUserDisabled;
+
+  /// No description provided for @authErrorTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in a few minutes.'**
+  String get authErrorTooMany;
+
+  /// No description provided for @authErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get authErrorNetwork;
+
+  /// No description provided for @authErrorRecentLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm it\'s you to continue.'**
+  String get authErrorRecentLogin;
+
+  /// No description provided for @authErrorUsernameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'That username is taken.'**
+  String get authErrorUsernameTaken;
+
+  /// No description provided for @authErrorInvalidUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'That username is not valid.'**
+  String get authErrorInvalidUsername;
+
+  /// No description provided for @authErrorProfanity.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a friendlier username.'**
+  String get authErrorProfanity;
+
+  /// No description provided for @authErrorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in is not available on this build.'**
+  String get authErrorUnavailable;
+
+  /// No description provided for @authErrorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get authErrorUnknown;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rattha/core/di/providers.dart';
+import 'package:rattha/features/auth/auth_providers.dart';
 import 'package:rattha/features/decks/domain/deck_domain.dart';
 import 'package:rattha/features/gamification/gamification_providers.dart';
 import 'package:rattha/features/onboarding/onboarding_providers.dart';
@@ -18,6 +19,7 @@ class HomeSummary {
     required this.dailyGoalDone,
     required this.dailyGoalTarget,
     this.displayName,
+    this.avatarId = 'owl',
   });
 
   /// True when the user skipped account creation.
@@ -25,6 +27,9 @@ class HomeSummary {
 
   /// Local profile name, or `null` when unknown.
   final String? displayName;
+
+  /// Built-in avatar id for the greeting header.
+  final String avatarId;
 
   final int level;
   final int xpInLevel;
@@ -57,13 +62,17 @@ class HomeSummaryNotifier extends AsyncNotifier<HomeSummary> {
 
     final onboarding = ref.watch(onboardingRepositoryProvider);
     final gamification = ref.watch(gamificationSummaryRepositoryProvider);
+    final account = ref.watch(currentAuthAccountProvider);
+    final profile = ref.watch(currentProfileProvider).value;
 
-    final isGuest = await onboarding.isGuestMode();
+    // A live Firebase session always wins over the persisted guest flag.
+    final isGuest = account == null ? await onboarding.isGuestMode() : false;
     final summary = await gamification.getSummary();
 
     return HomeSummary(
       isGuest: isGuest,
-      displayName: summary.displayName,
+      displayName: profile?.username ?? summary.displayName,
+      avatarId: profile?.avatarId ?? 'owl',
       level: summary.level,
       xpInLevel: summary.xpInLevel,
       xpForNextLevel: summary.xpForNextLevel,

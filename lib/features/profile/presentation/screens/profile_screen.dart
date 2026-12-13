@@ -169,14 +169,17 @@ class ProfileScreen extends ConsumerWidget {
                           onTap: () => context.pushNamed(AppRouteNames.badges),
                         ),
                         if (profile.isGuest)
-                          const Padding(
-                            padding: EdgeInsetsDirectional.fromSTEB(
+                          Padding(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
                               12,
                               4,
                               12,
                               10,
                             ),
-                            child: _GuestSignInCard(),
+                            child: _GuestSignInCard(
+                              onTap: () =>
+                                  context.pushNamed(AppRouteNames.account),
+                            ),
                           )
                         else
                           _ProfileLink(
@@ -632,41 +635,50 @@ class _ShowcaseBadge extends StatelessWidget {
 }
 
 class _GuestSignInCard extends StatelessWidget {
-  const _GuestSignInCard();
+  const _GuestSignInCard({required this.onTap});
+
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return RCard(
-      variant: RCardVariant.amber,
-      child: Row(
-        children: [
-          Icon(Icons.person_add_alt_1, color: context.colors.amberInk),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.profileGuestSignInTitle,
-                  style: const TextStyle(fontWeight: FontWeight.w900),
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: RCard(
+          variant: RCardVariant.amber,
+          child: Row(
+            children: [
+              Icon(Icons.person_add_alt_1, color: context.colors.amberInk),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.profileGuestSignInTitle,
+                      style: const TextStyle(fontWeight: FontWeight.w900),
+                    ),
+                    Text(
+                      l10n.profileGuestSignInBody,
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ],
                 ),
-                Text(
-                  l10n.profileGuestSignInBody,
-                  style: const TextStyle(fontSize: 12),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                l10n.profileSignInAction,
+                style: TextStyle(
+                  color: context.colors.amberInk,
+                  fontWeight: FontWeight.w900,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          const SizedBox(width: 6),
-          Text(
-            l10n.profileSignInAction,
-            style: TextStyle(
-              color: context.colors.amberInk,
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

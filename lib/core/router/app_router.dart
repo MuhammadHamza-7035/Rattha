@@ -2,6 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rattha/core/router/app_shell.dart';
 import 'package:rattha/core/router/routes.dart';
+import 'package:rattha/features/auth/presentation/screens/account_screen.dart';
+import 'package:rattha/features/auth/presentation/screens/create_profile_screen.dart';
+import 'package:rattha/features/auth/presentation/screens/email_auth_screen.dart';
+import 'package:rattha/features/auth/presentation/screens/forgot_password_screen.dart';
 import 'package:rattha/features/decks/presentation/screens/card_edit_screen.dart';
 import 'package:rattha/features/decks/presentation/screens/deck_detail_screen.dart';
 import 'package:rattha/features/decks/presentation/screens/deck_settings_screen.dart';
@@ -43,6 +47,28 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutePaths.notificationPermission,
         name: AppRouteNames.notificationPermission,
         builder: (context, state) => const NotificationPermissionScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.emailAuth,
+        name: AppRouteNames.emailAuth,
+        builder: (context, state) => const EmailAuthScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.forgotPassword,
+        name: AppRouteNames.forgotPassword,
+        builder: (context, state) => ForgotPasswordScreen(
+          initialEmail: state.extra is String ? state.extra! as String : '',
+        ),
+      ),
+      GoRoute(
+        path: AppRoutePaths.createProfile,
+        name: AppRouteNames.createProfile,
+        builder: (context, state) => const CreateProfileScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.account,
+        name: AppRouteNames.account,
+        builder: (context, state) => const AccountScreen(),
       ),
       GoRoute(
         path: AppRoutePaths.importStart,

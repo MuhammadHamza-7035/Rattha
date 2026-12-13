@@ -1132,4 +1132,216 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupRestoreFailed => 'Could not restore the backup.';
+
+  @override
+  String get emailAuthTitle => 'Email Account';
+
+  @override
+  String get authSignIn => 'Sign In';
+
+  @override
+  String get authSignUp => 'Sign Up';
+
+  @override
+  String get authEmailLabel => 'Email address';
+
+  @override
+  String get authPasswordLabel => 'Password';
+
+  @override
+  String get authConfirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get authEmailLooksGood => 'Looks good!';
+
+  @override
+  String get authEmailEmpty => 'Enter your email address.';
+
+  @override
+  String get authEmailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get authPasswordEmpty => 'Enter your password.';
+
+  @override
+  String get authPasswordTooShort => 'Must be at least 8 characters.';
+
+  @override
+  String get authPasswordMismatch => 'Passwords do not match.';
+
+  @override
+  String get authForgotPassword => 'Forgot password?';
+
+  @override
+  String get authTogglePasswordVisibility => 'Show or hide password';
+
+  @override
+  String get forgotTitle => 'Reset Password';
+
+  @override
+  String get forgotHeadline => 'Locked out?';
+
+  @override
+  String get forgotBody =>
+      'Enter your email and we\'ll send a fresh reset link right away.';
+
+  @override
+  String get forgotSend => 'Send reset link';
+
+  @override
+  String get forgotSentTitle => 'Sent!';
+
+  @override
+  String get forgotSentBody =>
+      'Check your inbox—reset links arrive within 60 seconds.';
+
+  @override
+  String get forgotBack => 'Back to sign in';
+
+  @override
+  String get createProfileStep => 'STEP 1 OF 2';
+
+  @override
+  String get createProfileTitle => 'Pick your identity';
+
+  @override
+  String get createProfileUsername => 'Unique username';
+
+  @override
+  String get createProfileUsernameAvailable => 'Available · Profanity-safe';
+
+  @override
+  String get createProfileUsernameChecking => 'Checking availability…';
+
+  @override
+  String get createProfileUsernameEmpty => 'Pick a username.';
+
+  @override
+  String get createProfileUsernameLength => 'Use 3–16 characters.';
+
+  @override
+  String get createProfileUsernameCharacters => 'Use only a–z, 0–9 and _.';
+
+  @override
+  String get createProfileUsernameTaken => 'That username is taken.';
+
+  @override
+  String get createProfileUsernameProfane => 'Pick a friendlier username.';
+
+  @override
+  String get createProfileAvatarHeading => 'Choose a built-in avatar (12)';
+
+  @override
+  String get createProfileSave => 'Save & Continue';
+
+  @override
+  String get accountTitle => 'Account';
+
+  @override
+  String get accountConnectedLabel => 'CONNECTED ACCOUNT';
+
+  @override
+  String get accountGoogleLinked => 'Google linked';
+
+  @override
+  String get accountEmailLinked => 'Email account';
+
+  @override
+  String get accountGuestTitle => 'You\'re browsing as a guest';
+
+  @override
+  String get accountLinkBody =>
+      'Keep your local decks & review history when upgrading from Guest mode.';
+
+  @override
+  String get accountLocalData =>
+      'Your local decks and review history stay on this device.';
+
+  @override
+  String get accountLinkAction => 'Link to account';
+
+  @override
+  String get accountSignOut => 'Sign Out';
+
+  @override
+  String get accountSignedOut =>
+      'Signed out. You\'re back in guest mode with all your local data.';
+
+  @override
+  String get accountDangerTitle => 'Danger Zone';
+
+  @override
+  String get accountDangerBody =>
+      'Requires re-authentication and confirmation.';
+
+  @override
+  String get accountDeleteButton => 'Delete Account';
+
+  @override
+  String get accountDeleteDialogTitle => 'Delete account?';
+
+  @override
+  String get accountDeleteDialogBody =>
+      'Type DELETE below, then confirm with your password or Google. Local decks and review history stay on this device.';
+
+  @override
+  String get accountDeleteConfirmWord => 'DELETE';
+
+  @override
+  String get accountDeleteConfirmHint => 'Type DELETE';
+
+  @override
+  String get accountDeletePasswordHint => 'Your password';
+
+  @override
+  String get accountDeleteWrongWord => 'Type DELETE exactly to continue.';
+
+  @override
+  String get accountDeleteConfirm => 'Delete forever';
+
+  @override
+  String get accountDeleted =>
+      'Account deleted. You\'re now a guest; your local decks are safe.';
+
+  @override
+  String get authErrorInvalidEmail => 'Enter a valid email address.';
+
+  @override
+  String get authErrorWeakPassword =>
+      'Choose a stronger password (8+ characters).';
+
+  @override
+  String get authErrorEmailInUse => 'An account already exists for this email.';
+
+  @override
+  String get authErrorWrongCredentials => 'Email or password is incorrect.';
+
+  @override
+  String get authErrorUserDisabled => 'This account has been disabled.';
+
+  @override
+  String get authErrorTooMany =>
+      'Too many attempts. Try again in a few minutes.';
+
+  @override
+  String get authErrorNetwork =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get authErrorRecentLogin => 'Please confirm it\'s you to continue.';
+
+  @override
+  String get authErrorUsernameTaken => 'That username is taken.';
+
+  @override
+  String get authErrorInvalidUsername => 'That username is not valid.';
+
+  @override
+  String get authErrorProfanity => 'Pick a friendlier username.';
+
+  @override
+  String get authErrorUnavailable => 'Sign-in is not available on this build.';
+
+  @override
+  String get authErrorUnknown => 'Something went wrong. Try again.';
 }

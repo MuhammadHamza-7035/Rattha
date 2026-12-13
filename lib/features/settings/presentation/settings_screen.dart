@@ -23,9 +23,6 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
-  // P13: reveal by assigning AppRouteNames.account after that route is implemented.
-  static const String? _accountRouteForP13 = null;
-
   SettingsSnapshot? _settings;
   String _version = '';
   bool _saving = false;
@@ -290,12 +287,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       padding: EdgeInsetsDirectional.zero,
                       child: Column(
                         children: [
-                          if (_accountRouteForP13 case final route?)
-                            _SettingsRow(
-                              title: l10n.settingsAccount,
-                              trailing: '›',
-                              onTap: () => context.pushNamed(route),
-                            ),
+                          _SettingsRow(
+                            title: l10n.settingsAccount,
+                            trailing: '›',
+                            onTap: () =>
+                                context.pushNamed(AppRouteNames.account),
+                          ),
                           _SettingsRow(
                             title: l10n.settingsBackupRestore,
                             trailing: '›',

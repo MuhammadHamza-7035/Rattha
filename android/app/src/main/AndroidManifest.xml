@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Asked at the end of onboarding (screen 06). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Firebase Auth + Firestore are the only network calls (P13). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="rattha"
         android:name="${applicationName}"

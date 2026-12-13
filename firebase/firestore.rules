@@ -1,0 +1,140 @@
+rules_version = '2';
+
+// ===============================================================
+// Rattha — Firestore rules v1 (P13: profile + username claims)
+// ===============================================================
+//
+// Data model
+//
+// Collection: users/{uid}
+//   uid                 string, required, immutable, == auth.uid
+//   username            string, required, immutable (rename flow later),
+//                       3–16 chars matching ^[a-z0-9_]+$
+//   usernameLower       string, required, immutable, == username.lower()
+//   avatarId            string, required, ^[a-z]{2,12}$
+//   level               int, required, 1..500
+//   totalXp             int, required, 0..100000000
+//   currentStreak       int, required, 0..100000
+//   bestStreak          int, required, 0..100000
+//   cardsReviewed      int, required, 0..100000000
+//   joinedAt            timestamp, required, immutable
+//   usernameChangedAt   timestamp|null, required key, immutable for now
+//   showcaseBadges      list<string>, required, max 3, each <= 40 chars
+//   friendCode          string, required, immutable, ^[A-Z0-9]{0,12}$
+//
+// Collection: usernames/{usernameLower}
+//   uid                 string, required, immutable, == auth.uid
+//
+// Guests do not have Firebase accounts; every rule requires auth.
+// Decks and review history never live in Firestore.
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -------------------------------------------------------------
+    // Helpers
+    // -------------------------------------------------------------
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function isValidUsername(value) {
+      return value is string
+        && value.size() >= 3
+        && value.size() <= 16
+        && value.matches('^[a-z0-9_]+$');
+    }
+
+    function isValidAvatarId(value) {
+      return value is string && value.matches('^[a-z]{2,12}$');
+    }
+
+    function isValidCounter(value, maxValue) {
+      return value is int && value >= 0 && value <= maxValue;
+    }
+
+    function validShowcase(value) {
+      // Rules has no list iteration; bounding the joined size keeps the field
+      // small while the client always writes strings.
+      return value is list
+        && value.size() <= 3
+        && value.join('').size() <= 120;
+    }
+
+    // Validator used in BOTH create and update.
+    function isValidUser(data, uid) {
+      return data.keys().hasAll([
+          'uid', 'username', 'usernameLower', 'avatarId', 'level', 'totalXp',
+          'currentStreak', 'bestStreak', 'cardsReviewed', 'joinedAt',
+          'usernameChangedAt', 'showcaseBadges', 'friendCode'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'username', 'usernameLower', 'avatarId', 'level', 'totalXp',
+          'currentStreak', 'bestStreak', 'cardsReviewed', 'joinedAt',
+          'usernameChangedAt', 'showcaseBadges', 'friendCode'
+        ])
+        && data.uid == uid
+        && isValidUsername(data.username)
+        && data.usernameLower == data.username.lower()
+        && data.usernameLower.size() == data.username.size()
+        && isValidAvatarId(data.avatarId)
+        && isValidCounter(data.level, 500)
+        && data.level >= 1
+        && isValidCounter(data.totalXp, 100000000)
+        && isValidCounter(data.currentStreak, 100000)
+        && isValidCounter(data.bestStreak, 100000)
+        && data.bestStreak >= data.currentStreak
+        && isValidCounter(data.cardsReviewed, 100000000)
+        && data.joinedAt is timestamp
+        && (data.usernameChangedAt == null || data.usernameChangedAt is timestamp)
+        && validShowcase(data.showcaseBadges)
+        && data.friendCode is string
+        && data.friendCode.size() <= 12
+        && data.friendCode.matches('^[A-Z0-9]*$');
+    }
+
+    // -------------------------------------------------------------
+    // Public profile document
+    // -------------------------------------------------------------
+    match /users/{uid} {
+      // Signed-in users may read public profiles (leaderboard / friends in
+      // P14–P15). No email or other PII is stored here.
+      allow read: if isAuthenticated();
+
+      allow create: if isOwner(uid) && isValidUser(request.resource.data, uid);
+
+      // Stats/avatar/showcase may change; identity fields may not.
+      allow update: if isOwner(uid)
+        && isValidUser(request.resource.data, uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'avatarId', 'level', 'totalXp', 'currentStreak', 'bestStreak',
+          'cardsReviewed', 'showcaseBadges'
+        ]);
+
+      allow delete: if isOwner(uid);
+    }
+
+    // -------------------------------------------------------------
+    // Username claim (one document per lowercase username)
+    // -------------------------------------------------------------
+    match /usernames/{usernameLower} {
+      allow read: if isAuthenticated();
+
+      allow create: if isOwner(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['uid'])
+        && isValidUsername(usernameLower)
+        && usernameLower == usernameLower.lower();
+
+      // Immutable; a rename deletes the old claim and creates a new one.
+      allow update: if false;
+
+      allow delete: if isAuthenticated()
+        && resource.data.uid == request.auth.uid;
+    }
+  }
+}
