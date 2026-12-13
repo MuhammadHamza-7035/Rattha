@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ===============================================================
-// Rattha — Firestore rules v1 (P13: profile + username claims)
+// Rattha — Firestore rules v2 (P14: leaderboard entries)
 // ===============================================================
 //
 // Data model
@@ -25,8 +25,34 @@ rules_version = '2';
 // Collection: usernames/{usernameLower}
 //   uid                 string, required, immutable, == auth.uid
 //
+// Collection: leaderboards/{periodId}/entries/{uid}
+//   periodId            daily_YYYY-MM-DD | weekly_YYYY-Www |
+//                       monthly_YYYY-MM | alltime_all
+//   uid                 string, required, immutable, == auth.uid == doc id
+//   username            string, required, 3–16 chars (denormalised)
+//   avatarId            string, required, ^[a-z]{2,12}$
+//   xp                  int, required, >= 0, +<= 2000 per write
+//   cards               int, required, >= 0, +<= 500 per write
+//   streak              int, required, >= 0 (absolute current streak)
+//   timeSecs            int, required, >= 0, +<= 28800 per write (8 h)
+//   updatedAt           timestamp, required
+//
 // Guests do not have Firebase accounts; every rule requires auth.
 // Decks and review history never live in Firestore.
+//
+// Emulator test plan (run with
+// `firebase emulators:start --only firestore` and the rules unit-testing SDK):
+//   1. Signed-in A creates leaderboards/daily_2026-12-10/entries/A with a valid
+//      payload and xp=2000 -> allow.
+//   2. A create with xp=2001 or cards=501 -> deny (per-write cap).
+//   3. A create of entries/B (or payload.uid=B) -> deny (owner only).
+//   4. A updates their entry with xp +2000 -> allow; +2001 -> deny.
+//   5. A updates xp downward or negative fields -> deny.
+//   6. A update that changes uid -> deny (uid immutable as well).
+//   7. A delete of A's entry -> allow; delete of B's entry -> deny.
+//   8. Unauthenticated read/list of any entry -> deny.
+//   9. Signed-in B reads/lists A's entry -> allow (leaderboard is public).
+//  10. periodId outside the four accepted shapes -> deny.
 // ===============================================================
 
 service cloud.firestore {
@@ -64,6 +90,29 @@ service cloud.firestore {
       return value is list
         && value.size() <= 3
         && value.join('').size() <= 120;
+    }
+
+    function isValidLeaderboardPeriod(periodId) {
+      return periodId.matches('^(daily_[0-9]{4}-[0-9]{2}-[0-9]{2}|weekly_[0-9]{4}-W[0-9]{2}|monthly_[0-9]{4}-[0-9]{2}|alltime_all)$');
+    }
+
+    function isValidLeaderboardEntry(data, uid) {
+      return data.keys().hasAll([
+          'uid', 'username', 'avatarId', 'xp', 'cards', 'streak',
+          'timeSecs', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'username', 'avatarId', 'xp', 'cards', 'streak',
+          'timeSecs', 'updatedAt'
+        ])
+        && data.uid == uid
+        && isValidUsername(data.username)
+        && isValidAvatarId(data.avatarId)
+        && isValidCounter(data.xp, 100000000)
+        && isValidCounter(data.cards, 100000000)
+        && isValidCounter(data.streak, 100000)
+        && isValidCounter(data.timeSecs, 100000000)
+        && data.updatedAt is timestamp;
     }
 
     // Validator used in BOTH create and update.
@@ -135,6 +184,42 @@ service cloud.firestore {
 
       allow delete: if isAuthenticated()
         && resource.data.uid == request.auth.uid;
+    }
+
+    // -------------------------------------------------------------
+    // Leaderboard entries (public scores, owner-only writes)
+    // -------------------------------------------------------------
+    match /leaderboards/{periodId}/entries/{uid} {
+      allow read: if isAuthenticated();
+
+      // First publish of a period. Deltas are capped per write; the client
+      // splits larger sessions into multiple writes.
+      allow create: if isOwner(uid)
+        && isValidLeaderboardPeriod(periodId)
+        && isValidLeaderboardEntry(request.resource.data, uid)
+        && request.resource.data.xp <= 2000
+        && request.resource.data.cards <= 500
+        && request.resource.data.timeSecs <= 28800;
+
+      // Counters may only grow, at most by the documented per-write cap.
+      // Streak is absolute: it may reset to 0 after a missed day.
+      allow update: if isOwner(uid)
+        && isValidLeaderboardPeriod(periodId)
+        && isValidLeaderboardEntry(request.resource.data, uid)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'username', 'avatarId', 'xp', 'cards', 'streak', 'timeSecs',
+          'updatedAt'
+        ])
+        && request.resource.data.xp >= resource.data.xp
+        && request.resource.data.xp - resource.data.xp <= 2000
+        && request.resource.data.cards >= resource.data.cards
+        && request.resource.data.cards - resource.data.cards <= 500
+        && request.resource.data.timeSecs >= resource.data.timeSecs
+        && request.resource.data.timeSecs - resource.data.timeSecs <= 28800;
+
+      // Account deletion / data cleanup only.
+      allow delete: if isOwner(uid);
     }
   }
 }

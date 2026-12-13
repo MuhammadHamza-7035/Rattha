@@ -1344,4 +1344,133 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorUnknown => 'Something went wrong. Try again.';
+
+  @override
+  String get leaderboardTitle => 'Leaderboard';
+
+  @override
+  String get leaderboardFriends => 'Friends';
+
+  @override
+  String get leaderboardGlobal => 'Global';
+
+  @override
+  String get leaderboardPeriodDaily => 'Daily';
+
+  @override
+  String get leaderboardPeriodWeekly => 'Weekly';
+
+  @override
+  String get leaderboardPeriodMonthly => 'Monthly';
+
+  @override
+  String get leaderboardPeriodAllTime => 'All-time';
+
+  @override
+  String get leaderboardRankXp => 'XP';
+
+  @override
+  String get leaderboardRankCards => 'Cards';
+
+  @override
+  String get leaderboardRankStreak => 'Streak';
+
+  @override
+  String get leaderboardRankTime => 'Time';
+
+  @override
+  String leaderboardFilterButton(String period, String rank) {
+    return '$period · $rank';
+  }
+
+  @override
+  String get leaderboardFilterSheetTitle => 'Filter leaderboard';
+
+  @override
+  String get leaderboardPeriodSection => 'Period';
+
+  @override
+  String get leaderboardRankSection => 'Rank by';
+
+  @override
+  String get leaderboardApply => 'Apply';
+
+  @override
+  String leaderboardYou(String username) {
+    return 'You (@$username)';
+  }
+
+  @override
+  String get leaderboardUnranked => 'Not ranked yet';
+
+  @override
+  String leaderboardRankLabel(int rank) {
+    return '#$rank';
+  }
+
+  @override
+  String get leaderboardEmptyFriendsTitle => 'No friends on the board yet';
+
+  @override
+  String get leaderboardEmptyFriendsBody =>
+      'Add friends to compare scores, or switch to Global to see everyone.';
+
+  @override
+  String get leaderboardEmptyGlobalTitle => 'The board is empty';
+
+  @override
+  String get leaderboardEmptyGlobalBody =>
+      'Finish a study session to claim the first spot.';
+
+  @override
+  String get leaderboardErrorTitle => 'Couldn\'t load the leaderboard';
+
+  @override
+  String get leaderboardErrorBody => 'Check your connection and try again.';
+
+  @override
+  String get leaderboardOffline => 'You\'re offline — showing saved scores.';
+
+  @override
+  String get leaderboardRetry => 'Retry';
+
+  @override
+  String get leaderboardSignInTitle => 'Compete with friends & track XP';
+
+  @override
+  String get leaderboardSignInBody =>
+      'Sign in to join weekly Friends & Global leaderboards and earn showcase badges.';
+
+  @override
+  String get leaderboardSignInCta => 'Sign in to unlock';
+
+  @override
+  String leaderboardValueXp(String value) {
+    return '$value XP';
+  }
+
+  @override
+  String leaderboardValueCards(String value) {
+    return '$value cards';
+  }
+
+  @override
+  String leaderboardValueStreak(int value) {
+    return '$value days';
+  }
+
+  @override
+  String leaderboardValueTimeHours(int hours, int minutes) {
+    return '${hours}h ${minutes}m';
+  }
+
+  @override
+  String leaderboardValueTimeMinutes(int minutes) {
+    return '${minutes}m';
+  }
+
+  @override
+  String leaderboardValueTimeSeconds(int seconds) {
+    return '${seconds}s';
+  }
 }

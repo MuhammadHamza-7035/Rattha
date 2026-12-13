@@ -1394,5 +1394,178 @@
   "authErrorInvalidUsername": "That username is not valid.",
   "authErrorProfanity": "Pick a friendlier username.",
   "authErrorUnavailable": "Sign-in is not available on this build.",
-  "authErrorUnknown": "Something went wrong. Try again."
+  "authErrorUnknown": "Something went wrong. Try again.",
+  "leaderboardTitle": "Leaderboard",
+  "@leaderboardTitle": {
+    "description": "Leaderboard screen title."
+  },
+  "leaderboardFriends": "Friends",
+  "@leaderboardFriends": {
+    "description": "Leaderboard scope segment: friends only."
+  },
+  "leaderboardGlobal": "Global",
+  "@leaderboardGlobal": {
+    "description": "Leaderboard scope segment: all players."
+  },
+  "leaderboardPeriodDaily": "Daily",
+  "@leaderboardPeriodDaily": {
+    "description": "Leaderboard period option."
+  },
+  "leaderboardPeriodWeekly": "Weekly",
+  "@leaderboardPeriodWeekly": {
+    "description": "Leaderboard period option."
+  },
+  "leaderboardPeriodMonthly": "Monthly",
+  "@leaderboardPeriodMonthly": {
+    "description": "Leaderboard period option."
+  },
+  "leaderboardPeriodAllTime": "All-time",
+  "@leaderboardPeriodAllTime": {
+    "description": "Leaderboard period option."
+  },
+  "leaderboardRankXp": "XP",
+  "@leaderboardRankXp": {
+    "description": "Leaderboard rank-by option."
+  },
+  "leaderboardRankCards": "Cards",
+  "@leaderboardRankCards": {
+    "description": "Leaderboard rank-by option."
+  },
+  "leaderboardRankStreak": "Streak",
+  "@leaderboardRankStreak": {
+    "description": "Leaderboard rank-by option."
+  },
+  "leaderboardRankTime": "Time",
+  "@leaderboardRankTime": {
+    "description": "Leaderboard rank-by option."
+  },
+  "leaderboardFilterButton": "{period} · {rank}",
+  "@leaderboardFilterButton": {
+    "description": "Single filter button showing the active period and metric.",
+    "placeholders": {
+      "period": { "type": "String", "example": "Weekly" },
+      "rank": { "type": "String", "example": "XP" }
+    }
+  },
+  "leaderboardFilterSheetTitle": "Filter leaderboard",
+  "@leaderboardFilterSheetTitle": {
+    "description": "Title of the period and rank-by bottom sheet."
+  },
+  "leaderboardPeriodSection": "Period",
+  "@leaderboardPeriodSection": {
+    "description": "Section label inside the filter sheet."
+  },
+  "leaderboardRankSection": "Rank by",
+  "@leaderboardRankSection": {
+    "description": "Section label inside the filter sheet."
+  },
+  "leaderboardApply": "Apply",
+  "@leaderboardApply": {
+    "description": "Confirm button of the filter sheet."
+  },
+  "leaderboardYou": "You (@{username})",
+  "@leaderboardYou": {
+    "description": "Pinned row label with the signed-in username.",
+    "placeholders": {
+      "username": { "type": "String", "example": "moeen_dev" }
+    }
+  },
+  "leaderboardUnranked": "Not ranked yet",
+  "@leaderboardUnranked": {
+    "description": "Shown when the signed-in user has no entry on this board."
+  },
+  "leaderboardRankLabel": "#{rank}",
+  "@leaderboardRankLabel": {
+    "description": "Rank position label.",
+    "placeholders": {
+      "rank": { "type": "int", "example": "14" }
+    }
+  },
+  "leaderboardEmptyFriendsTitle": "No friends on the board yet",
+  "@leaderboardEmptyFriendsTitle": {
+    "description": "Empty state title for the friends scope."
+  },
+  "leaderboardEmptyFriendsBody": "Add friends to compare scores, or switch to Global to see everyone.",
+  "@leaderboardEmptyFriendsBody": {
+    "description": "Empty state body for the friends scope."
+  },
+  "leaderboardEmptyGlobalTitle": "The board is empty",
+  "@leaderboardEmptyGlobalTitle": {
+    "description": "Empty state title for the global scope."
+  },
+  "leaderboardEmptyGlobalBody": "Finish a study session to claim the first spot.",
+  "@leaderboardEmptyGlobalBody": {
+    "description": "Empty state body for the global scope."
+  },
+  "leaderboardErrorTitle": "Couldn't load the leaderboard",
+  "@leaderboardErrorTitle": {
+    "description": "Error state title."
+  },
+  "leaderboardErrorBody": "Check your connection and try again.",
+  "@leaderboardErrorBody": {
+    "description": "Error state body."
+  },
+  "leaderboardOffline": "You're offline — showing saved scores.",
+  "@leaderboardOffline": {
+    "description": "Banner shown when Firestore reads come from the offline cache."
+  },
+  "leaderboardRetry": "Retry",
+  "@leaderboardRetry": {
+    "description": "Retry button in the error state."
+  },
+  "leaderboardSignInTitle": "Compete with friends & track XP",
+  "@leaderboardSignInTitle": {
+    "description": "Guest sign-in-required state title."
+  },
+  "leaderboardSignInBody": "Sign in to join weekly Friends & Global leaderboards and earn showcase badges.",
+  "@leaderboardSignInBody": {
+    "description": "Guest sign-in-required state body."
+  },
+  "leaderboardSignInCta": "Sign in to unlock",
+  "@leaderboardSignInCta": {
+    "description": "Guest sign-in-required state action."
+  },
+  "leaderboardValueXp": "{value} XP",
+  "@leaderboardValueXp": {
+    "description": "XP value on a leaderboard row, already formatted.",
+    "placeholders": {
+      "value": { "type": "String", "example": "3,420" }
+    }
+  },
+  "leaderboardValueCards": "{value} cards",
+  "@leaderboardValueCards": {
+    "description": "Cards reviewed value on a leaderboard row.",
+    "placeholders": {
+      "value": { "type": "String", "example": "512" }
+    }
+  },
+  "leaderboardValueStreak": "{value} days",
+  "@leaderboardValueStreak": {
+    "description": "Streak length value on a leaderboard row.",
+    "placeholders": {
+      "value": { "type": "int", "example": "21" }
+    }
+  },
+  "leaderboardValueTimeHours": "{hours}h {minutes}m",
+  "@leaderboardValueTimeHours": {
+    "description": "Study time value with hours and minutes.",
+    "placeholders": {
+      "hours": { "type": "int", "example": "2" },
+      "minutes": { "type": "int", "example": "15" }
+    }
+  },
+  "leaderboardValueTimeMinutes": "{minutes}m",
+  "@leaderboardValueTimeMinutes": {
+    "description": "Study time value with minutes only.",
+    "placeholders": {
+      "minutes": { "type": "int", "example": "45" }
+    }
+  },
+  "leaderboardValueTimeSeconds": "{seconds}s",
+  "@leaderboardValueTimeSeconds": {
+    "description": "Study time value with seconds only.",
+    "placeholders": {
+      "seconds": { "type": "int", "example": "30" }
+    }
+  }
 }

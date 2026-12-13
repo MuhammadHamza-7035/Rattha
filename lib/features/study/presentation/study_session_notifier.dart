@@ -7,6 +7,8 @@ import 'package:rattha/features/gamification/domain/gamification_repository.dart
 import 'package:rattha/features/gamification/domain/streak.dart';
 import 'package:rattha/features/gamification/domain/xp.dart';
 import 'package:rattha/features/gamification/gamification_providers.dart';
+import 'package:rattha/features/leaderboard/domain/leaderboard_models.dart';
+import 'package:rattha/features/leaderboard/leaderboard_providers.dart';
 import 'package:rattha/features/settings/domain/settings_repository.dart';
 import 'package:rattha/features/settings/presentation/settings_providers.dart';
 import 'package:rattha/features/study/domain/scheduler.dart';
@@ -294,6 +296,18 @@ class StudySessionNotifier extends Notifier<StudySessionState> {
     _finalized = true;
     state = state.copyWith(rewards: _lastRewards);
     ref.read(gamificationRevisionProvider.notifier).bump();
+
+    // Best-effort: guests no-op, offline writes queue in Firestore persistence.
+    unawaited(
+      _publishLeaderboardProgress(
+        xp: result.xpEarned,
+        cards: state.answeredCount,
+        startedAt: state.startedAt,
+        finishedAt: now,
+        streak: result.streakDays,
+      ),
+    );
+
     final settingsRepository = ref.read(settingsRepositoryProvider);
     if (settingsRepository is SettingsPreferencesRepository) {
       final settings =
@@ -304,6 +318,38 @@ class StudySessionNotifier extends Notifier<StudySessionState> {
       }
     }
     return _lastRewards;
+  }
+
+  /// Publishes this session's XP/cards/time to the online boards.
+  ///
+  /// Fire-and-forget: guests no-op and offline writes are queued by Firestore.
+  Future<void> _publishLeaderboardProgress({
+    required int xp,
+    required int cards,
+    required DateTime? startedAt,
+    required DateTime finishedAt,
+    required int streak,
+  }) async {
+    try {
+      final elapsed = startedAt == null
+          ? 0
+          : finishedAt.difference(startedAt).inSeconds;
+      await ref
+          .read(leaderboardRepositoryProvider)
+          .publishProgress(
+            LeaderboardProgressDelta(
+              xp: xp,
+              cards: cards,
+              timeSecs: elapsed < 0 ? 0 : elapsed,
+              streak: streak,
+            ),
+            at: finishedAt,
+          );
+    } on LeaderboardException {
+      // The session is already saved locally; the next session republishes.
+    } catch (_) {
+      // Never let a remote failure break the summary flow.
+    }
   }
 
   Future<void> suspendCurrent() async {

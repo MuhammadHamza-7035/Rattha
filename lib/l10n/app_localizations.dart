@@ -2460,6 +2460,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again.'**
   String get authErrorUnknown;
+
+  /// Leaderboard screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaderboard'**
+  String get leaderboardTitle;
+
+  /// Leaderboard scope segment: friends only.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get leaderboardFriends;
+
+  /// Leaderboard scope segment: all players.
+  ///
+  /// In en, this message translates to:
+  /// **'Global'**
+  String get leaderboardGlobal;
+
+  /// Leaderboard period option.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get leaderboardPeriodDaily;
+
+  /// Leaderboard period option.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get leaderboardPeriodWeekly;
+
+  /// Leaderboard period option.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get leaderboardPeriodMonthly;
+
+  /// Leaderboard period option.
+  ///
+  /// In en, this message translates to:
+  /// **'All-time'**
+  String get leaderboardPeriodAllTime;
+
+  /// Leaderboard rank-by option.
+  ///
+  /// In en, this message translates to:
+  /// **'XP'**
+  String get leaderboardRankXp;
+
+  /// Leaderboard rank-by option.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get leaderboardRankCards;
+
+  /// Leaderboard rank-by option.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get leaderboardRankStreak;
+
+  /// Leaderboard rank-by option.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get leaderboardRankTime;
+
+  /// Single filter button showing the active period and metric.
+  ///
+  /// In en, this message translates to:
+  /// **'{period} · {rank}'**
+  String leaderboardFilterButton(String period, String rank);
+
+  /// Title of the period and rank-by bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter leaderboard'**
+  String get leaderboardFilterSheetTitle;
+
+  /// Section label inside the filter sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get leaderboardPeriodSection;
+
+  /// Section label inside the filter sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank by'**
+  String get leaderboardRankSection;
+
+  /// Confirm button of the filter sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get leaderboardApply;
+
+  /// Pinned row label with the signed-in username.
+  ///
+  /// In en, this message translates to:
+  /// **'You (@{username})'**
+  String leaderboardYou(String username);
+
+  /// Shown when the signed-in user has no entry on this board.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ranked yet'**
+  String get leaderboardUnranked;
+
+  /// Rank position label.
+  ///
+  /// In en, this message translates to:
+  /// **'#{rank}'**
+  String leaderboardRankLabel(int rank);
+
+  /// Empty state title for the friends scope.
+  ///
+  /// In en, this message translates to:
+  /// **'No friends on the board yet'**
+  String get leaderboardEmptyFriendsTitle;
+
+  /// Empty state body for the friends scope.
+  ///
+  /// In en, this message translates to:
+  /// **'Add friends to compare scores, or switch to Global to see everyone.'**
+  String get leaderboardEmptyFriendsBody;
+
+  /// Empty state title for the global scope.
+  ///
+  /// In en, this message translates to:
+  /// **'The board is empty'**
+  String get leaderboardEmptyGlobalTitle;
+
+  /// Empty state body for the global scope.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a study session to claim the first spot.'**
+  String get leaderboardEmptyGlobalBody;
+
+  /// Error state title.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the leaderboard'**
+  String get leaderboardErrorTitle;
+
+  /// Error state body.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get leaderboardErrorBody;
+
+  /// Banner shown when Firestore reads come from the offline cache.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline — showing saved scores.'**
+  String get leaderboardOffline;
+
+  /// Retry button in the error state.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get leaderboardRetry;
+
+  /// Guest sign-in-required state title.
+  ///
+  /// In en, this message translates to:
+  /// **'Compete with friends & track XP'**
+  String get leaderboardSignInTitle;
+
+  /// Guest sign-in-required state body.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to join weekly Friends & Global leaderboards and earn showcase badges.'**
+  String get leaderboardSignInBody;
+
+  /// Guest sign-in-required state action.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to unlock'**
+  String get leaderboardSignInCta;
+
+  /// XP value on a leaderboard row, already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} XP'**
+  String leaderboardValueXp(String value);
+
+  /// Cards reviewed value on a leaderboard row.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} cards'**
+  String leaderboardValueCards(String value);
+
+  /// Streak length value on a leaderboard row.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} days'**
+  String leaderboardValueStreak(int value);
+
+  /// Study time value with hours and minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}m'**
+  String leaderboardValueTimeHours(int hours, int minutes);
+
+  /// Study time value with minutes only.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}m'**
+  String leaderboardValueTimeMinutes(int minutes);
+
+  /// Study time value with seconds only.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s'**
+  String leaderboardValueTimeSeconds(int seconds);
 }
 
 class _AppLocalizationsDelegate
