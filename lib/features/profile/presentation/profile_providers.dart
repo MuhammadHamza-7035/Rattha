@@ -3,11 +3,20 @@ import 'package:rattha/core/di/providers.dart';
 import 'package:rattha/features/auth/auth_providers.dart';
 import 'package:rattha/features/gamification/gamification_providers.dart';
 import 'package:rattha/features/profile/data/drift_profile_repository.dart';
+import 'package:rattha/features/profile/data/firestore_public_profile_repository.dart';
 import 'package:rattha/features/profile/domain/profile_stats.dart';
+import 'package:rattha/features/profile/domain/public_profile.dart';
 
 /// Feature composition root: presentation watches the domain contract only.
 final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
   return DriftProfileRepository(ref.watch(appDatabaseProvider));
+});
+
+/// Public profile writes for Edit Profile (screen 24).
+final publicProfileRepositoryProvider = Provider<PublicProfileRepository>((
+  ref,
+) {
+  return FirestorePublicProfileRepository();
 });
 
 final profileOverviewProvider = FutureProvider<ProfileOverview>((ref) async {

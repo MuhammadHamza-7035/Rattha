@@ -19,6 +19,7 @@ class RTextField extends StatefulWidget {
     this.enabled = true,
     this.minLines = 1,
     this.maxLines = 1,
+    this.maxLength,
   });
 
   final String? label;
@@ -35,6 +36,7 @@ class RTextField extends StatefulWidget {
   final bool enabled;
   final int minLines;
   final int maxLines;
+  final int? maxLength;
 
   @override
   State<RTextField> createState() => _RTextFieldState();
@@ -125,6 +127,7 @@ class _RTextFieldState extends State<RTextField> {
                   onChanged: widget.onChanged,
                   minLines: widget.minLines,
                   maxLines: widget.maxLines,
+                  maxLength: widget.maxLength,
                   cursorColor: colors.teal,
                   style: TextStyle(
                     fontFamily: 'Nunito',

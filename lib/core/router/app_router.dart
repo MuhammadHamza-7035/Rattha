@@ -10,6 +10,9 @@ import 'package:rattha/features/decks/presentation/screens/card_edit_screen.dart
 import 'package:rattha/features/decks/presentation/screens/deck_detail_screen.dart';
 import 'package:rattha/features/decks/presentation/screens/deck_settings_screen.dart';
 import 'package:rattha/features/backup/presentation/backup_restore_screen.dart';
+import 'package:rattha/features/friends/presentation/screens/blocked_users_screen.dart';
+import 'package:rattha/features/friends/presentation/screens/friends_screen.dart';
+import 'package:rattha/features/friends/presentation/screens/other_profile_screen.dart';
 import 'package:rattha/features/home/presentation/screens/home_screen.dart';
 import 'package:rattha/features/importer/presentation/screens/import_fix_card_screen.dart';
 import 'package:rattha/features/importer/presentation/screens/import_input_screen.dart';
@@ -20,6 +23,7 @@ import 'package:rattha/features/leaderboard/presentation/screens/leaderboard_scr
 import 'package:rattha/features/onboarding/presentation/screens/notification_permission_screen.dart';
 import 'package:rattha/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:rattha/features/onboarding/presentation/screens/welcome_screen.dart';
+import 'package:rattha/features/profile/presentation/screens/edit_profile_screen.dart';
 import 'package:rattha/features/profile/presentation/screens/profile_screen.dart';
 import 'package:rattha/features/study/domain/session_rewards.dart';
 import 'package:rattha/features/study/presentation/nothing_due_screen.dart';
@@ -69,6 +73,27 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutePaths.account,
         name: AppRouteNames.account,
         builder: (context, state) => const AccountScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.editProfile,
+        name: AppRouteNames.editProfile,
+        builder: (context, state) => const EditProfileScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.friends,
+        name: AppRouteNames.friends,
+        builder: (context, state) => const FriendsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.otherProfile,
+        name: AppRouteNames.otherProfile,
+        builder: (context, state) =>
+            OtherProfileScreen(userId: state.pathParameters['userId']!),
+      ),
+      GoRoute(
+        path: AppRoutePaths.blockedUsers,
+        name: AppRouteNames.blockedUsers,
+        builder: (context, state) => const BlockedUsersScreen(),
       ),
       GoRoute(
         path: AppRoutePaths.importStart,

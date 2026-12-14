@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ===============================================================
-// Rattha — Firestore rules v2 (P14: leaderboard entries)
+// Rattha — Firestore rules v2 (P15: friends, blocks, reports)
 // ===============================================================
 //
 // Data model
@@ -36,6 +36,28 @@ rules_version = '2';
 //   streak              int, required, >= 0 (absolute current streak)
 //   timeSecs            int, required, >= 0, +<= 28800 per write (8 h)
 //   updatedAt           timestamp, required
+//
+// Collection: users/{uid}/friends/{friendUid}
+//   uid                 string, required, == friendUid
+//   friendsSince        timestamp, required
+//
+// Collection: users/{uid}/friend_requests/{fromUid}
+//   fromUid             string, required, == doc id
+//   createdAt           timestamp, required
+//
+// Collection: users/{uid}/blocks/{blockedUid}
+//   blockedUid          string, required, == doc id
+//   blockedAt           timestamp, required
+//
+// Collection: users/{uid}/blocked_by/{blockerUid}
+//   blockedUid          string, required, == uid (the blocked user)
+//   blockedAt           timestamp, required
+//
+// Collection: friend_codes/{code}
+//   uid                 string, required, == auth.uid
+//
+// Collection: reports/{reportId}
+//   reporterUid, reportedUid, reason, note, createdAt
 //
 // Guests do not have Firebase accounts; every rule requires auth.
 // Decks and review history never live in Firestore.
@@ -162,8 +184,32 @@ service cloud.firestore {
         && isValidUser(request.resource.data, uid)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           'avatarId', 'level', 'totalXp', 'currentStreak', 'bestStreak',
-          'cardsReviewed', 'showcaseBadges'
-        ]);
+          'cardsReviewed', 'showcaseBadges', 'username', 'usernameLower',
+          'usernameChangedAt', 'friendCode'
+        ])
+        // Rename: at most once per 30 days and only onto a claim we own.
+        && (
+          request.resource.data.username == resource.data.username
+          || (
+            request.resource.data.usernameChangedAt is timestamp
+            && (
+              resource.data.usernameChangedAt == null
+              || request.resource.data.usernameChangedAt
+                 >= resource.data.usernameChangedAt + duration.value(30, 'd')
+            )
+            && getAfter(
+                 /databases/$(database)/documents/usernames/$(request.resource.data.usernameLower)
+               ).data.uid == uid
+          )
+        )
+        // Friend code may only be backfilled once, from empty.
+        && (
+          request.resource.data.friendCode == resource.data.friendCode
+          || (
+            resource.data.friendCode == ''
+            && request.resource.data.friendCode.matches('^[A-HJ-NP-Z2-9]{8}$')
+          )
+        );
 
       allow delete: if isOwner(uid);
     }
@@ -184,6 +230,107 @@ service cloud.firestore {
 
       allow delete: if isAuthenticated()
         && resource.data.uid == request.auth.uid;
+    }
+
+    // -------------------------------------------------------------
+    // Friend codes (code -> uid lookup)
+    // -------------------------------------------------------------
+    match /friend_codes/{code} {
+      allow read: if isAuthenticated();
+
+      allow create: if isOwner(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['uid'])
+        && code.matches('^[A-HJ-NP-Z2-9]{8}$');
+
+      allow update: if false;
+
+      allow delete: if isAuthenticated()
+        && resource.data.uid == request.auth.uid;
+    }
+
+    // -------------------------------------------------------------
+    // Social graph subcollections
+    // -------------------------------------------------------------
+    match /users/{uid}/friends/{friendUid} {
+      allow read: if isAuthenticated();
+
+      // Friendship is written by both parties during accept.
+      allow create: if isAuthenticated()
+        && (request.auth.uid == uid || request.auth.uid == friendUid)
+        && request.resource.data.keys().hasOnly(['uid', 'friendsSince'])
+        && request.resource.data.uid == friendUid
+        && request.resource.data.friendsSince is timestamp;
+
+      allow update: if false;
+
+      allow delete: if isAuthenticated()
+        && (request.auth.uid == uid || request.auth.uid == friendUid);
+    }
+
+    match /users/{uid}/friend_requests/{fromUid} {
+      allow read: if isAuthenticated()
+        && (request.auth.uid == uid || request.auth.uid == fromUid);
+
+      allow create: if isOwner(fromUid)
+        && request.resource.data.keys().hasOnly(['fromUid', 'createdAt'])
+        && request.resource.data.fromUid == fromUid
+        && request.resource.data.createdAt is timestamp;
+
+      allow update: if false;
+
+      // Sender cancels, recipient declines / accepts.
+      allow delete: if isAuthenticated()
+        && (request.auth.uid == uid || request.auth.uid == fromUid);
+    }
+
+    match /users/{uid}/blocks/{blockedUid} {
+      allow read: if isOwner(uid);
+
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['blockedUid', 'blockedAt'])
+        && request.resource.data.blockedUid == blockedUid
+        && request.resource.data.blockedAt is timestamp;
+
+      allow update: if false;
+
+      allow delete: if isOwner(uid);
+    }
+
+    // Mirror written into the blocked user's tree (hidden both ways).
+    match /users/{uid}/blocked_by/{blockerUid} {
+      allow read: if isOwner(uid);
+
+      allow create: if isOwner(blockerUid)
+        && request.resource.data.keys().hasOnly(['blockedUid', 'blockedAt'])
+        && request.resource.data.blockedUid == uid
+        && request.resource.data.blockedAt is timestamp;
+
+      allow update: if false;
+
+      allow delete: if isOwner(blockerUid);
+    }
+
+    // -------------------------------------------------------------
+    // Reports (create-only, never readable by clients)
+    // -------------------------------------------------------------
+    match /reports/{reportId} {
+      allow read: if false;
+
+      allow create: if isAuthenticated()
+        && request.resource.data.keys().hasOnly([
+          'reporterUid', 'reportedUid', 'reason', 'note', 'createdAt'
+        ])
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.reportedUid is string
+        && request.resource.data.reportedUid != request.auth.uid
+        && request.resource.data.reason in [
+          'offensive_username', 'cheating', 'harassment', 'other'
+        ]
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 200
+        && request.resource.data.createdAt is timestamp;
+
+      allow update, delete: if false;
     }
 
     // -------------------------------------------------------------

@@ -1473,4 +1473,288 @@ class AppLocalizationsEn extends AppLocalizations {
   String leaderboardValueTimeSeconds(int seconds) {
     return '${seconds}s';
   }
+
+  @override
+  String get editProfileTitle => 'Edit Profile';
+
+  @override
+  String get editProfileUsername => 'Username';
+
+  @override
+  String get editProfileCooldownNote => 'Can change once every 30 days.';
+
+  @override
+  String editProfileCooldownDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Next change in $_temp0.';
+  }
+
+  @override
+  String get editProfileAvatarHeading => 'Avatar Picker (12)';
+
+  @override
+  String get editProfileSave => 'Save Changes';
+
+  @override
+  String get editProfileSaved => 'Profile updated';
+
+  @override
+  String get editProfileUsernameTaken => 'That username is already taken.';
+
+  @override
+  String get editProfileUsernameInvalid =>
+      'Use 3–16 lowercase letters, numbers or underscores.';
+
+  @override
+  String get editProfileUsernameProfane => 'That username isn\'t allowed.';
+
+  @override
+  String get editProfileUsernameUnavailable =>
+      'Couldn\'t check that username. Try again.';
+
+  @override
+  String get editProfileFailed => 'Couldn\'t save your changes.';
+
+  @override
+  String get editProfileGuest => 'Sign in to edit your profile.';
+
+  @override
+  String get editProfileLoading => 'Loading your profile…';
+
+  @override
+  String get friendsTitle => 'Friends';
+
+  @override
+  String get friendsFriendCodeLabel => 'Your Friend Code';
+
+  @override
+  String get friendsCopy => 'Copy';
+
+  @override
+  String get friendsShare => 'Share';
+
+  @override
+  String get friendsCopied => 'Friend code copied';
+
+  @override
+  String friendsShareMessage(String code) {
+    return 'Add me on Rattha! My friend code is $code.';
+  }
+
+  @override
+  String get friendsAddByCodeHint => 'Enter friend code...';
+
+  @override
+  String get friendsAdd => 'Add';
+
+  @override
+  String friendsPendingHeading(int count) {
+    return 'Pending Requests ($count)';
+  }
+
+  @override
+  String friendsFriendsHeading(int count) {
+    return 'Friends ($count)';
+  }
+
+  @override
+  String get friendsEmpty => 'No friends yet. Share your code to get started.';
+
+  @override
+  String get friendsAccept => 'Accept';
+
+  @override
+  String get friendsDecline => 'Decline';
+
+  @override
+  String get friendsRequestSent => 'Friend request sent';
+
+  @override
+  String get friendsErrorNotFound => 'No user has that friend code.';
+
+  @override
+  String get friendsErrorAlreadyFriends => 'You\'re already friends.';
+
+  @override
+  String get friendsErrorYourself => 'That\'s your own code.';
+
+  @override
+  String get friendsErrorBlocked => 'This user isn\'t available.';
+
+  @override
+  String get friendsErrorInvalidCode =>
+      'Friend codes are 8 letters and numbers.';
+
+  @override
+  String get friendsErrorNoRequest => 'That request is no longer available.';
+
+  @override
+  String get friendsErrorNetwork =>
+      'Couldn\'t reach Rattha. Check your connection.';
+
+  @override
+  String get friendsErrorGeneric => 'Something went wrong. Try again.';
+
+  @override
+  String get friendsGuestTitle => 'Friends are online';
+
+  @override
+  String get friendsGuestBody =>
+      'Sign in to add friends by code and see them on your leaderboard.';
+
+  @override
+  String get friendsGuestCta => 'Sign in';
+
+  @override
+  String get friendsCodeFailed => 'Couldn\'t load your friend code.';
+
+  @override
+  String get otherProfileUnavailableTitle => 'Profile unavailable';
+
+  @override
+  String get otherProfileTitle => 'Profile';
+
+  @override
+  String get otherProfileUnavailableBody => 'This user can\'t be shown.';
+
+  @override
+  String otherProfileLevelJoined(int level, String date) {
+    return 'Level $level · Joined $date';
+  }
+
+  @override
+  String otherProfileBestStreak(int days) {
+    return 'Best $days days';
+  }
+
+  @override
+  String get otherProfileCardsReviewed => 'Cards reviewed';
+
+  @override
+  String get otherProfileShowcase => 'Showcase Badges';
+
+  @override
+  String get otherProfileEmptyShowcase => 'No badges showcased yet.';
+
+  @override
+  String get otherProfileAddFriend => 'Add friend';
+
+  @override
+  String get otherProfileRemoveFriend => 'Remove friend';
+
+  @override
+  String get otherProfileAccept => 'Accept request';
+
+  @override
+  String get otherProfileMenu => 'More';
+
+  @override
+  String get otherProfileReport => 'Report';
+
+  @override
+  String get otherProfileBlock => 'Block';
+
+  @override
+  String get otherProfileLoadFailed => 'Couldn\'t load this profile.';
+
+  @override
+  String get otherProfileFriendRemoved => 'Friend removed';
+
+  @override
+  String get otherProfileFriendAdded => 'Friend request sent';
+
+  @override
+  String reportTitle(String username) {
+    return 'Report @$username';
+  }
+
+  @override
+  String get reportReasonOffensive => 'Offensive username';
+
+  @override
+  String get reportReasonCheating => 'Cheating';
+
+  @override
+  String get reportReasonHarassment => 'Harassment';
+
+  @override
+  String get reportReasonOther => 'Other';
+
+  @override
+  String get reportNoteLabel => 'Optional note';
+
+  @override
+  String reportNoteCounter(int count) {
+    return '$count / 200';
+  }
+
+  @override
+  String get reportNoteHint => 'Add details...';
+
+  @override
+  String get reportNoteTooLong => 'Keep the note under 200 characters.';
+
+  @override
+  String get reportCancel => 'Cancel';
+
+  @override
+  String get reportSubmit => 'Submit';
+
+  @override
+  String get reportThanks => 'Thanks for the report.';
+
+  @override
+  String get reportFailed => 'Couldn\'t send the report.';
+
+  @override
+  String blockTitle(String username) {
+    return 'Block @$username?';
+  }
+
+  @override
+  String get blockBody => 'Hides you both ways. Unblock in Settings.';
+
+  @override
+  String get blockCancel => 'Cancel';
+
+  @override
+  String get blockConfirm => 'Block';
+
+  @override
+  String blockDone(String username) {
+    return 'Blocked @$username. Unblock in Settings.';
+  }
+
+  @override
+  String get blockFailed => 'Couldn\'t block this user.';
+
+  @override
+  String get blockedUsersTitle => 'Blocked Users';
+
+  @override
+  String get blockedUsersEmpty => 'You haven\'t blocked anyone.';
+
+  @override
+  String blockedUsersBlockedOn(String date) {
+    return 'Blocked $date';
+  }
+
+  @override
+  String get blockedUsersUnblock => 'Unblock';
+
+  @override
+  String blockedUsersUnblocked(String username) {
+    return 'Unblocked @$username';
+  }
+
+  @override
+  String get blockedUsersFailed => 'Couldn\'t unblock this user.';
+
+  @override
+  String get settingsBlockedUsers => 'Blocked users';
 }

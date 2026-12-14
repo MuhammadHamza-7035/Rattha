@@ -1567,5 +1567,374 @@
     "placeholders": {
       "seconds": { "type": "int", "example": "30" }
     }
+  },
+  "editProfileTitle": "Edit Profile",
+  "@editProfileTitle": {
+    "description": "Screen 24 top bar title."
+  },
+  "editProfileUsername": "Username",
+  "@editProfileUsername": {
+    "description": "Username field label on Edit Profile."
+  },
+  "editProfileCooldownNote": "Can change once every 30 days.",
+  "@editProfileCooldownNote": {
+    "description": "Helper when the username field is editable."
+  },
+  "editProfileCooldownDays": "Next change in {days, plural, =1{1 day} other{{days} days}}.",
+  "@editProfileCooldownDays": {
+    "description": "Helper when the 30-day username cooldown is active.",
+    "placeholders": {
+      "days": { "type": "int", "example": "12" }
+    }
+  },
+  "editProfileAvatarHeading": "Avatar Picker (12)",
+  "@editProfileAvatarHeading": {
+    "description": "Eyebrow above the avatar grid."
+  },
+  "editProfileSave": "Save Changes",
+  "@editProfileSave": {
+    "description": "Primary button on Edit Profile."
+  },
+  "editProfileSaved": "Profile updated",
+  "@editProfileSaved": {
+    "description": "Snackbar after a successful profile save."
+  },
+  "editProfileUsernameTaken": "That username is already taken.",
+  "@editProfileUsernameTaken": {
+    "description": "Inline error when the new username is claimed."
+  },
+  "editProfileUsernameInvalid": "Use 3–16 lowercase letters, numbers or underscores.",
+  "@editProfileUsernameInvalid": {
+    "description": "Inline error for a malformed username."
+  },
+  "editProfileUsernameProfane": "That username isn't allowed.",
+  "@editProfileUsernameProfane": {
+    "description": "Inline error when the username fails the profanity filter."
+  },
+  "editProfileUsernameUnavailable": "Couldn't check that username. Try again.",
+  "@editProfileUsernameUnavailable": {
+    "description": "Inline error when the availability check fails."
+  },
+  "editProfileFailed": "Couldn't save your changes.",
+  "@editProfileFailed": {
+    "description": "Generic save failure on Edit Profile."
+  },
+  "editProfileGuest": "Sign in to edit your profile.",
+  "@editProfileGuest": {
+    "description": "Shown when a guest opens Edit Profile."
+  },
+  "editProfileLoading": "Loading your profile…",
+  "@editProfileLoading": {
+    "description": "Loading state on Edit Profile."
+  },
+  "friendsTitle": "Friends",
+  "@friendsTitle": {
+    "description": "Screen 27 top bar title."
+  },
+  "friendsFriendCodeLabel": "Your Friend Code",
+  "@friendsFriendCodeLabel": {
+    "description": "Eyebrow above the shareable friend code."
+  },
+  "friendsCopy": "Copy",
+  "@friendsCopy": {
+    "description": "Copies the friend code."
+  },
+  "friendsShare": "Share",
+  "@friendsShare": {
+    "description": "Shares the friend code through the OS sheet."
+  },
+  "friendsCopied": "Friend code copied",
+  "@friendsCopied": {
+    "description": "Snackbar after copying the code."
+  },
+  "friendsShareMessage": "Add me on Rattha! My friend code is {code}.",
+  "@friendsShareMessage": {
+    "description": "Text shared with the friend code.",
+    "placeholders": {
+      "code": { "type": "String", "example": "ABCD-EFGH" }
+    }
+  },
+  "friendsAddByCodeHint": "Enter friend code...",
+  "@friendsAddByCodeHint": {
+    "description": "Placeholder of the Add by code field."
+  },
+  "friendsAdd": "Add",
+  "@friendsAdd": {
+    "description": "Add by code button."
+  },
+  "friendsPendingHeading": "Pending Requests ({count})",
+  "@friendsPendingHeading": {
+    "description": "Section heading for incoming requests.",
+    "placeholders": {
+      "count": { "type": "int", "example": "1" }
+    }
+  },
+  "friendsFriendsHeading": "Friends ({count})",
+  "@friendsFriendsHeading": {
+    "description": "Section heading for the friends list.",
+    "placeholders": {
+      "count": { "type": "int", "example": "3" }
+    }
+  },
+  "friendsEmpty": "No friends yet. Share your code to get started.",
+  "@friendsEmpty": {
+    "description": "Empty friends list state."
+  },
+  "friendsAccept": "Accept",
+  "@friendsAccept": {
+    "description": "Accepts an incoming friend request."
+  },
+  "friendsDecline": "Decline",
+  "@friendsDecline": {
+    "description": "Declines an incoming friend request."
+  },
+  "friendsRequestSent": "Friend request sent",
+  "@friendsRequestSent": {
+    "description": "Snackbar after sending a request by code."
+  },
+  "friendsErrorNotFound": "No user has that friend code.",
+  "@friendsErrorNotFound": {
+    "description": "Add-by-code error: unknown code."
+  },
+  "friendsErrorAlreadyFriends": "You're already friends.",
+  "@friendsErrorAlreadyFriends": {
+    "description": "Add-by-code error: already friends."
+  },
+  "friendsErrorYourself": "That's your own code.",
+  "@friendsErrorYourself": {
+    "description": "Add-by-code error: own code."
+  },
+  "friendsErrorBlocked": "This user isn't available.",
+  "@friendsErrorBlocked": {
+    "description": "Add-by-code error: one side blocked the other."
+  },
+  "friendsErrorInvalidCode": "Friend codes are 8 letters and numbers.",
+  "@friendsErrorInvalidCode": {
+    "description": "Add-by-code error: malformed code."
+  },
+  "friendsErrorNoRequest": "That request is no longer available.",
+  "@friendsErrorNoRequest": {
+    "description": "Accept/decline error when the request vanished."
+  },
+  "friendsErrorNetwork": "Couldn't reach Rattha. Check your connection.",
+  "@friendsErrorNetwork": {
+    "description": "Network failure in the friends feature."
+  },
+  "friendsErrorGeneric": "Something went wrong. Try again.",
+  "@friendsErrorGeneric": {
+    "description": "Generic friends failure."
+  },
+  "friendsGuestTitle": "Friends are online",
+  "@friendsGuestTitle": {
+    "description": "Guest state title on Friends."
+  },
+  "friendsGuestBody": "Sign in to add friends by code and see them on your leaderboard.",
+  "@friendsGuestBody": {
+    "description": "Guest state body on Friends."
+  },
+  "friendsGuestCta": "Sign in",
+  "@friendsGuestCta": {
+    "description": "Guest state action on Friends."
+  },
+  "friendsCodeFailed": "Couldn't load your friend code.",
+  "@friendsCodeFailed": {
+    "description": "Friend code loading failure."
+  },
+  "otherProfileUnavailableTitle": "Profile unavailable",
+  "@otherProfileUnavailableTitle": {
+    "description": "Title when a block hides someone's profile."
+  },
+  "otherProfileTitle": "Profile",
+  "@otherProfileTitle": {
+    "description": "Top bar title while another profile is loading."
+  },
+  "otherProfileUnavailableBody": "This user can't be shown.",
+  "@otherProfileUnavailableBody": {
+    "description": "Body when a block hides someone's profile."
+  },
+  "otherProfileLevelJoined": "Level {level} · Joined {date}",
+  "@otherProfileLevelJoined": {
+    "description": "Subtitle under another user's username.",
+    "placeholders": {
+      "level": { "type": "int", "example": "15" },
+      "date": { "type": "String", "example": "Jan 2026" }
+    }
+  },
+  "otherProfileBestStreak": "Best {days} days",
+  "@otherProfileBestStreak": {
+    "description": "Best streak label on another user's profile.",
+    "placeholders": {
+      "days": { "type": "int", "example": "45" }
+    }
+  },
+  "otherProfileCardsReviewed": "Cards reviewed",
+  "@otherProfileCardsReviewed": {
+    "description": "Cards reviewed label on another user's profile."
+  },
+  "otherProfileShowcase": "Showcase Badges",
+  "@otherProfileShowcase": {
+    "description": "Showcase heading on another user's profile."
+  },
+  "otherProfileEmptyShowcase": "No badges showcased yet.",
+  "@otherProfileEmptyShowcase": {
+    "description": "Empty showcase state on another user's profile."
+  },
+  "otherProfileAddFriend": "Add friend",
+  "@otherProfileAddFriend": {
+    "description": "Sends a friend request from another user's profile."
+  },
+  "otherProfileRemoveFriend": "Remove friend",
+  "@otherProfileRemoveFriend": {
+    "description": "Removes a friend from another user's profile."
+  },
+  "otherProfileAccept": "Accept request",
+  "@otherProfileAccept": {
+    "description": "Accepts an incoming request from its profile screen."
+  },
+  "otherProfileMenu": "More",
+  "@otherProfileMenu": {
+    "description": "Semantic label of the ... menu on another profile."
+  },
+  "otherProfileReport": "Report",
+  "@otherProfileReport": {
+    "description": "Report item in the profile menu."
+  },
+  "otherProfileBlock": "Block",
+  "@otherProfileBlock": {
+    "description": "Block item in the profile menu."
+  },
+  "otherProfileLoadFailed": "Couldn't load this profile.",
+  "@otherProfileLoadFailed": {
+    "description": "Error state on another user's profile."
+  },
+  "otherProfileFriendRemoved": "Friend removed",
+  "@otherProfileFriendRemoved": {
+    "description": "Snackbar after removing a friend."
+  },
+  "otherProfileFriendAdded": "Friend request sent",
+  "@otherProfileFriendAdded": {
+    "description": "Snackbar after sending a request from the profile."
+  },
+  "reportTitle": "Report @{username}",
+  "@reportTitle": {
+    "description": "Pop-up P5 title.",
+    "placeholders": {
+      "username": { "type": "String", "example": "bilal" }
+    }
+  },
+  "reportReasonOffensive": "Offensive username",
+  "@reportReasonOffensive": {
+    "description": "Report reason: offensive username."
+  },
+  "reportReasonCheating": "Cheating",
+  "@reportReasonCheating": {
+    "description": "Report reason: cheating."
+  },
+  "reportReasonHarassment": "Harassment",
+  "@reportReasonHarassment": {
+    "description": "Report reason: harassment."
+  },
+  "reportReasonOther": "Other",
+  "@reportReasonOther": {
+    "description": "Report reason: other."
+  },
+  "reportNoteLabel": "Optional note",
+  "@reportNoteLabel": {
+    "description": "Label above the optional report note."
+  },
+  "reportNoteCounter": "{count} / 200",
+  "@reportNoteCounter": {
+    "description": "Character counter for the report note.",
+    "placeholders": {
+      "count": { "type": "int", "example": "0" }
+    }
+  },
+  "reportNoteHint": "Add details...",
+  "@reportNoteHint": {
+    "description": "Placeholder of the report note."
+  },
+  "reportNoteTooLong": "Keep the note under 200 characters.",
+  "@reportNoteTooLong": {
+    "description": "Inline error for an over-long report note."
+  },
+  "reportCancel": "Cancel",
+  "@reportCancel": {
+    "description": "Cancels the report dialog."
+  },
+  "reportSubmit": "Submit",
+  "@reportSubmit": {
+    "description": "Submits the report."
+  },
+  "reportThanks": "Thanks for the report.",
+  "@reportThanks": {
+    "description": "Snackbar after a report is written."
+  },
+  "reportFailed": "Couldn't send the report.",
+  "@reportFailed": {
+    "description": "Report submission failure."
+  },
+  "blockTitle": "Block @{username}?",
+  "@blockTitle": {
+    "description": "Block confirmation title.",
+    "placeholders": {
+      "username": { "type": "String", "example": "bilal" }
+    }
+  },
+  "blockBody": "Hides you both ways. Unblock in Settings.",
+  "@blockBody": {
+    "description": "Block confirmation explanation."
+  },
+  "blockCancel": "Cancel",
+  "@blockCancel": {
+    "description": "Cancels the block confirmation."
+  },
+  "blockConfirm": "Block",
+  "@blockConfirm": {
+    "description": "Confirms the block."
+  },
+  "blockDone": "Blocked @{username}. Unblock in Settings.",
+  "@blockDone": {
+    "description": "Snackbar after blocking someone.",
+    "placeholders": {
+      "username": { "type": "String", "example": "bilal" }
+    }
+  },
+  "blockFailed": "Couldn't block this user.",
+  "@blockFailed": {
+    "description": "Block failure."
+  },
+  "blockedUsersTitle": "Blocked Users",
+  "@blockedUsersTitle": {
+    "description": "Screen 31 top bar title."
+  },
+  "blockedUsersEmpty": "You haven't blocked anyone.",
+  "@blockedUsersEmpty": {
+    "description": "Empty blocked users state."
+  },
+  "blockedUsersBlockedOn": "Blocked {date}",
+  "@blockedUsersBlockedOn": {
+    "description": "Block date under a blocked user.",
+    "placeholders": {
+      "date": { "type": "String", "example": "Nov 14" }
+    }
+  },
+  "blockedUsersUnblock": "Unblock",
+  "@blockedUsersUnblock": {
+    "description": "Unblock button on a blocked user row."
+  },
+  "blockedUsersUnblocked": "Unblocked @{username}",
+  "@blockedUsersUnblocked": {
+    "description": "Snackbar after unblocking.",
+    "placeholders": {
+      "username": { "type": "String", "example": "bilal" }
+    }
+  },
+  "blockedUsersFailed": "Couldn't unblock this user.",
+  "@blockedUsersFailed": {
+    "description": "Unblock failure."
+  },
+  "settingsBlockedUsers": "Blocked users",
+  "@settingsBlockedUsers": {
+    "description": "Settings row that opens screen 31."
   }
 }

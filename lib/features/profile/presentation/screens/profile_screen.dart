@@ -57,41 +57,67 @@ class ProfileScreen extends ConsumerWidget {
                 children: [
                   RCard(
                     variant: RCardVariant.tonal,
-                    child: Column(
+                    child: Stack(
                       children: [
-                        RAvatar(avatarId: profile.avatarId, size: 64),
-                        const SizedBox(height: 7),
-                        Text(
-                          profile.displayName ?? l10n.profileGuestName,
-                          style: Theme.of(context).textTheme.titleLarge
-                              ?.copyWith(fontWeight: FontWeight.w900),
+                        Column(
+                          children: [
+                            RAvatar(avatarId: profile.avatarId, size: 64),
+                            const SizedBox(height: 7),
+                            Text(
+                              profile.displayName ?? l10n.profileGuestName,
+                              style: Theme.of(context).textTheme.titleLarge
+                                  ?.copyWith(fontWeight: FontWeight.w900),
+                            ),
+                            const SizedBox(height: 8),
+                            RPill(
+                              label: l10n.profileLevel(profile.level),
+                              kind: RPillKind.amber,
+                            ),
+                            const SizedBox(height: 10),
+                            RProgressBar(
+                              value: profile.xpForNextLevel == 0
+                                  ? 1
+                                  : profile.xpInLevel / profile.xpForNextLevel,
+                              semanticLabel: xpText,
+                            ),
+                            const SizedBox(height: 5),
+                            Text(
+                              xpText,
+                              style: Theme.of(context).textTheme.labelMedium
+                                  ?.copyWith(color: context.colors.muted),
+                            ),
+                            const SizedBox(height: 5),
+                            Text(
+                              l10n.profileJoined(
+                                DateFormat.yMMMMd(l10n.localeName)
+                                    .format(profile.joinedAt),
+                              ),
+                              style: Theme.of(context).textTheme.labelMedium
+                                  ?.copyWith(color: context.colors.muted),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 8),
-                        RPill(
-                          label: l10n.profileLevel(profile.level),
-                          kind: RPillKind.amber,
-                        ),
-                        const SizedBox(height: 10),
-                        RProgressBar(
-                          value: profile.xpForNextLevel == 0
-                              ? 1
-                              : profile.xpInLevel / profile.xpForNextLevel,
-                          semanticLabel: xpText,
-                        ),
-                        const SizedBox(height: 5),
-                        Text(
-                          xpText,
-                          style: Theme.of(context).textTheme.labelMedium
-                              ?.copyWith(color: context.colors.muted),
-                        ),
-                        const SizedBox(height: 5),
-                        Text(
-                          l10n.profileJoined(
-                            DateFormat.yMMMMd(l10n.localeName)
-                                .format(profile.joinedAt),
+                        PositionedDirectional(
+                          top: 0,
+                          end: 0,
+                          child: Row(
+                            children: [
+                              if (!profile.isGuest)
+                                RIconButton(
+                                  icon: Icons.edit,
+                                  semanticLabel: l10n.editProfileTitle,
+                                  onPressed: () => context.pushNamed(
+                                    AppRouteNames.editProfile,
+                                  ),
+                                ),
+                              RIconButton(
+                                icon: Icons.settings,
+                                semanticLabel: l10n.profileSettings,
+                                onPressed: () =>
+                                    context.pushNamed(AppRouteNames.settings),
+                              ),
+                            ],
                           ),
-                          style: Theme.of(context).textTheme.labelMedium
-                              ?.copyWith(color: context.colors.muted),
                         ),
                       ],
                     ),
@@ -613,7 +639,7 @@ class _ShowcaseBadge extends StatelessWidget {
       ),
       child: Column(
         children: [
-          BadgeMedal(tier: tier, icon: _badgeIcon(familyId), size: 38),
+          BadgeMedal(tier: tier, familyId: familyId, size: 38),
           const SizedBox(height: 4),
           Text(
             badgeTierLabel(l10n, tierName),
@@ -998,7 +1024,7 @@ class _BadgeProgressCard extends StatelessWidget {
               children: [
                 BadgeMedal(
                   tier: _medalTier(currentTier),
-                  icon: _badgeIcon(badge.familyId),
+                  familyId: badge.familyId,
                   size: 42,
                 ),
                 const SizedBox(width: 10),
@@ -1058,16 +1084,4 @@ BadgeTier _medalTier(String value) => switch (value) {
   'platinum' => BadgeTier.platinum,
   'diamond' => BadgeTier.diamond,
   _ => BadgeTier.bronze,
-};
-
-IconData _badgeIcon(String family) => switch (family) {
-  'streak' => Icons.local_fire_department,
-  'decksCreated' => Icons.auto_stories,
-  'goalsHit' => Icons.flag,
-  'nightOwl' => Icons.nights_stay,
-  'cardsReviewed' => Icons.style,
-  'xpEarned' => Icons.bolt,
-  'daysStudied' => Icons.calendar_month,
-  'earlyBird' => Icons.wb_twilight,
-  _ => Icons.emoji_events,
 };

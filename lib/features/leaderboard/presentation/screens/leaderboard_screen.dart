@@ -12,6 +12,7 @@ import 'package:rattha/core/widgets/r_card.dart';
 import 'package:rattha/core/widgets/r_chip.dart';
 import 'package:rattha/core/widgets/r_segmented.dart';
 import 'package:rattha/features/auth/auth_providers.dart';
+import 'package:rattha/features/friends/friends_providers.dart';
 import 'package:rattha/features/leaderboard/domain/leaderboard_models.dart';
 import 'package:rattha/features/leaderboard/leaderboard_providers.dart';
 import 'package:rattha/l10n/app_localizations.dart';
@@ -33,6 +34,7 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
 
   final _scrollController = ScrollController();
   final _entries = <LeaderboardEntry>[];
+  Set<String> _hidden = const {};
 
   LeaderboardScope _scope = LeaderboardScope.friends;
   LeaderboardPeriod _period = LeaderboardPeriod.weekly;
@@ -88,6 +90,17 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
     }
   }
 
+  /// Hidden UIDs never break the board: a failure just shows everyone.
+  Future<Set<String>> _hiddenUids() async {
+    final uid = ref.read(currentAuthAccountProvider)?.uid;
+    if (uid == null) return const {};
+    try {
+      return await ref.read(friendsRepositoryProvider).hiddenUidSet();
+    } catch (_) {
+      return const {};
+    }
+  }
+
   Future<void> _reload() async {
     final uid = ref.read(currentAuthAccountProvider)?.uid;
     if (uid == null) return;
@@ -103,18 +116,21 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
 
     final repository = ref.read(leaderboardRepositoryProvider);
     try {
+      // Blocks hide users in both directions (my blocks + who blocked me).
+      _hidden = await _hiddenUids();
+      final isBlocked = _hidden.contains;
       final page = await repository.fetchTop(
         scope: _scope,
         period: _period,
         rankBy: _rankBy,
         limit: _pageSize,
-        isBlocked: null, // P15 wires the block list here.
+        isBlocked: isBlocked,
       );
       final rank = await repository.fetchMyRank(
         scope: _scope,
         period: _period,
         rankBy: _rankBy,
-        isBlocked: null,
+        isBlocked: isBlocked,
       );
       if (!mounted || request != _request) return;
       setState(() {
@@ -148,7 +164,7 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
             rankBy: _rankBy,
             cursor: _cursor,
             limit: _pageSize,
-            isBlocked: null,
+            isBlocked: _hidden.contains,
           );
       if (!mounted || request != _request) return;
       final known = _entries.map((entry) => entry.uid).toSet();
@@ -194,12 +210,13 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
     _reload();
   }
 
-  void _openProfile(LeaderboardEntry entry) {
-    // Registered by P15; the route constant is stable now.
-    context.pushNamed(
+  Future<void> _openProfile(LeaderboardEntry entry) async {
+    await context.pushNamed(
       AppRouteNames.otherProfile,
       pathParameters: {'userId': entry.uid},
     );
+    // A block or unfriend made on that profile changes who is visible.
+    if (mounted) _reload();
   }
 
   @override

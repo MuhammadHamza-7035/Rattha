@@ -294,6 +294,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                 context.pushNamed(AppRouteNames.account),
                           ),
                           _SettingsRow(
+                            title: l10n.settingsBlockedUsers,
+                            trailing: '›',
+                            onTap: () =>
+                                context.pushNamed(AppRouteNames.blockedUsers),
+                          ),
+                          _SettingsRow(
                             title: l10n.settingsBackupRestore,
                             trailing: '›',
                             onTap: () =>

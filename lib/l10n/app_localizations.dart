@@ -2676,6 +2676,504 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{seconds}s'**
   String leaderboardValueTimeSeconds(int seconds);
+
+  /// Screen 24 top bar title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfileTitle;
+
+  /// Username field label on Edit Profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get editProfileUsername;
+
+  /// Helper when the username field is editable.
+  ///
+  /// In en, this message translates to:
+  /// **'Can change once every 30 days.'**
+  String get editProfileCooldownNote;
+
+  /// Helper when the 30-day username cooldown is active.
+  ///
+  /// In en, this message translates to:
+  /// **'Next change in {days, plural, =1{1 day} other{{days} days}}.'**
+  String editProfileCooldownDays(int days);
+
+  /// Eyebrow above the avatar grid.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar Picker (12)'**
+  String get editProfileAvatarHeading;
+
+  /// Primary button on Edit Profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get editProfileSave;
+
+  /// Snackbar after a successful profile save.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated'**
+  String get editProfileSaved;
+
+  /// Inline error when the new username is claimed.
+  ///
+  /// In en, this message translates to:
+  /// **'That username is already taken.'**
+  String get editProfileUsernameTaken;
+
+  /// Inline error for a malformed username.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 3–16 lowercase letters, numbers or underscores.'**
+  String get editProfileUsernameInvalid;
+
+  /// Inline error when the username fails the profanity filter.
+  ///
+  /// In en, this message translates to:
+  /// **'That username isn\'t allowed.'**
+  String get editProfileUsernameProfane;
+
+  /// Inline error when the availability check fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check that username. Try again.'**
+  String get editProfileUsernameUnavailable;
+
+  /// Generic save failure on Edit Profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your changes.'**
+  String get editProfileFailed;
+
+  /// Shown when a guest opens Edit Profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to edit your profile.'**
+  String get editProfileGuest;
+
+  /// Loading state on Edit Profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your profile…'**
+  String get editProfileLoading;
+
+  /// Screen 27 top bar title.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get friendsTitle;
+
+  /// Eyebrow above the shareable friend code.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Friend Code'**
+  String get friendsFriendCodeLabel;
+
+  /// Copies the friend code.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get friendsCopy;
+
+  /// Shares the friend code through the OS sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get friendsShare;
+
+  /// Snackbar after copying the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend code copied'**
+  String get friendsCopied;
+
+  /// Text shared with the friend code.
+  ///
+  /// In en, this message translates to:
+  /// **'Add me on Rattha! My friend code is {code}.'**
+  String friendsShareMessage(String code);
+
+  /// Placeholder of the Add by code field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter friend code...'**
+  String get friendsAddByCodeHint;
+
+  /// Add by code button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get friendsAdd;
+
+  /// Section heading for incoming requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Requests ({count})'**
+  String friendsPendingHeading(int count);
+
+  /// Section heading for the friends list.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends ({count})'**
+  String friendsFriendsHeading(int count);
+
+  /// Empty friends list state.
+  ///
+  /// In en, this message translates to:
+  /// **'No friends yet. Share your code to get started.'**
+  String get friendsEmpty;
+
+  /// Accepts an incoming friend request.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get friendsAccept;
+
+  /// Declines an incoming friend request.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get friendsDecline;
+
+  /// Snackbar after sending a request by code.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend request sent'**
+  String get friendsRequestSent;
+
+  /// Add-by-code error: unknown code.
+  ///
+  /// In en, this message translates to:
+  /// **'No user has that friend code.'**
+  String get friendsErrorNotFound;
+
+  /// Add-by-code error: already friends.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already friends.'**
+  String get friendsErrorAlreadyFriends;
+
+  /// Add-by-code error: own code.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s your own code.'**
+  String get friendsErrorYourself;
+
+  /// Add-by-code error: one side blocked the other.
+  ///
+  /// In en, this message translates to:
+  /// **'This user isn\'t available.'**
+  String get friendsErrorBlocked;
+
+  /// Add-by-code error: malformed code.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend codes are 8 letters and numbers.'**
+  String get friendsErrorInvalidCode;
+
+  /// Accept/decline error when the request vanished.
+  ///
+  /// In en, this message translates to:
+  /// **'That request is no longer available.'**
+  String get friendsErrorNoRequest;
+
+  /// Network failure in the friends feature.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach Rattha. Check your connection.'**
+  String get friendsErrorNetwork;
+
+  /// Generic friends failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get friendsErrorGeneric;
+
+  /// Guest state title on Friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends are online'**
+  String get friendsGuestTitle;
+
+  /// Guest state body on Friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to add friends by code and see them on your leaderboard.'**
+  String get friendsGuestBody;
+
+  /// Guest state action on Friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get friendsGuestCta;
+
+  /// Friend code loading failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your friend code.'**
+  String get friendsCodeFailed;
+
+  /// Title when a block hides someone's profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile unavailable'**
+  String get otherProfileUnavailableTitle;
+
+  /// Top bar title while another profile is loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get otherProfileTitle;
+
+  /// Body when a block hides someone's profile.
+  ///
+  /// In en, this message translates to:
+  /// **'This user can\'t be shown.'**
+  String get otherProfileUnavailableBody;
+
+  /// Subtitle under another user's username.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} · Joined {date}'**
+  String otherProfileLevelJoined(int level, String date);
+
+  /// Best streak label on another user's profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Best {days} days'**
+  String otherProfileBestStreak(int days);
+
+  /// Cards reviewed label on another user's profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards reviewed'**
+  String get otherProfileCardsReviewed;
+
+  /// Showcase heading on another user's profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Showcase Badges'**
+  String get otherProfileShowcase;
+
+  /// Empty showcase state on another user's profile.
+  ///
+  /// In en, this message translates to:
+  /// **'No badges showcased yet.'**
+  String get otherProfileEmptyShowcase;
+
+  /// Sends a friend request from another user's profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add friend'**
+  String get otherProfileAddFriend;
+
+  /// Removes a friend from another user's profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove friend'**
+  String get otherProfileRemoveFriend;
+
+  /// Accepts an incoming request from its profile screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept request'**
+  String get otherProfileAccept;
+
+  /// Semantic label of the ... menu on another profile.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get otherProfileMenu;
+
+  /// Report item in the profile menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get otherProfileReport;
+
+  /// Block item in the profile menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get otherProfileBlock;
+
+  /// Error state on another user's profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this profile.'**
+  String get otherProfileLoadFailed;
+
+  /// Snackbar after removing a friend.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend removed'**
+  String get otherProfileFriendRemoved;
+
+  /// Snackbar after sending a request from the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend request sent'**
+  String get otherProfileFriendAdded;
+
+  /// Pop-up P5 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Report @{username}'**
+  String reportTitle(String username);
+
+  /// Report reason: offensive username.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive username'**
+  String get reportReasonOffensive;
+
+  /// Report reason: cheating.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheating'**
+  String get reportReasonCheating;
+
+  /// Report reason: harassment.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment'**
+  String get reportReasonHarassment;
+
+  /// Report reason: other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get reportReasonOther;
+
+  /// Label above the optional report note.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional note'**
+  String get reportNoteLabel;
+
+  /// Character counter for the report note.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} / 200'**
+  String reportNoteCounter(int count);
+
+  /// Placeholder of the report note.
+  ///
+  /// In en, this message translates to:
+  /// **'Add details...'**
+  String get reportNoteHint;
+
+  /// Inline error for an over-long report note.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the note under 200 characters.'**
+  String get reportNoteTooLong;
+
+  /// Cancels the report dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get reportCancel;
+
+  /// Submits the report.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get reportSubmit;
+
+  /// Snackbar after a report is written.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for the report.'**
+  String get reportThanks;
+
+  /// Report submission failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the report.'**
+  String get reportFailed;
+
+  /// Block confirmation title.
+  ///
+  /// In en, this message translates to:
+  /// **'Block @{username}?'**
+  String blockTitle(String username);
+
+  /// Block confirmation explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Hides you both ways. Unblock in Settings.'**
+  String get blockBody;
+
+  /// Cancels the block confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get blockCancel;
+
+  /// Confirms the block.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockConfirm;
+
+  /// Snackbar after blocking someone.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked @{username}. Unblock in Settings.'**
+  String blockDone(String username);
+
+  /// Block failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t block this user.'**
+  String get blockFailed;
+
+  /// Screen 31 top bar title.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked Users'**
+  String get blockedUsersTitle;
+
+  /// Empty blocked users state.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t blocked anyone.'**
+  String get blockedUsersEmpty;
+
+  /// Block date under a blocked user.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked {date}'**
+  String blockedUsersBlockedOn(String date);
+
+  /// Unblock button on a blocked user row.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get blockedUsersUnblock;
+
+  /// Snackbar after unblocking.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblocked @{username}'**
+  String blockedUsersUnblocked(String username);
+
+  /// Unblock failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t unblock this user.'**
+  String get blockedUsersFailed;
+
+  /// Settings row that opens screen 31.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked users'**
+  String get settingsBlockedUsers;
 }
 
 class _AppLocalizationsDelegate

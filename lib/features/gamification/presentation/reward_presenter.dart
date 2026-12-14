@@ -133,10 +133,17 @@ class _RewardDialog extends StatelessWidget {
       ),
       BadgeReward(:final familyId, :final tierId) => RDialog(
         centered: true,
-        header: BadgeMedal(
-          tier: _tier(tierId),
-          icon: _badgeIcon(familyId),
-          size: 66,
+        header: Column(
+          children: [
+            SvgPicture.asset(
+              'assets/svg/flip_spark.svg',
+              width: 120,
+              height: 78,
+              excludeFromSemantics: true,
+            ),
+            const SizedBox(height: 6),
+            BadgeMedal(tier: _tier(tierId), familyId: familyId, size: 60),
+          ],
         ),
         title: l10n.rewardBadgeTitle(
           badgeFamilyLabel(l10n, familyId),
@@ -230,16 +237,4 @@ BadgeTier _tier(String tierId) => switch (tierId) {
   'platinum' => BadgeTier.platinum,
   'diamond' => BadgeTier.diamond,
   _ => BadgeTier.bronze,
-};
-
-IconData _badgeIcon(String familyId) => switch (familyId) {
-  'streak' => Icons.local_fire_department,
-  'decksCreated' => Icons.style_outlined,
-  'goalsHit' => Icons.flag_outlined,
-  'nightOwl' => Icons.nightlight_round,
-  'cardsReviewed' => Icons.layers_outlined,
-  'xpEarned' => Icons.bolt,
-  'daysStudied' => Icons.calendar_month_outlined,
-  'earlyBird' => Icons.wb_twilight,
-  _ => Icons.emoji_events,
 };

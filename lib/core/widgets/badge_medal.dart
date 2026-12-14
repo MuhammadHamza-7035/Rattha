@@ -1,19 +1,43 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rattha/core/theme/ratt_tokens.dart';
 
 /// Badge tiers. Tints are fixed in every theme.
 enum BadgeTier { bronze, silver, gold, platinum, diamond }
 
+/// One flat medal drawing per badge family (ids match `BadgeFamily.name`).
+///
+/// The SVGs are single-colour, so the medal is tinted here instead of shipping
+/// five variants per family.
+const badgeFamilyAssets = <String, String>{
+  'streak': 'assets/svg/badge_streak.svg',
+  'decksCreated': 'assets/svg/badge_decksCreated.svg',
+  'goalsHit': 'assets/svg/badge_goalsHit.svg',
+  'nightOwl': 'assets/svg/badge_nightOwl.svg',
+  'cardsReviewed': 'assets/svg/badge_cardsReviewed.svg',
+  'xpEarned': 'assets/svg/badge_xpEarned.svg',
+  'daysStudied': 'assets/svg/badge_daysStudied.svg',
+  'earlyBird': 'assets/svg/badge_earlyBird.svg',
+};
+
+/// Returns the medal asset for [familyId], or null when the family is unknown.
+String? badgeAssetFor(String familyId) => badgeFamilyAssets[familyId];
+
 /// Tinted square medal used by the badge gallery and pop-ups.
 class BadgeMedal extends StatelessWidget {
   const BadgeMedal({
     super.key,
     required this.tier,
+    this.familyId,
     this.icon = Icons.emoji_events,
     this.size = 38,
   });
 
   final BadgeTier tier;
+
+  /// Badge family id; when set, its medal SVG is used instead of [icon].
+  final String? familyId;
+
   final IconData icon;
   final double size;
 
@@ -27,6 +51,7 @@ class BadgeMedal extends StatelessWidget {
       BadgeTier.platinum => colors.tierPlatinum,
       BadgeTier.diamond => colors.tierDiamond,
     };
+    final asset = familyId == null ? null : badgeAssetFor(familyId!);
 
     return Semantics(
       label: tier.name,
@@ -41,7 +66,20 @@ class BadgeMedal extends StatelessWidget {
             width: 2,
           ),
         ),
-        child: Icon(icon, size: size * 0.48, color: colors.badgeInk),
+        child: asset == null
+            ? Icon(icon, size: size * 0.48, color: colors.badgeInk)
+            : Center(
+                child: SvgPicture.asset(
+                  asset,
+                  width: size * 0.86,
+                  height: size * 0.86,
+                  colorFilter: ColorFilter.mode(
+                    colors.badgeInk,
+                    BlendMode.srcIn,
+                  ),
+                  excludeFromSemantics: true,
+                ),
+              ),
       ),
     );
   }

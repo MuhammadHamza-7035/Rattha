@@ -9,6 +9,7 @@ class FirestoreProfileGateway implements ProfileGateway {
 
   static const usersCollection = 'users';
   static const usernamesCollection = 'usernames';
+  static const friendCodesCollection = 'friend_codes';
 
   final FirebaseFirestore _firestore;
 
@@ -61,8 +62,32 @@ class FirestoreProfileGateway implements ProfileGateway {
       // Never overwrite an existing profile (retry safety).
       if (userSnapshot.exists) return;
 
-      transaction.set(userRef, _toMap(profile));
+      // Claim a free friend code; regenerate on the (very unlikely) collision.
+      var friendCode = profile.friendCode.isEmpty
+          ? generateFriendCode()
+          : profile.friendCode;
+      DocumentReference<Map<String, dynamic>>? friendCodeRef;
+      for (var attempt = 0; attempt < 5; attempt++) {
+        final candidate = _firestore
+            .collection(friendCodesCollection)
+            .doc(friendCode);
+        final codeSnapshot = await transaction.get(candidate);
+        final owner = codeSnapshot.data()?['uid'];
+        if (!codeSnapshot.exists || owner == profile.uid) {
+          friendCodeRef = candidate;
+          break;
+        }
+        friendCode = generateFriendCode();
+      }
+
+      transaction.set(
+        userRef,
+        _toMap(profile.copyWith(friendCode: friendCode)),
+      );
       transaction.set(usernameRef, {'uid': profile.uid});
+      if (friendCodeRef != null) {
+        transaction.set(friendCodeRef, {'uid': profile.uid});
+      }
     });
   }
 
