@@ -37,6 +37,10 @@ final buildStudyQueueProvider = Provider<BuildStudyQueue>((ref) {
   return BuildStudyQueue(ref.watch(studyRepositoryProvider));
 });
 
+final buildQuickQueueProvider = Provider<BuildQuickQueue>((ref) {
+  return BuildQuickQueue(ref.watch(studyRepositoryProvider));
+});
+
 final answerCardProvider = Provider<AnswerCard>((ref) {
   return AnswerCard(
     ref.watch(studyRepositoryProvider),

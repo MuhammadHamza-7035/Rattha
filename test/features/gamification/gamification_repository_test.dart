@@ -193,7 +193,7 @@ void main() {
       at: now,
     );
     expect(second.goalHit, isFalse);
-    expect(second.xpEarned, xpSessionBonus);
+    expect(second.xpEarned, 0);
 
     final goalEvents = await (database.select(
       database.xpEvents,
@@ -203,6 +203,41 @@ void main() {
       database.dailyStats,
     )..where((row) => row.date.equals('2026-12-12'))).getSingle();
     expect(stats.goalHit, isTrue);
+  });
+
+  test('session bonus is awarded only once per day', () async {
+    final firstStart = await gamification.snapshot();
+    final first = await gamification.finishSession(
+      start: firstStart,
+      answeredCount: 1,
+      startedAt: now,
+      at: now,
+    );
+    expect(first.xpEarned, xpSessionBonus);
+
+    final secondStart = await gamification.snapshot();
+    final second = await gamification.finishSession(
+      start: secondStart,
+      answeredCount: 5,
+      startedAt: now.add(const Duration(minutes: 5)),
+      at: now.add(const Duration(minutes: 10)),
+    );
+    expect(second.xpEarned, 0);
+
+    final nextDay = now.add(const Duration(days: 1));
+    final thirdStart = await gamification.snapshot();
+    final third = await gamification.finishSession(
+      start: thirdStart,
+      answeredCount: 1,
+      startedAt: nextDay,
+      at: nextDay,
+    );
+    expect(third.xpEarned, xpSessionBonus);
+
+    final sessionEvents = await (database.select(
+      database.xpEvents,
+    )..where((row) => row.reason.equals('session'))).get();
+    expect(sessionEvents, hasLength(2));
   });
 
   test('a freeze is consumed once and persisted across reads', () async {

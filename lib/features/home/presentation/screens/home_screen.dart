@@ -62,6 +62,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final summary = ref.watch(homeSummaryProvider).value;
     final tree = ref.watch(homeDeckTreeProvider);
     final totalDue = ref.watch(homeDueTotalProvider);
+    final totalNew = ref.watch(homeNewTotalProvider);
 
     return Scaffold(
       floatingActionButton: _ImportFab(onPressed: () => _openImport(context)),
@@ -78,7 +79,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               else
                 _XpGoalCard(summary: summary),
             ],
-            ..._deckSection(context, tree, totalDue),
+            ..._deckSection(context, tree, totalDue, totalNew),
           ],
         ),
       ),
@@ -89,6 +90,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     BuildContext context,
     AsyncValue<List<DeckTreeNode>> tree,
     int totalDue,
+    int totalNew,
   ) {
     final l10n = AppLocalizations.of(context);
 
@@ -109,6 +111,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           _StudyAllDueCard(
             totalDue: totalDue,
             onPressed: totalDue > 0 ? () => _studyAllDue(context) : null,
+            showQuick: totalDue > 0 || totalNew > 0,
+            onQuickPressed: () => _studyQuick5(context),
           ),
           const SizedBox(height: 16),
           Row(
@@ -157,6 +161,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   void _studyAllDue(BuildContext context) {
     context.push('${AppRoutePaths.study}?deck=all');
+  }
+
+  void _studyQuick5(BuildContext context) {
+    context.push('${AppRoutePaths.study}?mode=quick');
   }
 }
 
@@ -472,10 +480,17 @@ class _GuestBanner extends StatelessWidget {
 }
 
 class _StudyAllDueCard extends StatelessWidget {
-  const _StudyAllDueCard({required this.totalDue, this.onPressed});
+  const _StudyAllDueCard({
+    required this.totalDue,
+    this.onPressed,
+    this.showQuick = false,
+    this.onQuickPressed,
+  });
 
   final int totalDue;
   final VoidCallback? onPressed;
+  final bool showQuick;
+  final VoidCallback? onQuickPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -485,10 +500,24 @@ class _StudyAllDueCard extends StatelessWidget {
       variant: RCardVariant.tonal,
       padding: const EdgeInsetsDirectional.all(10),
       margin: const EdgeInsetsDirectional.only(bottom: 16),
-      child: RButton(
-        label: l10n.homeStudyAllDue(totalDue),
-        icon: Icons.bolt,
-        onPressed: onPressed,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          RButton(
+            label: l10n.homeStudyAllDue(totalDue),
+            icon: Icons.bolt,
+            onPressed: onPressed,
+          ),
+          if (showQuick) ...[
+            const SizedBox(height: 8),
+            RButton(
+              label: l10n.homeQuick5,
+              icon: Icons.timer_outlined,
+              variant: RButtonVariant.tonal,
+              onPressed: onQuickPressed,
+            ),
+          ],
+        ],
       ),
     );
   }

@@ -186,6 +186,10 @@
       }
     }
   },
+  "homeQuick5": "Quick 5",
+  "@homeQuick5": {
+    "description": "Secondary action that starts a 5-card mini-session across all decks."
+  },
   "homeYourDecks": "Your Decks",
   "@homeYourDecks": {
     "description": "Header above the deck tree on Home."

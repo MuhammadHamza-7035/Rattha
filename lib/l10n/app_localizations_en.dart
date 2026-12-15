@@ -132,6 +132,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get homeQuick5 => 'Quick 5';
+
+  @override
   String get homeYourDecks => 'Your Decks';
 
   @override

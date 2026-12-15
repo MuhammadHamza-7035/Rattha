@@ -190,6 +190,123 @@ void main() {
     expect(secondNew.id, isNotEmpty);
   });
 
+  test('Quick 5 returns up to five due cards oldest due first', () async {
+    final first = await decks.create('First');
+    final second = await decks.create('Second');
+    final now = DateTime.now().add(const Duration(minutes: 1));
+    for (var index = 0; index < 12; index++) {
+      final deck = index.isEven ? first : second;
+      final note = await cards.addNote(_note(deck.id, id: 'due-$index'));
+      await _setCardState(
+        database,
+        note.id,
+        'review',
+        due: now.subtract(Duration(hours: 12 - index)),
+      );
+    }
+    final suspended = await cards.addNote(
+      _note(first.id, id: 'suspended-quick'),
+    );
+    await _setCardState(
+      database,
+      suspended.id,
+      'review',
+      due: now.subtract(const Duration(days: 30)),
+      suspended: true,
+    );
+
+    final queue = await BuildQuickQueue(studyRepository)(now: now);
+
+    expect(queue, hasLength(5));
+    expect(queue.map((card) => card.noteId), [
+      'due-0',
+      'due-1',
+      'due-2',
+      'due-3',
+      'due-4',
+    ]);
+    expect(queue.any((card) => card.suspended), isFalse);
+    for (var index = 1; index < queue.length; index++) {
+      expect(queue[index].due.isBefore(queue[index - 1].due), isFalse);
+    }
+  });
+
+  test('Quick 5 fills missing due slots with new cards', () async {
+    final deck = await decks.create('Mixed');
+    final now = DateTime.now().add(const Duration(minutes: 1));
+    for (var index = 0; index < 3; index++) {
+      final note = await cards.addNote(_note(deck.id, id: 'review-$index'));
+      await _setCardState(
+        database,
+        note.id,
+        'review',
+        due: now.subtract(Duration(hours: 3 - index)),
+      );
+    }
+    for (var index = 0; index < 4; index++) {
+      await cards.addNote(_note(deck.id, id: 'new-$index'));
+    }
+
+    final queue = await BuildQuickQueue(studyRepository)(now: now);
+
+    expect(queue, hasLength(5));
+    expect(queue.take(3).map((card) => card.noteId), [
+      'review-0',
+      'review-1',
+      'review-2',
+    ]);
+    expect(queue.skip(3).where((card) => card.state == 'new'), hasLength(2));
+  });
+
+  test('Quick 5 is empty when no card is available', () async {
+    final deck = await decks.create('Empty');
+    final now = DateTime.now();
+    final suspended = await cards.addNote(_note(deck.id, id: 'suspended-only'));
+    await _setCardState(
+      database,
+      suspended.id,
+      'review',
+      due: now.subtract(const Duration(days: 1)),
+      suspended: true,
+    );
+    final future = await cards.addNote(_note(deck.id, id: 'future-review'));
+    await _setCardState(
+      database,
+      future.id,
+      'review',
+      due: now.add(const Duration(days: 2)),
+    );
+
+    final queue = await BuildQuickQueue(studyRepository)(now: now);
+
+    expect(queue, isEmpty);
+  });
+
+  test('Quick 5 respects deck daily limits', () async {
+    final deck = await decks.create('Limited');
+    await decks.updateSettings(
+      deck.id,
+      const DeckSettings(newPerDay: 1, maxReviewsPerDay: 1),
+    );
+    final now = DateTime.now().add(const Duration(minutes: 1));
+    for (var index = 0; index < 2; index++) {
+      final note = await cards.addNote(_note(deck.id, id: 'limit-$index'));
+      await _setCardState(
+        database,
+        note.id,
+        'review',
+        due: now.subtract(Duration(hours: 2 - index)),
+      );
+    }
+    await cards.addNote(_note(deck.id, id: 'limit-new'));
+
+    final queue = await BuildQuickQueue(studyRepository)(now: now);
+
+    expect(queue, hasLength(2));
+    expect(queue.where((card) => card.state == 'new'), hasLength(1));
+    expect(queue.first.noteId, 'limit-0');
+  });
+
   test('duration labels use compact units', () {
     expect(durationLabel(const Duration(seconds: 20)), '<1m');
     expect(durationLabel(const Duration(minutes: 10)), '10m');
@@ -206,13 +323,14 @@ Future<void> _setCardState(
   String noteId,
   String state, {
   bool suspended = false,
+  DateTime? due,
 }) async {
   await (database.update(
     database.cards,
   )..where((row) => row.noteId.equals(noteId))).write(
     CardsCompanion(
       state: Value(state),
-      due: Value(DateTime.now().subtract(const Duration(days: 1))),
+      due: Value(due ?? DateTime.now().subtract(const Duration(days: 1))),
       stability: const Value(10),
       difficulty: const Value(5),
       lastReview: Value(DateTime.now().subtract(const Duration(days: 10))),

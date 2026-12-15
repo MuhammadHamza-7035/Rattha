@@ -133,13 +133,16 @@ class StudySessionNotifier extends Notifier<StudySessionState> {
     String? deckId,
     bool allDue = false,
     bool ignoreDue = false,
+    bool quick = false,
   }) async {
-    final queue = await ref.read(buildStudyQueueProvider)(
-      deckId: deckId,
-      allDue: allDue,
-      ignoreDue: ignoreDue,
-    );
-    final deckName = await _resolveDeckName(deckId, allDue: allDue);
+    final queue = quick
+        ? await ref.read(buildQuickQueueProvider)()
+        : await ref.read(buildStudyQueueProvider)(
+            deckId: deckId,
+            allDue: allDue,
+            ignoreDue: ignoreDue,
+          );
+    final deckName = await _resolveDeckName(deckId, allDue: allDue || quick);
     _reviewLogIds.clear();
     _streakEvents.clear();
     _sessionStart = null;

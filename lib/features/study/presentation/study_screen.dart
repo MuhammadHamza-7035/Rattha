@@ -24,13 +24,21 @@ import 'package:rattha/l10n/app_localizations.dart';
 ///
 /// The card area stays scrollable so long Markdown answers never overflow.
 class StudyScreen extends ConsumerStatefulWidget {
-  const StudyScreen({super.key, this.deckId, this.anyway = false});
+  const StudyScreen({
+    super.key,
+    this.deckId,
+    this.anyway = false,
+    this.quick = false,
+  });
 
   /// Deck id to study, or `null` for every deck.
   final String? deckId;
 
   /// Studies cards even when they are not due yet ("Study anyway").
   final bool anyway;
+
+  /// Uses the "Quick 5" mini-session queue across all decks.
+  final bool quick;
 
   @override
   ConsumerState<StudyScreen> createState() => _StudyScreenState();
@@ -73,6 +81,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           deckId: widget.deckId,
           allDue: widget.deckId == null,
           ignoreDue: widget.anyway,
+          quick: widget.quick,
         );
     if (!mounted) return;
     final state = ref.read(studySessionNotifierProvider);

@@ -52,6 +52,56 @@ class BuildStudyQueue {
   }
 }
 
+/// Builds a short "Quick 5" session across every deck.
+///
+/// Takes up to [limit] due cards across all decks (oldest due first). When
+/// fewer than [limit] cards are due, fills the remaining slots with new cards
+/// while respecting each deck's daily new-card and review limits. Suspended
+/// cards are excluded. An empty result means the study screen shows the
+/// Nothing Due state.
+class BuildQuickQueue {
+  BuildQuickQueue(this._repository, {Random? random})
+    : _random = random ?? Random();
+
+  final StudyRepository _repository;
+  final Random _random;
+
+  Future<List<Card>> call({int limit = 5, DateTime? now}) async {
+    final currentTime = now ?? DateTime.now();
+    final groups = await _repository.getQueueGroups(now: currentTime);
+    final reviews = <Card>[];
+    final newCards = <Card>[];
+
+    for (final group in groups) {
+      final eligible = group.cards.where(
+        (entry) =>
+            !entry.card.suspended && !entry.card.due.isAfter(currentTime),
+      );
+      final groupReviews =
+          eligible.where((entry) => entry.card.state != 'new').toList()
+            ..sort((a, b) => a.card.due.compareTo(b.card.due));
+      final groupNew =
+          eligible.where((entry) => entry.card.state == 'new').toList()
+            ..sort((a, b) => a.card.due.compareTo(b.card.due));
+      if (group.settings.shuffleNew ?? false) groupNew.shuffle(_random);
+
+      final reviewLimit = group.settings.maxReviewsPerDay ?? 200;
+      final newLimit = group.settings.newPerDay ?? 20;
+      final allowedReviews = max(0, reviewLimit - group.reviewedToday);
+      final allowedNew = max(0, newLimit - group.newReviewedToday);
+      reviews.addAll(
+        groupReviews.take(allowedReviews).map((entry) => entry.card),
+      );
+      newCards.addAll(groupNew.take(allowedNew).map((entry) => entry.card));
+    }
+
+    // Oldest due first across every deck; new cards fill leftover slots.
+    reviews.sort((a, b) => a.due.compareTo(b.due));
+    final queue = <Card>[...reviews, ...newCards].take(limit).toList();
+    return List<Card>.unmodifiable(queue);
+  }
+}
+
 class AnswerCard {
   const AnswerCard(this._repository, this._scheduler);
 

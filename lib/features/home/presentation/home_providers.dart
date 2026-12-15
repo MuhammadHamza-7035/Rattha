@@ -106,3 +106,11 @@ final homeDueTotalProvider = Provider<int>((ref) {
   final tree = ref.watch(homeDeckTreeProvider).value ?? const <DeckTreeNode>[];
   return tree.fold(0, (total, node) => total + node.dueCount);
 });
+
+/// Total new cards across every deck (roots already include descendants).
+///
+/// Used to decide whether the Quick 5 action is available when nothing is due.
+final homeNewTotalProvider = Provider<int>((ref) {
+  final tree = ref.watch(homeDeckTreeProvider).value ?? const <DeckTreeNode>[];
+  return tree.fold(0, (total, node) => total + node.newCount);
+});

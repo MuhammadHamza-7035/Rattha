@@ -113,33 +113,47 @@ class DriftGamificationRepository implements GamificationRepository {
     required DateTime at,
   }) async {
     return _database.transaction(() async {
+      // XP rules for Quick 5 (and any repeated session):
+      // - every answer still earns its normal per-answer XP (plus first-view
+      //   bonus) and counts toward the daily goal and streak;
+      // - the +20 session bonus is awarded only for the FIRST completed
+      //   session of each local calendar day, keyed by the date, so a Quick 5
+      //   mini-session cannot be farmed for extra session XP;
+      // - the +50 daily-goal bonus is already once per local day.
+      final dateKey = _dateKey(at);
+      final sessionId = 'session:$dateKey';
       if (answeredCount > 0) {
-        await _database
-            .into(_database.xpEvents)
-            .insertOnConflictUpdate(
-              XpEventsCompanion.insert(
-                id: 'session:${startedAt.toIso8601String()}',
-                amount: xpSessionBonus,
-                reason: 'session',
-                createdAt: at,
-              ),
-            );
+        final existingSession = await (_database.select(
+          _database.xpEvents,
+        )..where((row) => row.id.equals(sessionId))).getSingleOrNull();
+        if (existingSession == null) {
+          await _database
+              .into(_database.xpEvents)
+              .insertOnConflictUpdate(
+                XpEventsCompanion.insert(
+                  id: sessionId,
+                  amount: xpSessionBonus,
+                  reason: 'session',
+                  createdAt: at,
+                ),
+              );
+        }
       }
 
       final dailyGoal = await _settings.dailyGoal();
-      final today = await _statsForDay(_dateKey(at));
+      final today = await _statsForDay(dateKey);
       final alreadyHit = today?.goalHit ?? false;
       var goalAwarded = false;
       final reviews = today?.reviews ?? 0;
       if (!alreadyHit && reviews >= dailyGoal && dailyGoal > 0) {
         await (_database.update(_database.dailyStats)
-              ..where((row) => row.date.equals(_dateKey(at))))
+              ..where((row) => row.date.equals(dateKey)))
             .write(const DailyStatsCompanion(goalHit: Value(true)));
         await _database
             .into(_database.xpEvents)
             .insertOnConflictUpdate(
               XpEventsCompanion.insert(
-                id: 'goal:${_dateKey(at)}',
+                id: 'goal:$dateKey',
                 amount: xpDailyGoalBonus,
                 reason: 'goal',
                 createdAt: at,

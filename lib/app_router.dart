@@ -150,6 +150,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           return StudyScreen(
             deckId: deck == null || deck == 'all' ? null : deck,
             anyway: state.uri.queryParameters['anyway'] == 'true',
+            quick: state.uri.queryParameters['mode'] == 'quick',
           );
         },
       ),

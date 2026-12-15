@@ -62,7 +62,8 @@ abstract interface class GamificationRepository
     required DateTime at,
   });
 
-  /// Adds the session and daily-goal bonuses, then evaluates badges.
+  /// Adds the session bonus (once per local day) and daily-goal bonus (once
+  /// per local day), then evaluates badges.
   Future<SessionGamificationResult> finishSession({
     required GamificationSnapshot start,
     required int answeredCount,

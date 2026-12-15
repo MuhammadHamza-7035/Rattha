@@ -313,6 +313,12 @@ abstract class AppLocalizations {
   /// **'Study all due ({count})'**
   String homeStudyAllDue(int count);
 
+  /// Secondary action that starts a 5-card mini-session across all decks.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick 5'**
+  String get homeQuick5;
+
   /// Header above the deck tree on Home.
   ///
   /// In en, this message translates to:

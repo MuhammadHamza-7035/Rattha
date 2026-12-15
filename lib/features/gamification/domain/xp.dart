@@ -12,7 +12,10 @@ const int xpEasy = 15;
 /// Extra XP for the first time a new card is viewed.
 const int xpFirstViewBonus = 5;
 
-/// Bonus for finishing a study session.
+/// Bonus for the first completed study session of each local day.
+///
+/// Quick 5 earns normal per-answer XP and counts toward the daily goal and
+/// streak, but subsequent sessions on the same day receive no session bonus.
 const int xpSessionBonus = 20;
 
 /// Bonus for reaching the daily goal. Awarded at most once per local day.
