@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:rattha/core/di/providers.dart';
+import 'package:rattha/di/providers.dart';
 import 'package:rattha/features/decks/domain/deck_domain.dart';
 
 /// One card + its note, as shown on screen 16.

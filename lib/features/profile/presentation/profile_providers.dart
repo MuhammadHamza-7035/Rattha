@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:rattha/core/di/providers.dart';
+import 'package:rattha/di/providers.dart';
 import 'package:rattha/features/auth/auth_providers.dart';
 import 'package:rattha/features/gamification/gamification_providers.dart';
 import 'package:rattha/features/profile/data/drift_profile_repository.dart';

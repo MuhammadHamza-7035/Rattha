@@ -7,12 +7,12 @@ class RIconButton extends StatefulWidget {
     super.key,
     required this.icon,
     this.onPressed,
-    this.semanticLabel,
+    required this.semanticLabel,
   });
 
   final IconData icon;
   final VoidCallback? onPressed;
-  final String? semanticLabel;
+  final String semanticLabel;
 
   @override
   State<RIconButton> createState() => _RIconButtonState();
@@ -35,10 +35,10 @@ class _RIconButtonState extends State<RIconButton> {
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.circular(13),
-        border: Border(
+        border: BorderDirectional(
           top: BorderSide(color: colors.line, width: 2),
-          left: BorderSide(color: colors.line, width: 2),
-          right: BorderSide(color: colors.line, width: 2),
+          start: BorderSide(color: colors.line, width: 2),
+          end: BorderSide(color: colors.line, width: 2),
           bottom: BorderSide(color: colors.line, width: _pressed ? 2 : 4),
         ),
       ),
@@ -52,19 +52,17 @@ class _RIconButtonState extends State<RIconButton> {
       child: SizedBox(
         width: 48,
         height: 48,
-        child: Center(
-          child: Opacity(
-            opacity: enabled ? 1 : 0.5,
-            child: Material(
-              type: MaterialType.transparency,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(13),
-                onTap: widget.onPressed,
-                onHighlightChanged: enabled
-                    ? (highlighted) => setState(() => _pressed = highlighted)
-                    : null,
-                child: button,
-              ),
+        child: Opacity(
+          opacity: enabled ? 1 : 0.5,
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(13),
+              onTap: widget.onPressed,
+              onHighlightChanged: enabled
+                  ? (highlighted) => setState(() => _pressed = highlighted)
+                  : null,
+              child: Center(child: button),
             ),
           ),
         ),

@@ -17,6 +17,7 @@ void main() {
   Future<void> pumpScreen(
     WidgetTester tester, {
     required List<Override> overrides,
+    bool largeText = false,
   }) async {
     final container = ProviderContainer(overrides: overrides);
     addTearDown(container.dispose);
@@ -29,6 +30,13 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('en'),
+          builder: (context, child) => largeText
+              ? MediaQuery(
+                  data: MediaQuery.of(context)
+                      .copyWith(textScaler: const TextScaler.linear(1.3)),
+                  child: child!,
+                )
+              : child!,
           home: const LeaderboardScreen(),
         ),
       ),
@@ -121,6 +129,37 @@ void main() {
     await tester.pumpAndSettle();
     expect(repository.requests.last.scope, LeaderboardScope.global);
   });
+
+  testWidgets('leaderboard does not overflow at 1.3 text scale', (
+    tester,
+  ) async {
+    await pumpScreen(tester, overrides: const [], largeText: true);
+
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('shows an offline state when leaderboard reads fail offline', (
+    tester,
+  ) async {
+    final repository = _FakeLeaderboardRepository(
+      entries: const [],
+      rank: null,
+      failure: LeaderboardFailure.offline,
+    );
+    await pumpScreen(
+      tester,
+      overrides: [
+        authStateProvider.overrideWith((ref) => Stream.value(me)),
+        leaderboardRepositoryProvider.overrideWithValue(repository),
+      ],
+    );
+
+    expect(
+      find.text("Can't load the leaderboard offline. Reconnect and retry."),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
 }
 
 LeaderboardEntry _entry(String uid, {required int xp}) {
@@ -137,10 +176,15 @@ LeaderboardEntry _entry(String uid, {required int xp}) {
 }
 
 class _FakeLeaderboardRepository implements LeaderboardRepository {
-  _FakeLeaderboardRepository({required this.entries, required this.rank});
+  _FakeLeaderboardRepository({
+    required this.entries,
+    required this.rank,
+    this.failure,
+  });
 
   final List<LeaderboardEntry> entries;
   final LeaderboardRank? rank;
+  final LeaderboardFailure? failure;
   final List<
     ({LeaderboardScope scope, LeaderboardPeriod period, RankBy rankBy})
   >
@@ -156,6 +200,9 @@ class _FakeLeaderboardRepository implements LeaderboardRepository {
     bool Function(String uid)? isBlocked,
   }) async {
     requests.add((scope: scope, period: period, rankBy: rankBy));
+    if (failure case final failure?) {
+      throw LeaderboardException(failure);
+    }
     return LeaderboardPage(entries: entries);
   }
 

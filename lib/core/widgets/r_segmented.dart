@@ -42,7 +42,7 @@ class RSegmented extends StatelessWidget {
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 180),
                     curve: Curves.easeOut,
-                    constraints: const BoxConstraints(minHeight: 44),
+                    constraints: const BoxConstraints(minHeight: 48),
                     alignment: Alignment.center,
                     padding: const EdgeInsetsDirectional.symmetric(
                       horizontal: 10,

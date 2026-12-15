@@ -2,14 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:rattha/core/di/providers.dart';
+import 'package:rattha/di/providers.dart';
 import 'package:rattha/core/router/routes.dart';
 import 'package:rattha/core/theme/ratt_tokens.dart';
 import 'package:rattha/core/theme/theme_controller.dart';
 import 'package:rattha/core/widgets/r_card.dart';
 import 'package:rattha/core/widgets/r_top_bar.dart';
 import 'package:rattha/features/settings/domain/settings_repository.dart';
-import 'package:rattha/features/settings/presentation/settings_providers.dart';
+import 'package:rattha/features/settings/settings_providers.dart';
 import 'package:rattha/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 

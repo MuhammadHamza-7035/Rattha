@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:rattha/features/auth/data/auth_gateway.dart';
 import 'package:rattha/features/auth/data/firebase_auth_repository.dart';
+import 'package:rattha/features/auth/data/unavailable_auth_repository.dart';
 import 'package:rattha/features/auth/domain/auth_account.dart';
 import 'package:rattha/features/auth/domain/auth_failure.dart';
 import 'package:rattha/features/auth/domain/user_profile.dart';
@@ -136,6 +137,48 @@ void main() {
         throwsA(_failure(AuthFailureCode.cancelled)),
       );
     });
+
+    test('network-request-failed maps to network', () async {
+      when(
+        () => auth.signInWithEmail(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+        ),
+      ).thenThrow(const AuthGatewayException('network-request-failed'));
+
+      await expectLater(
+        repository.signInEmail(email: 'moeen@email.com', password: 'secret123'),
+        throwsA(_failure(AuthFailureCode.network)),
+      );
+    });
+
+    test('operation-not-allowed is not reported as unavailable', () async {
+      when(
+        () => auth.signUpWithEmail(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+        ),
+      ).thenThrow(const AuthGatewayException('operation-not-allowed'));
+
+      await expectLater(
+        repository.signUpEmail(email: 'moeen@email.com', password: 'secret123'),
+        throwsA(_failure(AuthFailureCode.unknown)),
+      );
+    });
+
+    test('unexpected exception maps to unknown', () async {
+      when(
+        () => auth.signInWithEmail(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+        ),
+      ).thenThrow(StateError('boom'));
+
+      await expectLater(
+        repository.signInEmail(email: 'moeen@email.com', password: 'secret123'),
+        throwsA(_failure(AuthFailureCode.unknown)),
+      );
+    });
   });
 
   group('profile creation', () {
@@ -173,6 +216,50 @@ void main() {
 
       expect(await repository.isUsernameAvailable(' Moeen_Dev '), isTrue);
       verify(() => profiles.isUsernameAvailable('moeen_dev')).called(1);
+    });
+
+    test('permission-denied becomes permissionDenied', () async {
+      when(() => profiles.createProfile(any())).thenThrow(
+        FirebaseException(plugin: 'cloud_firestore', code: 'permission-denied'),
+      );
+
+      await expectLater(
+        repository.createProfile(_profile()),
+        throwsA(_failure(AuthFailureCode.permissionDenied)),
+      );
+    });
+
+    test('Firestore network failures become network', () async {
+      for (final code in ['unavailable', 'deadline-exceeded']) {
+        when(
+          () => profiles.createProfile(any()),
+        ).thenThrow(FirebaseException(plugin: 'cloud_firestore', code: code));
+
+        await expectLater(
+          repository.createProfile(_profile()),
+          throwsA(_failure(AuthFailureCode.network)),
+        );
+      }
+    });
+
+    test('unknown Firestore failure becomes unknown', () async {
+      when(() => profiles.createProfile(any())).thenThrow(
+        FirebaseException(plugin: 'cloud_firestore', code: 'internal'),
+      );
+
+      await expectLater(
+        repository.createProfile(_profile()),
+        throwsA(_failure(AuthFailureCode.unknown)),
+      );
+    });
+
+    test('unavailable repository is reserved for uninitialized Firebase', () {
+      const unavailable = UnavailableAuthRepository();
+
+      expect(
+        () => unavailable.createProfile(_profile()),
+        throwsA(_failure(AuthFailureCode.unavailable)),
+      );
     });
   });
 
@@ -213,7 +300,7 @@ void main() {
 
       await expectLater(
         repository.deleteAccount(),
-        throwsA(_failure(AuthFailureCode.unavailable)),
+        throwsA(_failure(AuthFailureCode.permissionDenied)),
       );
       verifyNever(() => auth.deleteCurrentUser());
     });

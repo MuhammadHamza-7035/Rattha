@@ -794,6 +794,11 @@
   "@deckSettingsRetention": {
     "description": "Deck Settings slider label."
   },
+  "deckRetentionPercent": "{value}%",
+  "@deckRetentionPercent": {
+    "description": "Percentage value shown for a deck's target retention.",
+    "placeholders": { "value": { "type": "int", "example": "85" } }
+  },
   "cardEditTitle": "Edit Card",
   "@cardEditTitle": {
     "description": "Screen 16 title."
@@ -1209,6 +1214,15 @@
     "placeholders": { "level": { "type": "int", "example": "12" } }
   },
   "profileCurrentStreak": "Current streak",
+  "streakSemanticLabel": "Streak",
+  "@streakSemanticLabel": {
+    "description": "Screen-reader label for the streak flame when no day count is shown."
+  },
+  "streakSemanticDays": "Streak: {count}",
+  "@streakSemanticDays": {
+    "description": "Screen-reader label for the streak flame with its day count.",
+    "placeholders": { "count": { "type": "int", "example": "7" } }
+  },
   "profileBestStreak": "Best {days}",
   "@profileBestStreak": {
     "description": "Best streak value.",
@@ -1388,13 +1402,14 @@
   "authErrorWrongCredentials": "Email or password is incorrect.",
   "authErrorUserDisabled": "This account has been disabled.",
   "authErrorTooMany": "Too many attempts. Try again in a few minutes.",
-  "authErrorNetwork": "No connection. Check your internet and try again.",
+  "authErrorNetwork": "Check your internet connection.",
   "authErrorRecentLogin": "Please confirm it's you to continue.",
   "authErrorUsernameTaken": "That username is taken.",
+  "authErrorPermissionDenied": "The server rejected saving your profile.",
   "authErrorInvalidUsername": "That username is not valid.",
   "authErrorProfanity": "Pick a friendlier username.",
   "authErrorUnavailable": "Sign-in is not available on this build.",
-  "authErrorUnknown": "Something went wrong. Try again.",
+  "authErrorUnknown": "Something went wrong.",
   "leaderboardTitle": "Leaderboard",
   "@leaderboardTitle": {
     "description": "Leaderboard screen title."
@@ -1505,7 +1520,7 @@
   "@leaderboardErrorBody": {
     "description": "Error state body."
   },
-  "leaderboardOffline": "You're offline — showing saved scores.",
+  "leaderboardOffline": "Can't load the leaderboard offline. Reconnect and retry.",
   "@leaderboardOffline": {
     "description": "Banner shown when Firestore reads come from the offline cache."
   },

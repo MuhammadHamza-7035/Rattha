@@ -25,9 +25,12 @@ class _ImportStartScreenState extends ConsumerState<ImportStartScreen> {
   void initState() {
     super.initState();
     // A finished import should not leak into the next one.
-    if (ref.read(importSessionNotifierProvider).result != null) {
-      ref.read(importSessionNotifierProvider.notifier).reset();
-    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (ref.read(importSessionNotifierProvider).result != null) {
+        ref.read(importSessionNotifierProvider.notifier).reset();
+      }
+    });
   }
 
   Future<void> _copyPrompt() async {

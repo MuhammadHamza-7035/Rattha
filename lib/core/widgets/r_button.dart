@@ -220,7 +220,7 @@ class _ButtonSpec {
   final FontWeight weight;
   final bool hasBorder;
 
-  Border? border(bool pressed) {
+  BoxBorder? border(bool pressed) {
     final outer = borderColor;
     final lipColor = lip;
     if (outer == null || lipColor == null) {
@@ -231,10 +231,10 @@ class _ButtonSpec {
         bottom: BorderSide(color: lipColor, width: pressed ? 2 : 4),
       );
     }
-    return Border(
+    return BorderDirectional(
       top: BorderSide(color: outer, width: 2),
-      left: BorderSide(color: outer, width: 2),
-      right: BorderSide(color: outer, width: 2),
+      start: BorderSide(color: outer, width: 2),
+      end: BorderSide(color: outer, width: 2),
       bottom: BorderSide(color: lipColor, width: pressed ? 2 : 4),
     );
   }

@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rattha/core/database/app_database.dart';
-import 'package:rattha/core/di/providers.dart';
+import 'package:rattha/di/providers.dart';
 import 'package:rattha/core/theme/app_theme.dart';
 import 'package:rattha/features/decks/domain/deck_domain.dart';
 import 'package:rattha/features/gamification/domain/gamification_summary.dart';
@@ -133,6 +133,7 @@ void main() {
     required List<DeckTreeNode> nodes,
     bool guest = false,
     GamificationSummary summary = _signedInSummary,
+    bool largeText = false,
   }) async {
     final container = buildContainer(
       nodes: nodes,
@@ -149,6 +150,13 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('en'),
+          builder: (context, child) => largeText
+              ? MediaQuery(
+                  data: MediaQuery.of(context)
+                      .copyWith(textScaler: const TextScaler.linear(1.3)),
+                  child: child!,
+                )
+              : child!,
           home: const HomeScreen(),
         ),
       ),
@@ -348,5 +356,24 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('import-route'), findsOneWidget);
+  });
+
+  testWidgets('home does not overflow at 1.3 text scale', (tester) async {
+    await pumpHome(tester, nodes: nestedTree, largeText: true);
+
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('home deck tree handles 50 decks', (tester) async {
+    await pumpHome(
+      tester,
+      nodes: [
+        for (var index = 0; index < 50; index++)
+          _node('deck-$index', 'Deck $index'),
+      ],
+    );
+
+    expect(find.text('Deck 0'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

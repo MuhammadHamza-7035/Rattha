@@ -11,7 +11,7 @@ import 'package:rattha/core/widgets/r_text_field.dart';
 import 'package:rattha/core/widgets/r_top_bar.dart';
 import 'package:rattha/features/auth/auth_providers.dart';
 import 'package:rattha/features/auth/domain/auth_failure.dart';
-import 'package:rattha/features/auth/presentation/auth_error_text.dart';
+import 'package:rattha/features/auth/auth_error_text.dart';
 import 'package:rattha/features/onboarding/onboarding_providers.dart';
 import 'package:rattha/l10n/app_localizations.dart';
 

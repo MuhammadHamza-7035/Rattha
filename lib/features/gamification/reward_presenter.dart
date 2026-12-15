@@ -178,7 +178,9 @@ class _RewardDialog extends StatelessWidget {
         header: _IconBadge(
           background: colors.elevated,
           border: colors.line,
-          child: const Text('💤🔥', style: TextStyle(fontSize: 30)),
+          child: const ExcludeSemantics(
+            child: Text('💤🔥', style: TextStyle(fontSize: 30)),
+          ),
         ),
         title: l10n.rewardStreakLostTitle(previousDays),
         message: l10n.rewardStreakLostBody,

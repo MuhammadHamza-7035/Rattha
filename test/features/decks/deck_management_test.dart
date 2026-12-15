@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rattha/core/database/app_database.dart';
-import 'package:rattha/core/di/providers.dart';
+import 'package:rattha/di/providers.dart';
 import 'package:rattha/core/theme/app_theme.dart';
 import 'package:rattha/features/decks/data/decks_local_repository.dart';
 import 'package:rattha/features/decks/domain/deck_domain.dart';

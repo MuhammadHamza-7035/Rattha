@@ -8,7 +8,7 @@ import 'package:rattha/core/theme/ratt_tokens.dart';
 import 'package:rattha/core/widgets/confetti_overlay.dart';
 import 'package:rattha/core/widgets/r_button.dart';
 import 'package:rattha/core/widgets/r_card.dart';
-import 'package:rattha/features/gamification/presentation/reward_presenter.dart';
+import 'package:rattha/features/gamification/reward_presenter.dart';
 import 'package:rattha/features/study/domain/session_rewards.dart';
 import 'package:rattha/features/study/presentation/study_session_notifier.dart';
 import 'package:rattha/l10n/app_localizations.dart';

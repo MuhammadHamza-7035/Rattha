@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rattha/app.dart';
 import 'package:rattha/core/database/app_database.dart';
-import 'package:rattha/core/di/providers.dart';
+import 'package:rattha/di/providers.dart';
 import 'package:rattha/core/widgets/r_chip.dart';
 import 'package:rattha/features/home/presentation/screens/home_screen.dart';
 import 'package:rattha/features/onboarding/data/repositories/shared_preferences_onboarding_repository.dart';

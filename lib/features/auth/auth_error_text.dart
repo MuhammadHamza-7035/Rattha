@@ -14,6 +14,7 @@ String authFailureText(AppLocalizations l10n, AuthFailure failure) {
     AuthFailureCode.network => l10n.authErrorNetwork,
     AuthFailureCode.requiresRecentLogin => l10n.authErrorRecentLogin,
     AuthFailureCode.usernameTaken => l10n.authErrorUsernameTaken,
+    AuthFailureCode.permissionDenied => l10n.authErrorPermissionDenied,
     AuthFailureCode.invalidUsername => l10n.authErrorInvalidUsername,
     AuthFailureCode.profanity => l10n.authErrorProfanity,
     AuthFailureCode.cancelled => '',

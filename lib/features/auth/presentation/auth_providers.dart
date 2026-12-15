@@ -169,7 +169,7 @@ class CreateProfileNotifier extends Notifier<CreateProfileState> {
     final account = ref.read(currentAuthAccountProvider);
     if (account == null) {
       state = state.copyWith(
-        failure: const AuthFailure(AuthFailureCode.unavailable),
+        failure: const AuthFailure(AuthFailureCode.unknown),
       );
       return false;
     }

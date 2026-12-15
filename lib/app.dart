@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:rattha/core/router/app_router.dart';
+import 'package:rattha/app_router.dart';
 import 'package:rattha/core/theme/app_theme.dart';
 import 'package:rattha/core/theme/theme_controller.dart';
 import 'package:rattha/l10n/app_localizations.dart';

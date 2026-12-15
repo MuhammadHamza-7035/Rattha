@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
 import 'package:rattha/features/auth/data/auth_gateway.dart';
 import 'package:rattha/features/auth/domain/auth_account.dart';
 import 'package:rattha/features/auth/domain/auth_failure.dart';
@@ -124,17 +125,30 @@ class FirebaseAuthRepository implements AuthRepository {
       return await action();
     } on AuthFailure {
       rethrow;
-    } on UsernameTakenException {
+    } on UsernameTakenException catch (error) {
+      _debugLogError(error, message: error.username);
       throw const AuthFailure(AuthFailureCode.usernameTaken);
     } on AuthGatewayException catch (error) {
+      _debugLogError(error, code: error.code, message: error.detail);
       throw _mapAuthCode(error.code, detail: error.detail);
     } on FirebaseAuthException catch (error) {
+      _debugLogError(error, code: error.code, message: error.message);
       throw _mapAuthError(error);
     } on FirebaseException catch (error) {
+      _debugLogError(error, code: error.code, message: error.message);
       throw _mapFirestoreError(error);
     } catch (error) {
+      _debugLogError(error, message: error.toString());
       throw AuthFailure(AuthFailureCode.unknown, detail: error.toString());
     }
+  }
+
+  void _debugLogError(Object error, {String? code, String? message}) {
+    if (!kDebugMode) return;
+    debugPrint(
+      'FirebaseAuthRepository: ${error.runtimeType} '
+      'code=${code ?? '-'} message=${message ?? '-'}',
+    );
   }
 
   AuthFailure _mapAuthError(FirebaseAuthException error) {
@@ -154,7 +168,6 @@ class FirebaseAuthRepository implements AuthRepository {
       'too-many-requests' => AuthFailureCode.tooManyRequests,
       'network-request-failed' => AuthFailureCode.network,
       'requires-recent-login' => AuthFailureCode.requiresRecentLogin,
-      'operation-not-allowed' => AuthFailureCode.unavailable,
       _ => AuthFailureCode.unknown,
     };
     return AuthFailure(mapped, detail: detail);
@@ -165,7 +178,7 @@ class FirebaseAuthRepository implements AuthRepository {
       'unavailable' ||
       'deadline-exceeded' ||
       'unauthenticated' => AuthFailureCode.network,
-      'permission-denied' => AuthFailureCode.unavailable,
+      'permission-denied' => AuthFailureCode.permissionDenied,
       _ => AuthFailureCode.unknown,
     };
     return AuthFailure(code, detail: error.message);

@@ -86,6 +86,8 @@ class DriftImportRepository implements ImportRepository {
     required SameNameDecision sameNameDecision,
   }) async {
     final hashes = await existingQuestionHashes(destination.path);
+    final notes = <NotesCompanion>[];
+    final cards = <CardsCompanion>[];
     var inserted = 0;
     for (final card in node.cards) {
       if (card.status == ParsedCardStatus.duplicate) {
@@ -106,26 +108,28 @@ class DriftImportRepository implements ImportRepository {
       if (!hashes.add(hash)) continue;
       final noteId = _uuid.v4();
       final now = DateTime.now();
-      await _database
-          .into(_database.notes)
-          .insert(
-            NotesCompanion.insert(
-              id: noteId,
-              deckId: destination.id,
-              question: card.question,
-              answer: card.answer,
-              hint: Value(card.hint),
-              source: Value(card.source),
-              tags: jsonEncode(card.tags),
-              reversed: Value(card.reversed),
-              createdAt: now,
-              updatedAt: now,
-              contentHash: hash,
-            ),
-          );
-      await _insertCard(noteId, 'forward', now);
-      if (card.reversed) await _insertCard(noteId, 'reverse', now);
+      notes.add(
+        NotesCompanion.insert(
+          id: noteId,
+          deckId: destination.id,
+          question: card.question,
+          answer: card.answer,
+          hint: Value(card.hint),
+          source: Value(card.source),
+          tags: jsonEncode(card.tags),
+          reversed: Value(card.reversed),
+          createdAt: now,
+          updatedAt: now,
+          contentHash: hash,
+        ),
+      );
+      cards.add(_newCard(noteId, 'forward', now));
+      if (card.reversed) cards.add(_newCard(noteId, 'reverse', now));
       inserted++;
+    }
+    if (notes.isNotEmpty) {
+      await _database.notes.insertAll(notes);
+      await _database.cards.insertAll(cards);
     }
 
     for (final child in node.children) {
@@ -146,23 +150,14 @@ class DriftImportRepository implements ImportRepository {
     return inserted;
   }
 
-  Future<void> _insertCard(
-    String noteId,
-    String direction,
-    DateTime now,
-  ) async {
-    await _database
-        .into(_database.cards)
-        .insert(
-          CardsCompanion.insert(
-            id: _uuid.v4(),
-            noteId: noteId,
-            direction: direction,
-            state: 'new',
-            due: now,
-          ),
-        );
-  }
+  CardsCompanion _newCard(String noteId, String direction, DateTime now) =>
+      CardsCompanion.insert(
+        id: _uuid.v4(),
+        noteId: noteId,
+        direction: direction,
+        state: 'new',
+        due: now,
+      );
 
   Future<_DeckDestination> _findOrCreateDeck(
     String name, {

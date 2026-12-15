@@ -15,7 +15,7 @@ import 'package:rattha/core/widgets/r_progress_bar.dart';
 import 'package:rattha/core/widgets/streak_flame.dart';
 import 'package:rattha/features/decks/domain/deck_domain.dart';
 import 'package:rattha/features/gamification/gamification_providers.dart';
-import 'package:rattha/features/gamification/presentation/reward_presenter.dart';
+import 'package:rattha/features/gamification/reward_presenter.dart';
 import 'package:rattha/features/home/presentation/home_providers.dart';
 import 'package:rattha/features/home/presentation/widgets/home_deck_tree.dart';
 import 'package:rattha/l10n/app_localizations.dart';

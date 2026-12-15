@@ -1057,6 +1057,12 @@ abstract class AppLocalizations {
   /// **'Target retention'**
   String get deckSettingsRetention;
 
+  /// Percentage value shown for a deck's target retention.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String deckRetentionPercent(int value);
+
   /// Screen 16 title.
   ///
   /// In en, this message translates to:
@@ -1578,6 +1584,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Current streak'**
   String get profileCurrentStreak;
+
+  /// Screen-reader label for the streak flame when no day count is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get streakSemanticLabel;
+
+  /// Screen-reader label for the streak flame with its day count.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak: {count}'**
+  String streakSemanticDays(int count);
 
   /// Best streak value.
   ///
@@ -2422,7 +2440,7 @@ abstract class AppLocalizations {
   /// No description provided for @authErrorNetwork.
   ///
   /// In en, this message translates to:
-  /// **'No connection. Check your internet and try again.'**
+  /// **'Check your internet connection.'**
   String get authErrorNetwork;
 
   /// No description provided for @authErrorRecentLogin.
@@ -2436,6 +2454,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That username is taken.'**
   String get authErrorUsernameTaken;
+
+  /// No description provided for @authErrorPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'The server rejected saving your profile.'**
+  String get authErrorPermissionDenied;
 
   /// No description provided for @authErrorInvalidUsername.
   ///
@@ -2458,7 +2482,7 @@ abstract class AppLocalizations {
   /// No description provided for @authErrorUnknown.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong. Try again.'**
+  /// **'Something went wrong.'**
   String get authErrorUnknown;
 
   /// Leaderboard screen title.
@@ -2614,7 +2638,7 @@ abstract class AppLocalizations {
   /// Banner shown when Firestore reads come from the offline cache.
   ///
   /// In en, this message translates to:
-  /// **'You\'re offline — showing saved scores.'**
+  /// **'Can\'t load the leaderboard offline. Reconnect and retry.'**
   String get leaderboardOffline;
 
   /// Retry button in the error state.

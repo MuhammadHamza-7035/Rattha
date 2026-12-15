@@ -6,8 +6,8 @@ import 'package:rattha/core/widgets/r_button.dart';
 import 'package:rattha/core/widgets/r_card.dart';
 import 'package:rattha/core/widgets/r_pill.dart';
 import 'package:rattha/core/widgets/r_text_field.dart';
-import 'package:rattha/features/auth/presentation/auth_error_text.dart';
-import 'package:rattha/features/auth/presentation/auth_flow.dart';
+import 'package:rattha/features/auth/auth_error_text.dart';
+import 'package:rattha/features/auth/auth_flow.dart';
 import 'package:rattha/features/auth/presentation/auth_providers.dart';
 import 'package:rattha/l10n/app_localizations.dart';
 
@@ -26,7 +26,9 @@ class _CreateProfileScreenState extends ConsumerState<CreateProfileScreen> {
   @override
   void initState() {
     super.initState();
-    ref.read(createProfileProvider.notifier).reset();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.read(createProfileProvider.notifier).reset();
+    });
   }
 
   @override
@@ -53,10 +55,7 @@ class _CreateProfileScreenState extends ConsumerState<CreateProfileScreen> {
         null,
         l10n.createProfileUsernameChecking,
       ),
-      UsernameAvailability.available => (
-        null,
-        l10n.createProfileUsernameAvailable,
-      ),
+      UsernameAvailability.available => (null, null),
       UsernameAvailability.taken => (l10n.createProfileUsernameTaken, null),
       UsernameAvailability.unverified => (l10n.authErrorNetwork, null),
       UsernameAvailability.invalid || UsernameAvailability.profane => (

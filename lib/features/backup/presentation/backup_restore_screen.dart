@@ -8,13 +8,13 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:rattha/core/di/providers.dart';
+import 'package:rattha/di/providers.dart';
 import 'package:rattha/core/theme/ratt_tokens.dart';
 import 'package:rattha/core/theme/theme_controller.dart';
 import 'package:rattha/core/widgets/r_button.dart';
 import 'package:rattha/core/widgets/r_card.dart';
 import 'package:rattha/core/widgets/r_top_bar.dart';
-import 'package:rattha/features/settings/presentation/settings_providers.dart';
+import 'package:rattha/features/settings/settings_providers.dart';
 import 'package:rattha/l10n/app_localizations.dart';
 import 'package:share_plus/share_plus.dart';
 

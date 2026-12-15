@@ -583,6 +583,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deckSettingsRetention => 'Target retention';
 
   @override
+  String deckRetentionPercent(int value) {
+    return '$value%';
+  }
+
+  @override
   String get cardEditTitle => 'Edit Card';
 
   @override
@@ -865,6 +870,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileCurrentStreak => 'Current streak';
+
+  @override
+  String get streakSemanticLabel => 'Streak';
+
+  @override
+  String streakSemanticDays(int count) {
+    return 'Streak: $count';
+  }
 
   @override
   String profileBestStreak(int days) {
@@ -1324,14 +1337,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Too many attempts. Try again in a few minutes.';
 
   @override
-  String get authErrorNetwork =>
-      'No connection. Check your internet and try again.';
+  String get authErrorNetwork => 'Check your internet connection.';
 
   @override
   String get authErrorRecentLogin => 'Please confirm it\'s you to continue.';
 
   @override
   String get authErrorUsernameTaken => 'That username is taken.';
+
+  @override
+  String get authErrorPermissionDenied =>
+      'The server rejected saving your profile.';
 
   @override
   String get authErrorInvalidUsername => 'That username is not valid.';
@@ -1343,7 +1359,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authErrorUnavailable => 'Sign-in is not available on this build.';
 
   @override
-  String get authErrorUnknown => 'Something went wrong. Try again.';
+  String get authErrorUnknown => 'Something went wrong.';
 
   @override
   String get leaderboardTitle => 'Leaderboard';
@@ -1429,7 +1445,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leaderboardErrorBody => 'Check your connection and try again.';
 
   @override
-  String get leaderboardOffline => 'You\'re offline — showing saved scores.';
+  String get leaderboardOffline =>
+      'Can\'t load the leaderboard offline. Reconnect and retry.';
 
   @override
   String get leaderboardRetry => 'Retry';

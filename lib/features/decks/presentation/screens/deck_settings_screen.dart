@@ -301,7 +301,10 @@ class _RetentionCardState extends State<_RetentionCard> {
                   ),
                 ),
               ),
-              RPill(label: '$_percent%', kind: RPillKind.due),
+              RPill(
+                label: l10n.deckRetentionPercent(_percent),
+                kind: RPillKind.due,
+              ),
             ],
           ),
           Slider(
@@ -311,16 +314,17 @@ class _RetentionCardState extends State<_RetentionCard> {
             divisions: 27,
             activeColor: colors.teal,
             inactiveColor: colors.line,
-            label: '$_percent%',
-            semanticFormatterCallback: (value) => '${value.round()}%',
+            label: l10n.deckRetentionPercent(_percent),
+            semanticFormatterCallback: (value) =>
+                l10n.deckRetentionPercent(value.round()),
             onChanged: (value) => setState(() => _percent = value.round()),
             onChangeEnd: (value) => widget.onChanged(value.round()),
           ),
           Row(
             children: [
-              Text('70%', style: _scaleStyle(colors)),
+              Text(l10n.deckRetentionPercent(70), style: _scaleStyle(colors)),
               const Spacer(),
-              Text('97%', style: _scaleStyle(colors)),
+              Text(l10n.deckRetentionPercent(97), style: _scaleStyle(colors)),
             ],
           ),
         ],

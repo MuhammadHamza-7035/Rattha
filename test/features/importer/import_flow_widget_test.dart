@@ -23,6 +23,7 @@ void main() {
     WidgetTester tester, {
     Set<String> existingNames = const {},
     String? source,
+    bool largeText = false,
   }) async {
     final database = AppDatabase(NativeDatabase.memory());
     addTearDown(database.close);
@@ -52,6 +53,13 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('en'),
+          builder: (context, child) => largeText
+              ? MediaQuery(
+                  data: MediaQuery.of(context)
+                      .copyWith(textScaler: const TextScaler.linear(1.3)),
+                  child: child!,
+                )
+              : child!,
           home: const ImportPreviewScreen(),
         ),
       ),
@@ -156,5 +164,13 @@ void main() {
     expect(find.text('3 cards added'), findsOneWidget);
     expect(find.text('2 sub-decks'), findsOneWidget);
     expect(find.text('1 dupe skipped'), findsOneWidget);
+  });
+
+  testWidgets('import preview does not overflow at 1.3 text scale', (
+    tester,
+  ) async {
+    await pumpPreview(tester, largeText: true);
+
+    expect(tester.takeException(), isNull);
   });
 }

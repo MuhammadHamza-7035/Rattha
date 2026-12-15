@@ -11,6 +11,7 @@ enum AuthFailureCode {
   network,
   requiresRecentLogin,
   usernameTaken,
+  permissionDenied,
   invalidUsername,
   profanity,
   cancelled,

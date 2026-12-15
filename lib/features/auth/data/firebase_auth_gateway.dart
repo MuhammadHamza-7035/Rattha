@@ -116,7 +116,7 @@ class FirebaseAuthGateway implements AuthGateway {
       final idToken = account.authentication.idToken;
       if (idToken == null || idToken.isEmpty) {
         throw const AuthFailure(
-          AuthFailureCode.unavailable,
+          AuthFailureCode.unknown,
           detail: 'Google did not return an idToken.',
         );
       }
@@ -133,7 +133,7 @@ class FirebaseAuthGateway implements AuthGateway {
     if (error.code == GoogleSignInExceptionCode.clientConfigurationError ||
         error.code == GoogleSignInExceptionCode.providerConfigurationError) {
       return AuthFailure(
-        AuthFailureCode.unavailable,
+        AuthFailureCode.unknown,
         detail: error.description ?? error.code.name,
       );
     }

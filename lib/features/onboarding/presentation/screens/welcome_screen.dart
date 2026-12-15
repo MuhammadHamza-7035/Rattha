@@ -8,8 +8,8 @@ import 'package:rattha/core/widgets/r_button.dart';
 import 'package:rattha/core/widgets/r_pill.dart';
 import 'package:rattha/features/auth/auth_providers.dart';
 import 'package:rattha/features/auth/domain/auth_failure.dart';
-import 'package:rattha/features/auth/presentation/auth_error_text.dart';
-import 'package:rattha/features/auth/presentation/auth_flow.dart';
+import 'package:rattha/features/auth/auth_error_text.dart';
+import 'package:rattha/features/auth/auth_flow.dart';
 import 'package:rattha/features/onboarding/presentation/providers/onboarding_providers.dart';
 import 'package:rattha/l10n/app_localizations.dart';
 

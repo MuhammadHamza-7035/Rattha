@@ -43,10 +43,10 @@ class _RChipState extends State<RChip> {
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(999),
-        border: Border(
+        border: BorderDirectional(
           top: BorderSide(color: borderColor, width: 2),
-          left: BorderSide(color: borderColor, width: 2),
-          right: BorderSide(color: borderColor, width: 2),
+          start: BorderSide(color: borderColor, width: 2),
+          end: BorderSide(color: borderColor, width: 2),
           bottom: BorderSide(color: borderColor, width: _pressed ? 2 : 4),
         ),
       ),
@@ -76,22 +76,17 @@ class _RChipState extends State<RChip> {
       selected: selected,
       enabled: enabled,
       label: widget.label,
-      child: SizedBox(
-        height: 48,
-        child: Center(
-          child: Opacity(
-            opacity: enabled ? 1 : 0.5,
-            child: Material(
-              type: MaterialType.transparency,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(999),
-                onTap: enabled ? () => widget.onSelected!(!selected) : null,
-                onHighlightChanged: enabled
-                    ? (highlighted) => setState(() => _pressed = highlighted)
-                    : null,
-                child: chip,
-              ),
-            ),
+      child: Opacity(
+        opacity: enabled ? 1 : 0.5,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(999),
+            onTap: enabled ? () => widget.onSelected!(!selected) : null,
+            onHighlightChanged: enabled
+                ? (highlighted) => setState(() => _pressed = highlighted)
+                : null,
+            child: SizedBox(height: 48, child: Center(child: chip)),
           ),
         ),
       ),

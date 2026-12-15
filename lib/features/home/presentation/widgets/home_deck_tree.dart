@@ -66,7 +66,7 @@ class _HomeDeckTreeState extends State<HomeDeckTree> {
       children: [
         if (hasChildren)
           SizedBox(
-            width: 36,
+            width: 48,
             height: 48,
             child: Semantics(
               button: true,

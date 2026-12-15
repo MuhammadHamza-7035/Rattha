@@ -41,10 +41,10 @@ class RBottomNav extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.circular(999),
-        border: Border(
+        border: BorderDirectional(
           top: BorderSide(color: colors.line, width: 2),
-          left: BorderSide(color: colors.line, width: 2),
-          right: BorderSide(color: colors.line, width: 2),
+          start: BorderSide(color: colors.line, width: 2),
+          end: BorderSide(color: colors.line, width: 2),
           bottom: BorderSide(color: colors.line, width: 4),
         ),
         boxShadow: [

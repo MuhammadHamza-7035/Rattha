@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:rattha/core/di/providers.dart'
+import 'package:rattha/di/providers.dart'
     show appDatabaseProvider, deckRepositoryProvider;
 import 'package:rattha/features/importer/data/drift_import_repository.dart';
 import 'package:rattha/features/importer/domain/import_use_cases.dart';

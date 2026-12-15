@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rattha/core/theme/ratt_tokens.dart';
+import 'package:rattha/l10n/app_localizations.dart';
 
 /// Fixed-orange streak flame with an optional day count.
 class StreakFlame extends StatelessWidget {
@@ -19,9 +20,13 @@ class StreakFlame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context);
+    final fallbackLabel = count == null
+        ? l10n.streakSemanticLabel
+        : l10n.streakSemanticDays(count!);
 
     return Semantics(
-      label: semanticLabel ?? (count == null ? 'Streak' : 'Streak: $count'),
+      label: semanticLabel ?? fallbackLabel,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

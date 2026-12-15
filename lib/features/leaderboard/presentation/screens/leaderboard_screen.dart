@@ -603,16 +603,16 @@ class _PodiumColumn extends StatelessWidget {
         decoration: BoxDecoration(
           color: first ? colors.amberSoft : colors.surface,
           borderRadius: BorderRadius.circular(18),
-          border: Border(
+          border: BorderDirectional(
             top: BorderSide(
               color: first ? colors.amber : colors.line,
               width: 2,
             ),
-            left: BorderSide(
+            start: BorderSide(
               color: first ? colors.amber : colors.line,
               width: 2,
             ),
-            right: BorderSide(
+            end: BorderSide(
               color: first ? colors.amber : colors.line,
               width: 2,
             ),
@@ -956,13 +956,13 @@ class _PreviewColumn extends StatelessWidget {
       decoration: BoxDecoration(
         color: first ? colors.amberSoft : colors.surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border(
+        border: BorderDirectional(
           top: BorderSide(color: first ? colors.amber : colors.line, width: 2),
-          left: BorderSide(color: first ? colors.amber : colors.line, width: 2),
-          right: BorderSide(
+          start: BorderSide(
             color: first ? colors.amber : colors.line,
             width: 2,
           ),
+          end: BorderSide(color: first ? colors.amber : colors.line, width: 2),
           bottom: BorderSide(
             color: first ? colors.amber : colors.line,
             width: 4,

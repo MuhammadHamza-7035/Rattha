@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rattha/core/database/app_database.dart';
-import 'package:rattha/core/di/providers.dart';
+import 'package:rattha/di/providers.dart';
 import 'package:rattha/core/router/routes.dart';
 import 'package:rattha/core/theme/app_theme.dart';
 import 'package:rattha/features/decks/data/decks_local_repository.dart';
@@ -81,6 +81,7 @@ void main() {
   Future<(ProviderContainer, Deck)> pumpStudy(
     WidgetTester tester, {
     required Future<Deck> Function() seed,
+    bool largeText = false,
   }) async {
     final deck = await seed();
     final container = ProviderContainer(
@@ -99,6 +100,13 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('en'),
+          builder: (context, child) => largeText
+              ? MediaQuery(
+                  data: MediaQuery.of(context)
+                      .copyWith(textScaler: const TextScaler.linear(1.3)),
+                  child: child!,
+                )
+              : child!,
           home: StudyScreen(deckId: deck.id),
         ),
       ),
@@ -344,5 +352,13 @@ void main() {
     expect(find.text('All caught up!'), findsOneWidget);
     expect(find.text('Study anyway'), findsOneWidget);
     expect(find.text('Back to Home'), findsOneWidget);
+  });
+
+  testWidgets('study screen does not overflow at 1.3 text scale', (
+    tester,
+  ) async {
+    await pumpStudy(tester, seed: seedTwoCards, largeText: true);
+
+    expect(tester.takeException(), isNull);
   });
 }

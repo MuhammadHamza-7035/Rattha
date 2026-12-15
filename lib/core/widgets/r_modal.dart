@@ -35,10 +35,10 @@ class RDialog extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.circular(26),
-        border: Border(
+        border: BorderDirectional(
           top: BorderSide(color: colors.line, width: 2),
-          left: BorderSide(color: colors.line, width: 2),
-          right: BorderSide(color: colors.line, width: 2),
+          start: BorderSide(color: colors.line, width: 2),
+          end: BorderSide(color: colors.line, width: 2),
           bottom: BorderSide(color: colors.line, width: 4),
         ),
         boxShadow: [
@@ -117,10 +117,10 @@ class RBottomSheet extends StatelessWidget {
         borderRadius: const BorderRadiusDirectional.vertical(
           top: Radius.circular(26),
         ),
-        border: Border(
+        border: BorderDirectional(
           top: BorderSide(color: colors.line, width: 2),
-          left: BorderSide(color: colors.line, width: 2),
-          right: BorderSide(color: colors.line, width: 2),
+          start: BorderSide(color: colors.line, width: 2),
+          end: BorderSide(color: colors.line, width: 2),
           bottom: BorderSide(color: colors.line, width: 4),
         ),
         boxShadow: [

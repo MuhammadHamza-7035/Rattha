@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:rattha/core/di/providers.dart';
+import 'package:rattha/di/providers.dart';
 import 'package:rattha/features/decks/domain/deck_domain.dart';
 import 'package:rattha/features/gamification/domain/gamification_repository.dart';
 import 'package:rattha/features/gamification/domain/streak.dart';
@@ -10,7 +10,7 @@ import 'package:rattha/features/gamification/gamification_providers.dart';
 import 'package:rattha/features/leaderboard/domain/leaderboard_models.dart';
 import 'package:rattha/features/leaderboard/leaderboard_providers.dart';
 import 'package:rattha/features/settings/domain/settings_repository.dart';
-import 'package:rattha/features/settings/presentation/settings_providers.dart';
+import 'package:rattha/features/settings/settings_providers.dart';
 import 'package:rattha/features/study/domain/scheduler.dart';
 import 'package:rattha/features/study/domain/session_rewards.dart';
 import 'package:rattha/features/study/domain/study_repository.dart' as study;
