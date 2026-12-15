@@ -69,4 +69,10 @@ abstract interface class GamificationRepository
     required DateTime startedAt,
     required DateTime at,
   });
+
+  /// One-time v2 badge-table reconcile.
+  ///
+  /// Recomputes every family from history, removes stale `badges_earned`
+  /// rows and stores the table version. Never shows pop-ups.
+  Future<void> reconcileBadgesIfNeeded();
 }

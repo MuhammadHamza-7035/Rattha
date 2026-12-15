@@ -11,13 +11,16 @@ enum BadgeTier { bronze, silver, gold, platinum, diamond }
 /// five variants per family.
 const badgeFamilyAssets = <String, String>{
   'streak': 'assets/svg/badge_streak.svg',
-  'decksCreated': 'assets/svg/badge_decksCreated.svg',
+  'cardsReviewed': 'assets/svg/badge_cardsReviewed.svg',
+  'cardsMastered': 'assets/svg/badge_xpEarned.svg',
   'goalsHit': 'assets/svg/badge_goalsHit.svg',
   'nightOwl': 'assets/svg/badge_nightOwl.svg',
-  'cardsReviewed': 'assets/svg/badge_cardsReviewed.svg',
-  'xpEarned': 'assets/svg/badge_xpEarned.svg',
-  'daysStudied': 'assets/svg/badge_daysStudied.svg',
   'earlyBird': 'assets/svg/badge_earlyBird.svg',
+  'decksStudied': 'assets/svg/badge_decksCreated.svg',
+  'timeInvested': 'assets/svg/badge_daysStudied.svg',
+  'perfectSessions': 'assets/svg/badge_xpEarned.svg',
+  'marathon': 'assets/svg/badge_streak.svg',
+  'retention': 'assets/svg/badge_cardsReviewed.svg',
 };
 
 /// Returns the medal asset for [familyId], or null when the family is unknown.

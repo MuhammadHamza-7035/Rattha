@@ -7,13 +7,16 @@ void main() {
   test('every badge family has a medal SVG under 3 KB', () {
     const families = <String>{
       'streak',
-      'decksCreated',
+      'cardsReviewed',
+      'cardsMastered',
       'goalsHit',
       'nightOwl',
-      'cardsReviewed',
-      'xpEarned',
-      'daysStudied',
       'earlyBird',
+      'decksStudied',
+      'timeInvested',
+      'perfectSessions',
+      'marathon',
+      'retention',
     };
 
     expect(badgeFamilyAssets.keys.toSet(), families);

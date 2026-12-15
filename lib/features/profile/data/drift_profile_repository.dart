@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:rattha/core/constants/local_storage_keys.dart';
 import 'package:rattha/core/database/app_database.dart';
+import 'package:rattha/features/gamification/domain/badge_metrics.dart';
 import 'package:rattha/features/gamification/domain/badges.dart';
 import 'package:rattha/features/gamification/domain/xp.dart';
 import 'package:rattha/features/profile/domain/profile_stats.dart';
@@ -135,31 +136,109 @@ class DriftProfileRepository implements ProfileRepository {
 
   Future<BadgeStats> _badgeValues() async {
     final logs = await _database.select(_database.reviewLogs).get();
-    final days = <String>{};
-    var nightOwl = 0;
-    var earlyBird = 0;
-    for (final log in logs) {
-      final local = log.reviewedAt.toLocal();
-      days.add(_dateKey(local));
-      if (local.hour >= 22 || local.hour < 4) nightOwl++;
-      if (local.hour >= 4 && local.hour < 6) earlyBird++;
-    }
-    final daily = await _database.select(_database.dailyStats).get();
+    final cards = await _database.select(_database.cards).get();
+    final notes = await _database.select(_database.notes).get();
     final decks = await _database.select(_database.decks).get();
+    final daily = await _database.select(_database.dailyStats).get();
     final streak = await (_database.select(
       _database.streakState,
     )..where((row) => row.id.equals('default'))).getSingleOrNull();
-    final xpEvents = await _database.select(_database.xpEvents).get();
-    return BadgeStats(
-      streakDays: streak?.currentStreak ?? 0,
-      decksCreated: decks.length,
-      goalsHit: daily.where((row) => row.goalHit).length,
-      nightOwlReviews: nightOwl,
-      cardsReviewed: logs.length,
-      totalXp: xpEvents.fold<int>(0, (sum, row) => sum + row.amount),
-      daysStudied: days.length,
-      earlyBirdReviews: earlyBird,
+    final rootDecks = _rootDeckByCardId(
+      cards: cards,
+      notes: notes,
+      decks: decks,
     );
+
+    return computeBadgeStats(
+      reviews: [
+        for (final log in logs)
+          () {
+            final previous = _parsePreviousState(log.prevState);
+            return BadgeReviewEntry(
+              cardId: log.cardId,
+              rating: log.rating,
+              reviewedAt: log.reviewedAt,
+              durationMs: log.durationMs,
+              previousState: previous.state,
+              previousInterval: previous.interval,
+              rootDeckId: rootDecks[log.cardId],
+            );
+          }(),
+      ],
+      cards: [
+        for (final card in cards)
+          BadgeCardEntry(
+            id: card.id,
+            state: card.state,
+            due: card.due,
+            lastReview: card.lastReview,
+          ),
+      ],
+      dailyStats: [
+        for (final row in daily)
+          BadgeDailyStatEntry(date: row.date, goalHit: row.goalHit),
+      ],
+      now: DateTime.now(),
+      storedBestStreak: streak?.bestStreak ?? 0,
+    );
+  }
+
+  Map<String, String> _rootDeckByCardId({
+    required List<CardRow> cards,
+    required List<NoteRow> notes,
+    required List<DeckRow> decks,
+  }) {
+    final deckById = {for (final deck in decks) deck.id: deck};
+    final rootByDeck = <String, String>{};
+    String rootFor(String deckId) {
+      final cached = rootByDeck[deckId];
+      if (cached != null) return cached;
+      var current = deckById[deckId];
+      final visited = <String>{};
+      while (current != null &&
+          current.parentId != null &&
+          visited.add(current.id)) {
+        final parent = deckById[current.parentId!];
+        if (parent == null) break;
+        current = parent;
+      }
+      final rootId = current?.id ?? deckId;
+      rootByDeck[deckId] = rootId;
+      return rootId;
+    }
+
+    final noteDeck = {for (final note in notes) note.id: note.deckId};
+    final result = <String, String>{};
+    for (final card in cards) {
+      final deckId = noteDeck[card.noteId];
+      if (deckId == null) continue;
+      result[card.id] = rootFor(deckId);
+    }
+    return result;
+  }
+
+  ({String state, Duration? interval}) _parsePreviousState(String encoded) {
+    try {
+      final json = jsonDecode(encoded);
+      if (json is Map<String, dynamic>) {
+        final state = json['state'] is String ? json['state'] as String : 'new';
+        final due = json['due'] is String
+            ? DateTime.tryParse(json['due'] as String)
+            : null;
+        final lastReview = json['lastReview'] is String
+            ? DateTime.tryParse(json['lastReview'] as String)
+            : null;
+        return (
+          state: state,
+          interval: due == null || lastReview == null
+              ? null
+              : due.difference(lastReview),
+        );
+      }
+    } on FormatException {
+      // Old or malformed snapshots fall back to a neutral state.
+    }
+    return (state: 'new', interval: null);
   }
 
   Future<Set<String>> _earnedBadgeIds() async {
@@ -202,12 +281,5 @@ class DriftProfileRepository implements ProfileRepository {
       return 'new';
     }
     return 'new';
-  }
-
-  String _dateKey(DateTime value) {
-    final local = value.toLocal();
-    return '${local.year.toString().padLeft(4, '0')}-'
-        '${local.month.toString().padLeft(2, '0')}-'
-        '${local.day.toString().padLeft(2, '0')}';
   }
 }

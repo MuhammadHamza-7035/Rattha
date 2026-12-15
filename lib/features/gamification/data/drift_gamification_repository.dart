@@ -1,11 +1,16 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
+import 'package:rattha/core/constants/local_storage_keys.dart';
 import 'package:rattha/core/database/app_database.dart';
+import 'package:rattha/features/gamification/domain/badge_metrics.dart';
 import 'package:rattha/features/gamification/domain/badges.dart';
 import 'package:rattha/features/gamification/domain/gamification_repository.dart';
 import 'package:rattha/features/gamification/domain/gamification_summary.dart';
 import 'package:rattha/features/gamification/domain/streak.dart' as sd;
 import 'package:rattha/features/gamification/domain/xp.dart';
 import 'package:rattha/features/settings/domain/settings_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Drift-backed gamification engine.
 ///
@@ -143,7 +148,7 @@ class DriftGamificationRepository implements GamificationRepository {
         goalAwarded = true;
       }
 
-      final stats = await _badgeStats();
+      final stats = await _badgeStats(at);
       final earned = await _earnedBadgeTiers();
       final awards = evaluateBadges(stats, earned: earned);
       for (final award in awards) {
@@ -170,6 +175,62 @@ class DriftGamificationRepository implements GamificationRepository {
         goalHit: goalAwarded,
       );
     });
+  }
+
+  @override
+  Future<void> reconcileBadgesIfNeeded() async {
+    final prefs = await SharedPreferences.getInstance();
+    final stored = prefs.getInt(LocalStorageKeys.badgesTableVersion) ?? 0;
+    if (stored >= badgesTableVersion) return;
+
+    final now = clock.now();
+    await _database.transaction(() async {
+      final stats = await _badgeStats(now);
+      final rows = await _database.select(_database.badgesEarned).get();
+      final kept = <BadgeFamily, BadgeTier>{};
+      for (final row in rows) {
+        final family = _familyByName(row.badgeId);
+        final tier = _tierByName(row.tier);
+        final threshold = family == null || tier == null
+            ? null
+            : thresholdFor(family, tier);
+        if (family == null ||
+            tier == null ||
+            threshold == null ||
+            stats.valueFor(family) < threshold) {
+          await (_database.delete(
+            _database.badgesEarned,
+          )..where((entry) => entry.id.equals(row.id))).go();
+          continue;
+        }
+        final current = kept[family];
+        if (current == null || tier.index > current.index) {
+          kept[family] = tier;
+        }
+      }
+
+      for (final spec in badgeFamilies) {
+        final reached = highestTierReached(
+          spec.family,
+          stats.valueFor(spec.family),
+        );
+        if (reached == null) continue;
+        final current = kept[spec.family];
+        if (current != null && current.index >= reached.index) continue;
+        await _database
+            .into(_database.badgesEarned)
+            .insertOnConflictUpdate(
+              BadgesEarnedCompanion.insert(
+                id: 'badge:${spec.family.name}:${reached.name}',
+                badgeId: spec.family.name,
+                tier: reached.name,
+                earnedAt: now,
+              ),
+            );
+      }
+    });
+
+    await prefs.setInt(LocalStorageKeys.badgesTableVersion, badgesTableVersion);
   }
 
   Future<int> _totalXp() async {
@@ -216,34 +277,85 @@ class DriftGamificationRepository implements GamificationRepository {
     )..where((row) => row.date.equals(dateKey))).getSingleOrNull();
   }
 
-  Future<BadgeStats> _badgeStats() async {
-    final reviews = await _database.select(_database.reviewLogs).get();
-    final days = <String>{};
-    var nightOwl = 0;
-    var earlyBird = 0;
-    for (final review in reviews) {
-      final local = review.reviewedAt.toLocal();
-      days.add(_dateKey(local));
-      if (local.hour >= 22 || local.hour < 4) nightOwl++;
-      if (local.hour >= 4 && local.hour < 6) earlyBird++;
+  Future<BadgeStats> _badgeStats(DateTime now) async {
+    final reviewRows = await _database.select(_database.reviewLogs).get();
+    final cardRows = await _database.select(_database.cards).get();
+    final noteRows = await _database.select(_database.notes).get();
+    final deckRows = await _database.select(_database.decks).get();
+    final dailyRows = await _database.select(_database.dailyStats).get();
+    final streak = await _loadStreak();
+    final rootDecks = _rootDeckByCardId(
+      cards: cardRows,
+      notes: noteRows,
+      decks: deckRows,
+    );
+
+    return computeBadgeStats(
+      reviews: [
+        for (final row in reviewRows)
+          () {
+            final previous = _parsePreviousState(row.prevState);
+            return BadgeReviewEntry(
+              cardId: row.cardId,
+              rating: row.rating,
+              reviewedAt: row.reviewedAt,
+              durationMs: row.durationMs,
+              previousState: previous.state,
+              previousInterval: previous.interval,
+              rootDeckId: rootDecks[row.cardId],
+            );
+          }(),
+      ],
+      cards: [
+        for (final row in cardRows)
+          BadgeCardEntry(
+            id: row.id,
+            state: row.state,
+            due: row.due,
+            lastReview: row.lastReview,
+          ),
+      ],
+      dailyStats: [
+        for (final row in dailyRows)
+          BadgeDailyStatEntry(date: row.date, goalHit: row.goalHit),
+      ],
+      now: now,
+      storedBestStreak: streak.bestStreak,
+    );
+  }
+
+  Map<String, String> _rootDeckByCardId({
+    required List<CardRow> cards,
+    required List<NoteRow> notes,
+    required List<DeckRow> decks,
+  }) {
+    final deckById = {for (final deck in decks) deck.id: deck};
+    final rootByDeck = <String, String>{};
+    String rootFor(String deckId) {
+      final cached = rootByDeck[deckId];
+      if (cached != null) return cached;
+      var current = deckById[deckId];
+      final visited = <String>{};
+      while (current != null &&
+          current.parentId != null &&
+          visited.add(current.id)) {
+        final parent = deckById[current.parentId!];
+        if (parent == null) break;
+        current = parent;
+      }
+      final rootId = current?.id ?? deckId;
+      rootByDeck[deckId] = rootId;
+      return rootId;
     }
 
-    final daily = await _database.select(_database.dailyStats).get();
-    final goalsHit = daily.where((row) => row.goalHit).length;
-    final decks = await _database.select(_database.decks).get();
-    final streak = await _loadStreak();
-    final totalXp = await _totalXp();
-
-    return BadgeStats(
-      streakDays: streak.currentStreak,
-      decksCreated: decks.length,
-      goalsHit: goalsHit,
-      nightOwlReviews: nightOwl,
-      cardsReviewed: reviews.length,
-      totalXp: totalXp,
-      daysStudied: days.length,
-      earlyBirdReviews: earlyBird,
-    );
+    final noteDeck = {for (final note in notes) note.id: note.deckId};
+    final result = <String, String>{};
+    for (final card in cards) {
+      final deckId = noteDeck[card.noteId];
+      if (deckId == null) continue;
+      result[card.id] = rootFor(deckId);
+    }
+    return result;
   }
 
   Future<Map<BadgeFamily, BadgeTier>> _earnedBadgeTiers() async {
@@ -273,6 +385,30 @@ class DriftGamificationRepository implements GamificationRepository {
       if (tier.name == name) return tier;
     }
     return null;
+  }
+
+  ({String state, Duration? interval}) _parsePreviousState(String encoded) {
+    try {
+      final json = jsonDecode(encoded);
+      if (json is Map<String, dynamic>) {
+        final state = json['state'] is String ? json['state'] as String : 'new';
+        final due = json['due'] is String
+            ? DateTime.tryParse(json['due'] as String)
+            : null;
+        final lastReview = json['lastReview'] is String
+            ? DateTime.tryParse(json['lastReview'] as String)
+            : null;
+        return (
+          state: state,
+          interval: due == null || lastReview == null
+              ? null
+              : due.difference(lastReview),
+        );
+      }
+    } on FormatException {
+      // Old or malformed snapshots fall back to a neutral state.
+    }
+    return (state: 'new', interval: null);
   }
 
   String _dateKey(DateTime value) {

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rattha/di/providers.dart';
 import 'package:rattha/features/auth/auth_providers.dart';
 import 'package:rattha/features/decks/domain/deck_domain.dart';
+import 'package:rattha/features/gamification/domain/gamification_repository.dart';
 import 'package:rattha/features/gamification/gamification_providers.dart';
 import 'package:rattha/features/onboarding/onboarding_providers.dart';
 
@@ -62,6 +63,9 @@ class HomeSummaryNotifier extends AsyncNotifier<HomeSummary> {
 
     final onboarding = ref.watch(onboardingRepositoryProvider);
     final gamification = ref.watch(gamificationSummaryRepositoryProvider);
+    if (gamification is GamificationRepository) {
+      await gamification.reconcileBadgesIfNeeded();
+    }
     final account = ref.watch(currentAuthAccountProvider);
     final profile = ref.watch(currentProfileProvider).value;
 

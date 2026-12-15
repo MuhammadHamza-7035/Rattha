@@ -54,4 +54,7 @@ class GamificationEngine {
       at: at,
     );
   }
+
+  Future<void> reconcileBadgesIfNeeded() =>
+      _repository.reconcileBadgesIfNeeded();
 }

@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rattha/core/constants/local_storage_keys.dart';
 import 'package:rattha/core/database/app_database.dart';
 import 'package:rattha/features/decks/data/decks_local_repository.dart';
 import 'package:rattha/features/decks/domain/deck_domain.dart';
@@ -13,6 +14,7 @@ import 'package:rattha/features/study/data/study_repository_impl.dart';
 import 'package:rattha/features/study/domain/scheduler.dart';
 import 'package:rattha/features/study/domain/study_repository.dart' as study;
 import 'package:rattha/features/study/domain/usecases/study_use_cases.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _FixedClock implements Clock {
   _FixedClock(this.value);
@@ -57,6 +59,7 @@ void main() {
   final now = DateTime(2026, 12, 12, 12);
 
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
     database = AppDatabase(NativeDatabase.memory());
     decks = DriftDeckRepository(database);
     cards = DriftCardRepository(database);
@@ -232,7 +235,7 @@ void main() {
   test('a badge is stored once and not returned again', () async {
     final deck = await decks.create('Badges');
     final card = await seedCard(deck.id);
-    for (var index = 0; index < 100; index++) {
+    for (var index = 0; index < 500; index++) {
       await database
           .into(database.reviewLogs)
           .insert(
@@ -258,7 +261,7 @@ void main() {
     final cardsBadge = first.newBadges
         .where((award) => award.family == BadgeFamily.cardsReviewed)
         .single;
-    expect(cardsBadge.tier, BadgeTier.silver);
+    expect(cardsBadge.tier, BadgeTier.bronze);
 
     final second = await gamification.finishSession(
       start: await gamification.snapshot(),
@@ -274,5 +277,119 @@ void main() {
     );
     final rows = await database.select(database.badgesEarned).get();
     expect(rows, hasLength(1));
+  });
+
+  test('importing 120 cards earns nothing', () async {
+    final deck = await decks.create('Imported');
+    for (var index = 0; index < 120; index++) {
+      await cards.addNote(
+        Note(
+          id: 'import-$index',
+          deckId: deck.id,
+          question: 'Question $index',
+          answer: 'Answer $index',
+          tags: const [],
+          reversed: false,
+          createdAt: now,
+          updatedAt: now,
+          contentHash: 'hash:$index',
+        ),
+      );
+    }
+
+    final result = await gamification.finishSession(
+      start: await gamification.snapshot(),
+      answeredCount: 0,
+      startedAt: now,
+      at: now,
+    );
+    expect(result.newBadges, isEmpty);
+    expect(await database.select(database.badgesEarned).get(), isEmpty);
+  });
+
+  test('undo removes the answer count', () async {
+    final deck = await decks.create('Bulk');
+    final card = await seedCard(deck.id, id: 'bulk-card');
+    for (var index = 0; index < 499; index++) {
+      await database
+          .into(database.reviewLogs)
+          .insert(
+            ReviewLogsCompanion.insert(
+              id: 'review-$index',
+              cardId: card.id,
+              rating: study.Rating.good.index,
+              reviewedAt: now.subtract(const Duration(seconds: 1)),
+              durationMs: 1000,
+              prevState: '{}',
+              xpGained: 0,
+            ),
+          );
+    }
+    final (event, _) = await answerGoodCard();
+    await gamification.recordAnswerXp(
+      reviewLogId: event.reviewLogId,
+      rating: XpRating.good,
+      firstViewOfNewCard: true,
+      at: now,
+    );
+    expect(await database.select(database.reviewLogs).get(), hasLength(500));
+
+    final restored = await UndoLastAnswer(studyRepository)(event.reviewLogId);
+    expect(restored, isNotNull);
+    expect(await database.select(database.reviewLogs).get(), hasLength(499));
+
+    final result = await gamification.finishSession(
+      start: await gamification.snapshot(),
+      answeredCount: 0,
+      startedAt: now,
+      at: now,
+    );
+    expect(
+      result.newBadges.where(
+        (award) => award.family == BadgeFamily.cardsReviewed,
+      ),
+      isEmpty,
+    );
+    expect(await database.select(database.badgesEarned).get(), isEmpty);
+  });
+
+  test('reconcile removes a stale Bronze and shows no pop-up', () async {
+    await database
+        .into(database.badgesEarned)
+        .insert(
+          BadgesEarnedCompanion.insert(
+            id: 'badge:streak:bronze',
+            badgeId: 'streak',
+            tier: 'bronze',
+            earnedAt: now,
+          ),
+        );
+    await database
+        .into(database.badgesEarned)
+        .insert(
+          BadgesEarnedCompanion.insert(
+            id: 'badge:decksCreated:bronze',
+            badgeId: 'decksCreated',
+            tier: 'bronze',
+            earnedAt: now,
+          ),
+        );
+
+    await gamification.reconcileBadgesIfNeeded();
+
+    expect(await database.select(database.badgesEarned).get(), isEmpty);
+    final prefs = await SharedPreferences.getInstance();
+    expect(
+      prefs.getInt(LocalStorageKeys.badgesTableVersion),
+      badgesTableVersion,
+    );
+
+    final result = await gamification.finishSession(
+      start: await gamification.snapshot(),
+      answeredCount: 0,
+      startedAt: now,
+      at: now,
+    );
+    expect(result.newBadges, isEmpty);
   });
 }

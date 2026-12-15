@@ -1414,8 +1414,14 @@ abstract class AppLocalizations {
   /// Badge family name.
   ///
   /// In en, this message translates to:
-  /// **'Decks Created'**
-  String get badgeFamilyDecksCreated;
+  /// **'Cards Reviewed'**
+  String get badgeFamilyCardsReviewed;
+
+  /// Badge family name.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards Mastered'**
+  String get badgeFamilyCardsMastered;
 
   /// Badge family name.
   ///
@@ -1432,26 +1438,38 @@ abstract class AppLocalizations {
   /// Badge family name.
   ///
   /// In en, this message translates to:
-  /// **'Cards Reviewed'**
-  String get badgeFamilyCardsReviewed;
-
-  /// Badge family name.
-  ///
-  /// In en, this message translates to:
-  /// **'XP Earned'**
-  String get badgeFamilyXpEarned;
-
-  /// Badge family name.
-  ///
-  /// In en, this message translates to:
-  /// **'Days Studied'**
-  String get badgeFamilyDaysStudied;
-
-  /// Badge family name.
-  ///
-  /// In en, this message translates to:
   /// **'Early Bird'**
   String get badgeFamilyEarlyBird;
+
+  /// Badge family name.
+  ///
+  /// In en, this message translates to:
+  /// **'Decks Studied'**
+  String get badgeFamilyDecksStudied;
+
+  /// Badge family name.
+  ///
+  /// In en, this message translates to:
+  /// **'Time Invested'**
+  String get badgeFamilyTimeInvested;
+
+  /// Badge family name.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect Sessions'**
+  String get badgeFamilyPerfectSessions;
+
+  /// Badge family name.
+  ///
+  /// In en, this message translates to:
+  /// **'Marathon'**
+  String get badgeFamilyMarathon;
+
+  /// Badge family name.
+  ///
+  /// In en, this message translates to:
+  /// **'Retention'**
+  String get badgeFamilyRetention;
 
   /// Badge tier name.
   ///

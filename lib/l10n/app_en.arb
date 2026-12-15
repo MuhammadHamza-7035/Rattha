@@ -1075,8 +1075,12 @@
   "@badgeFamilyStreak": {
     "description": "Badge family name."
   },
-  "badgeFamilyDecksCreated": "Decks Created",
-  "@badgeFamilyDecksCreated": {
+  "badgeFamilyCardsReviewed": "Cards Reviewed",
+  "@badgeFamilyCardsReviewed": {
+    "description": "Badge family name."
+  },
+  "badgeFamilyCardsMastered": "Cards Mastered",
+  "@badgeFamilyCardsMastered": {
     "description": "Badge family name."
   },
   "badgeFamilyGoalsHit": "Goals Hit",
@@ -1087,20 +1091,28 @@
   "@badgeFamilyNightOwl": {
     "description": "Badge family name."
   },
-  "badgeFamilyCardsReviewed": "Cards Reviewed",
-  "@badgeFamilyCardsReviewed": {
-    "description": "Badge family name."
-  },
-  "badgeFamilyXpEarned": "XP Earned",
-  "@badgeFamilyXpEarned": {
-    "description": "Badge family name."
-  },
-  "badgeFamilyDaysStudied": "Days Studied",
-  "@badgeFamilyDaysStudied": {
-    "description": "Badge family name."
-  },
   "badgeFamilyEarlyBird": "Early Bird",
   "@badgeFamilyEarlyBird": {
+    "description": "Badge family name."
+  },
+  "badgeFamilyDecksStudied": "Decks Studied",
+  "@badgeFamilyDecksStudied": {
+    "description": "Badge family name."
+  },
+  "badgeFamilyTimeInvested": "Time Invested",
+  "@badgeFamilyTimeInvested": {
+    "description": "Badge family name."
+  },
+  "badgeFamilyPerfectSessions": "Perfect Sessions",
+  "@badgeFamilyPerfectSessions": {
+    "description": "Badge family name."
+  },
+  "badgeFamilyMarathon": "Marathon",
+  "@badgeFamilyMarathon": {
+    "description": "Badge family name."
+  },
+  "badgeFamilyRetention": "Retention",
+  "@badgeFamilyRetention": {
     "description": "Badge family name."
   },
   "badgeTierBronze": "Bronze",

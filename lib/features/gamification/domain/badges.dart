@@ -4,22 +4,25 @@
 /// Bronze → Diamond. Badges are cosmetic only.
 library;
 
+/// Version of the badge threshold table stored in shared_preferences.
+const int badgesTableVersion = 2;
+
 /// Tier order is significant: a higher index is a higher tier.
 enum BadgeTier { bronze, silver, gold, platinum, diamond }
 
-/// All badge families in the v1 build.
-///
-/// Five come from product.md (streak, decks, goals, night owl, cards). The
-/// remaining three are [xpEarned], [daysStudied] and [earlyBird].
+/// All badge families in the v2 table (`docs/badges.md`).
 enum BadgeFamily {
   streak,
-  decksCreated,
+  cardsReviewed,
+  cardsMastered,
   goalsHit,
   nightOwl,
-  cardsReviewed,
-  xpEarned,
-  daysStudied,
   earlyBird,
+  decksStudied,
+  timeInvested,
+  perfectSessions,
+  marathon,
+  retention,
 }
 
 /// One tier threshold for a family.
@@ -40,129 +43,189 @@ class BadgeFamilySpec {
 
 /// The single source of truth for badge thresholds.
 ///
-/// Thresholds are deliberately chosen so a normal first session (one deck, one
-/// card, one review) does not unlock a badge immediately.
+/// Mirrors `docs/badges.md` exactly. Badges reward effort over time, never
+/// bulk actions; creation-count families are intentionally absent.
 const List<BadgeFamilySpec> badgeFamilies = [
   BadgeFamilySpec(
     family: BadgeFamily.streak,
     tiers: [
-      BadgeTierSpec(BadgeTier.bronze, 3),
-      BadgeTierSpec(BadgeTier.silver, 7),
-      BadgeTierSpec(BadgeTier.gold, 14),
-      BadgeTierSpec(BadgeTier.platinum, 30),
-      BadgeTierSpec(BadgeTier.diamond, 60),
+      BadgeTierSpec(BadgeTier.bronze, 7),
+      BadgeTierSpec(BadgeTier.silver, 30),
+      BadgeTierSpec(BadgeTier.gold, 100),
+      BadgeTierSpec(BadgeTier.platinum, 250),
+      BadgeTierSpec(BadgeTier.diamond, 500),
     ],
   ),
   BadgeFamilySpec(
-    family: BadgeFamily.decksCreated,
+    family: BadgeFamily.cardsReviewed,
     tiers: [
-      BadgeTierSpec(BadgeTier.bronze, 2),
-      BadgeTierSpec(BadgeTier.silver, 5),
-      BadgeTierSpec(BadgeTier.gold, 10),
-      BadgeTierSpec(BadgeTier.platinum, 25),
-      BadgeTierSpec(BadgeTier.diamond, 50),
+      BadgeTierSpec(BadgeTier.bronze, 500),
+      BadgeTierSpec(BadgeTier.silver, 2500),
+      BadgeTierSpec(BadgeTier.gold, 10000),
+      BadgeTierSpec(BadgeTier.platinum, 25000),
+      BadgeTierSpec(BadgeTier.diamond, 50000),
+    ],
+  ),
+  BadgeFamilySpec(
+    family: BadgeFamily.cardsMastered,
+    tiers: [
+      BadgeTierSpec(BadgeTier.bronze, 50),
+      BadgeTierSpec(BadgeTier.silver, 250),
+      BadgeTierSpec(BadgeTier.gold, 1000),
+      BadgeTierSpec(BadgeTier.platinum, 3000),
+      BadgeTierSpec(BadgeTier.diamond, 7500),
     ],
   ),
   BadgeFamilySpec(
     family: BadgeFamily.goalsHit,
     tiers: [
-      BadgeTierSpec(BadgeTier.bronze, 1),
-      BadgeTierSpec(BadgeTier.silver, 7),
-      BadgeTierSpec(BadgeTier.gold, 30),
-      BadgeTierSpec(BadgeTier.platinum, 100),
-      BadgeTierSpec(BadgeTier.diamond, 365),
+      BadgeTierSpec(BadgeTier.bronze, 10),
+      BadgeTierSpec(BadgeTier.silver, 50),
+      BadgeTierSpec(BadgeTier.gold, 150),
+      BadgeTierSpec(BadgeTier.platinum, 365),
+      BadgeTierSpec(BadgeTier.diamond, 700),
     ],
   ),
   BadgeFamilySpec(
     family: BadgeFamily.nightOwl,
     tiers: [
       BadgeTierSpec(BadgeTier.bronze, 5),
-      BadgeTierSpec(BadgeTier.silver, 15),
-      BadgeTierSpec(BadgeTier.gold, 50),
-      BadgeTierSpec(BadgeTier.platinum, 120),
+      BadgeTierSpec(BadgeTier.silver, 25),
+      BadgeTierSpec(BadgeTier.gold, 75),
+      BadgeTierSpec(BadgeTier.platinum, 150),
       BadgeTierSpec(BadgeTier.diamond, 300),
-    ],
-  ),
-  BadgeFamilySpec(
-    family: BadgeFamily.cardsReviewed,
-    tiers: [
-      BadgeTierSpec(BadgeTier.bronze, 10),
-      BadgeTierSpec(BadgeTier.silver, 100),
-      BadgeTierSpec(BadgeTier.gold, 500),
-      BadgeTierSpec(BadgeTier.platinum, 2000),
-      BadgeTierSpec(BadgeTier.diamond, 5000),
-    ],
-  ),
-  BadgeFamilySpec(
-    family: BadgeFamily.xpEarned,
-    tiers: [
-      BadgeTierSpec(BadgeTier.bronze, 500),
-      BadgeTierSpec(BadgeTier.silver, 2000),
-      BadgeTierSpec(BadgeTier.gold, 5000),
-      BadgeTierSpec(BadgeTier.platinum, 15000),
-      BadgeTierSpec(BadgeTier.diamond, 50000),
-    ],
-  ),
-  BadgeFamilySpec(
-    family: BadgeFamily.daysStudied,
-    tiers: [
-      BadgeTierSpec(BadgeTier.bronze, 2),
-      BadgeTierSpec(BadgeTier.silver, 7),
-      BadgeTierSpec(BadgeTier.gold, 14),
-      BadgeTierSpec(BadgeTier.platinum, 30),
-      BadgeTierSpec(BadgeTier.diamond, 100),
     ],
   ),
   BadgeFamilySpec(
     family: BadgeFamily.earlyBird,
     tiers: [
       BadgeTierSpec(BadgeTier.bronze, 5),
-      BadgeTierSpec(BadgeTier.silver, 20),
+      BadgeTierSpec(BadgeTier.silver, 25),
+      BadgeTierSpec(BadgeTier.gold, 75),
+      BadgeTierSpec(BadgeTier.platinum, 150),
+      BadgeTierSpec(BadgeTier.diamond, 300),
+    ],
+  ),
+  BadgeFamilySpec(
+    family: BadgeFamily.decksStudied,
+    tiers: [
+      BadgeTierSpec(BadgeTier.bronze, 2),
+      BadgeTierSpec(BadgeTier.silver, 5),
+      BadgeTierSpec(BadgeTier.gold, 10),
+      BadgeTierSpec(BadgeTier.platinum, 20),
+      BadgeTierSpec(BadgeTier.diamond, 40),
+    ],
+  ),
+  BadgeFamilySpec(
+    family: BadgeFamily.timeInvested,
+    tiers: [
+      BadgeTierSpec(BadgeTier.bronze, 5),
+      BadgeTierSpec(BadgeTier.silver, 25),
+      BadgeTierSpec(BadgeTier.gold, 100),
+      BadgeTierSpec(BadgeTier.platinum, 300),
+      BadgeTierSpec(BadgeTier.diamond, 750),
+    ],
+  ),
+  BadgeFamilySpec(
+    family: BadgeFamily.perfectSessions,
+    tiers: [
+      BadgeTierSpec(BadgeTier.bronze, 5),
+      BadgeTierSpec(BadgeTier.silver, 25),
+      BadgeTierSpec(BadgeTier.gold, 100),
+      BadgeTierSpec(BadgeTier.platinum, 250),
+      BadgeTierSpec(BadgeTier.diamond, 500),
+    ],
+  ),
+  BadgeFamilySpec(
+    family: BadgeFamily.marathon,
+    tiers: [
+      BadgeTierSpec(BadgeTier.bronze, 3),
+      BadgeTierSpec(BadgeTier.silver, 15),
       BadgeTierSpec(BadgeTier.gold, 50),
       BadgeTierSpec(BadgeTier.platinum, 120),
-      BadgeTierSpec(BadgeTier.diamond, 300),
+      BadgeTierSpec(BadgeTier.diamond, 250),
+    ],
+  ),
+  BadgeFamilySpec(
+    family: BadgeFamily.retention,
+    tiers: [
+      BadgeTierSpec(BadgeTier.bronze, 80),
+      BadgeTierSpec(BadgeTier.silver, 85),
+      BadgeTierSpec(BadgeTier.gold, 90),
+      BadgeTierSpec(BadgeTier.platinum, 92),
+      BadgeTierSpec(BadgeTier.diamond, 95),
     ],
   ),
 ];
 
-/// Snapshot of every counter the badge table uses.
+/// Returns the spec for [family] from the single const table.
+BadgeFamilySpec badgeFamilySpec(BadgeFamily family) {
+  for (final spec in badgeFamilies) {
+    if (spec.family == family) return spec;
+  }
+  throw StateError('Missing badge family spec: ${family.name}');
+}
+
+/// Highest tier reached by [value] in [family], or null when below Bronze.
+BadgeTier? highestTierReached(BadgeFamily family, int value) {
+  BadgeTier? reached;
+  for (final tier in badgeFamilySpec(family).tiers) {
+    if (value >= tier.threshold) reached = tier.tier;
+  }
+  return reached;
+}
+
+/// Threshold for [tier] in [family], or null when the tier is unknown.
+int? thresholdFor(BadgeFamily family, BadgeTier tier) {
+  for (final item in badgeFamilySpec(family).tiers) {
+    if (item.tier == tier) return item.threshold;
+  }
+  return null;
+}
+
+/// Snapshot of every metric the v2 badge table uses.
 class BadgeStats {
   const BadgeStats({
     this.streakDays = 0,
-    this.decksCreated = 0,
-    this.goalsHit = 0,
-    this.nightOwlReviews = 0,
     this.cardsReviewed = 0,
-    this.totalXp = 0,
-    this.daysStudied = 0,
-    this.earlyBirdReviews = 0,
+    this.cardsMastered = 0,
+    this.goalsHit = 0,
+    this.nightOwlDays = 0,
+    this.earlyBirdDays = 0,
+    this.decksStudied = 0,
+    this.studyHours = 0,
+    this.perfectSessions = 0,
+    this.marathonSessions = 0,
+    this.retentionPercent = 0,
   });
 
+  /// Best consecutive streak days, including freeze-covered days.
   final int streakDays;
-  final int decksCreated;
-  final int goalsHit;
-
-  /// Reviews between 22:00 and 03:59 local time.
-  final int nightOwlReviews;
-
   final int cardsReviewed;
-  final int totalXp;
+  final int cardsMastered;
+  final int goalsHit;
+  final int nightOwlDays;
+  final int earlyBirdDays;
+  final int decksStudied;
+  final int studyHours;
+  final int perfectSessions;
+  final int marathonSessions;
 
-  /// Distinct local calendar days with at least one review.
-  final int daysStudied;
-
-  /// Reviews between 04:00 and 05:59 local time.
-  final int earlyBirdReviews;
+  /// 30-day retention percentage, or 0 below the minimum review volume.
+  final int retentionPercent;
 
   int valueFor(BadgeFamily family) => switch (family) {
     BadgeFamily.streak => streakDays,
-    BadgeFamily.decksCreated => decksCreated,
-    BadgeFamily.goalsHit => goalsHit,
-    BadgeFamily.nightOwl => nightOwlReviews,
     BadgeFamily.cardsReviewed => cardsReviewed,
-    BadgeFamily.xpEarned => totalXp,
-    BadgeFamily.daysStudied => daysStudied,
-    BadgeFamily.earlyBird => earlyBirdReviews,
+    BadgeFamily.cardsMastered => cardsMastered,
+    BadgeFamily.goalsHit => goalsHit,
+    BadgeFamily.nightOwl => nightOwlDays,
+    BadgeFamily.earlyBird => earlyBirdDays,
+    BadgeFamily.decksStudied => decksStudied,
+    BadgeFamily.timeInvested => studyHours,
+    BadgeFamily.perfectSessions => perfectSessions,
+    BadgeFamily.marathon => marathonSessions,
+    BadgeFamily.retention => retentionPercent,
   };
 }
 
@@ -185,11 +248,10 @@ List<BadgeAward> evaluateBadges(
 }) {
   final awards = <BadgeAward>[];
   for (final family in badgeFamilies) {
-    final value = stats.valueFor(family.family);
-    BadgeTier? reached;
-    for (final tier in family.tiers) {
-      if (value >= tier.threshold) reached = tier.tier;
-    }
+    final reached = highestTierReached(
+      family.family,
+      stats.valueFor(family.family),
+    );
     if (reached == null) continue;
     final current = earned[family.family];
     if (current == null || reached.index > current.index) {

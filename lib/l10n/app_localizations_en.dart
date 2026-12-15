@@ -774,7 +774,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badgeFamilyStreak => 'Streak';
 
   @override
-  String get badgeFamilyDecksCreated => 'Decks Created';
+  String get badgeFamilyCardsReviewed => 'Cards Reviewed';
+
+  @override
+  String get badgeFamilyCardsMastered => 'Cards Mastered';
 
   @override
   String get badgeFamilyGoalsHit => 'Goals Hit';
@@ -783,16 +786,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badgeFamilyNightOwl => 'Night Owl';
 
   @override
-  String get badgeFamilyCardsReviewed => 'Cards Reviewed';
-
-  @override
-  String get badgeFamilyXpEarned => 'XP Earned';
-
-  @override
-  String get badgeFamilyDaysStudied => 'Days Studied';
-
-  @override
   String get badgeFamilyEarlyBird => 'Early Bird';
+
+  @override
+  String get badgeFamilyDecksStudied => 'Decks Studied';
+
+  @override
+  String get badgeFamilyTimeInvested => 'Time Invested';
+
+  @override
+  String get badgeFamilyPerfectSessions => 'Perfect Sessions';
+
+  @override
+  String get badgeFamilyMarathon => 'Marathon';
+
+  @override
+  String get badgeFamilyRetention => 'Retention';
 
   @override
   String get badgeTierBronze => 'Bronze';
