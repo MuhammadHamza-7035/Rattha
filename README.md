@@ -104,3 +104,4 @@ The first command measures Markdown parsing, duplicate checking, and committing 
 ## Draft legal documents
 
 See [`docs/privacy_policy.md`](docs/privacy_policy.md) and [`docs/terms.md`](docs/terms.md). Both are drafts, not legal advice, and must be reviewed before publication.
+Terms and Conditions have not been implemented yet
