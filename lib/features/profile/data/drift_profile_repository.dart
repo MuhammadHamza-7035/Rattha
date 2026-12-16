@@ -72,6 +72,9 @@ class DriftProfileRepository implements ProfileRepository {
   Future<ProfileStatsSnapshot> loadStats() async {
     final logs = await _database.select(_database.reviewLogs).get();
     final cards = await _database.select(_database.cards).get();
+    final notes = await _database.select(_database.notes).get();
+    final noteTags = {for (final note in notes) note.id: note.tags};
+    final cardNote = {for (final card in cards) card.id: card.noteId};
     return ProfileStatsSnapshot(
       reviews: [
         for (final log in logs)
@@ -79,6 +82,8 @@ class DriftProfileRepository implements ProfileRepository {
             reviewedAt: log.reviewedAt,
             rating: log.rating,
             previousState: _previousState(log.prevState),
+            cardId: log.cardId,
+            tagsText: noteTags[cardNote[log.cardId]] ?? '',
           ),
       ],
       cards: [

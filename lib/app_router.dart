@@ -147,10 +147,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: AppRouteNames.study,
         builder: (context, state) {
           final deck = state.uri.queryParameters['deck'];
+          final mode = state.uri.queryParameters['mode'];
+          final tag = mode == 'tag' ? state.uri.queryParameters['tag'] : null;
           return StudyScreen(
             deckId: deck == null || deck == 'all' ? null : deck,
+            tag: tag == null || tag.isEmpty ? null : tag,
             anyway: state.uri.queryParameters['anyway'] == 'true',
-            quick: state.uri.queryParameters['mode'] == 'quick',
+            quick: mode == 'quick',
           );
         },
       ),
@@ -171,8 +174,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: AppRouteNames.nothingDue,
         builder: (context, state) {
           final deck = state.uri.queryParameters['deck'];
+          final tag = state.uri.queryParameters['tag'];
           return NothingDueScreen(
             deckId: deck == null || deck == 'all' ? null : deck,
+            tag: tag == null || tag.isEmpty ? null : tag,
           );
         },
       ),

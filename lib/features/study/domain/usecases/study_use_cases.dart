@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:rattha/features/decks/domain/deck_domain.dart';
@@ -13,13 +14,15 @@ class BuildStudyQueue {
 
   Future<List<Card>> call({
     String? deckId,
+    String? tag,
     bool allDue = false,
     bool ignoreDue = false,
     DateTime? now,
   }) async {
     final currentTime = now ?? DateTime.now();
+    final normalizedTag = tag == null ? null : _normalizeTag(tag);
     final groups = await _repository.getQueueGroups(
-      deckId: allDue ? null : deckId,
+      deckId: allDue || normalizedTag != null ? null : deckId,
       now: currentTime,
     );
     final queue = <Card>[];
@@ -28,7 +31,9 @@ class BuildStudyQueue {
           .where(
             (entry) =>
                 !entry.card.suspended &&
-                (ignoreDue || !entry.card.due.isAfter(currentTime)),
+                (ignoreDue || !entry.card.due.isAfter(currentTime)) &&
+                (normalizedTag == null ||
+                    _parseTags(entry.tagsText).contains(normalizedTag)),
           )
           .toList();
       final reviews =
@@ -170,4 +175,32 @@ class SuspendCard {
 
   Future<void> call(String cardId, {bool suspended = true}) =>
       _repository.setSuspended(cardId, suspended: suspended);
+}
+
+String _normalizeTag(String value) => value.trim().toLowerCase();
+
+/// Splits the note's stored tag text and normalizes (lowercase, trim).
+List<String> _parseTags(String raw) {
+  final text = raw.trim();
+  if (text.isEmpty) return const [];
+  final values = <String>[];
+  if (text.startsWith('[')) {
+    try {
+      final decoded = jsonDecode(text);
+      if (decoded is List) {
+        for (final item in decoded) {
+          if (item is String) values.add(item);
+        }
+      }
+    } on FormatException {
+      values.addAll(text.split(','));
+    }
+  } else {
+    values.addAll(text.split(','));
+  }
+  return [
+    for (final value in values)
+      for (final piece in value.split(','))
+        if (piece.trim().isNotEmpty) piece.trim().toLowerCase(),
+  ];
 }

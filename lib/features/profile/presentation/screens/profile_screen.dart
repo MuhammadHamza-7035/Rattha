@@ -10,6 +10,7 @@ import 'package:rattha/core/router/routes.dart';
 import 'package:rattha/core/theme/ratt_tokens.dart';
 import 'package:rattha/core/widgets/badge_medal.dart';
 import 'package:rattha/core/widgets/r_avatar.dart';
+import 'package:rattha/core/widgets/r_button.dart';
 import 'package:rattha/core/widgets/r_card.dart';
 import 'package:rattha/core/widgets/r_pill.dart';
 import 'package:rattha/core/widgets/r_progress_bar.dart';
@@ -281,6 +282,7 @@ class _ProfileStatsScreenState extends ConsumerState<ProfileStatsScreen> {
               now: now,
             );
             final maturity = const BreakDownCardMaturity()(snapshot.cards);
+            final weakTags = const GetWeakTags()(snapshot.reviews, now: now);
             return SingleChildScrollView(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 24),
               child: Column(
@@ -444,6 +446,39 @@ class _ProfileStatsScreenState extends ConsumerState<ProfileStatsScreen> {
                         _MaturityBar(breakdown: maturity),
                         const SizedBox(height: 8),
                         _MaturityLegend(breakdown: maturity),
+                      ],
+                    ),
+                  ),
+                  RCard(
+                    margin: const EdgeInsetsDirectional.only(top: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          l10n.profileWeakTags,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        if (weakTags.isEmpty)
+                          Text(
+                            l10n.profileWeakTagsEmpty,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: context.colors.muted,
+                            ),
+                          )
+                        else
+                          for (
+                            var index = 0;
+                            index < weakTags.length;
+                            index++
+                          ) ...[
+                            if (index > 0) const SizedBox(height: 12),
+                            _WeakTagRow(tag: weakTags[index]),
+                          ],
                       ],
                     ),
                   ),
@@ -961,6 +996,79 @@ class _MaturityLegend extends StatelessWidget {
               ),
             ],
           ),
+      ],
+    );
+  }
+}
+
+class _WeakTagRow extends StatelessWidget {
+  const _WeakTagRow({required this.tag});
+
+  final WeakTag tag;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.colors;
+    final percent = l10n.profileRetentionPercent(tag.retentionPercent);
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      tag.tag,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    percent,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w900,
+                      color: colors.ink,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              RProgressBar(
+                value: tag.retention,
+                variant: RProgressVariant.amber,
+                semanticLabel: '${tag.tag} $percent',
+              ),
+              const SizedBox(height: 4),
+              Text(
+                l10n.profileWeakTagReviews(tag.reviews),
+                style: TextStyle(fontSize: 12, color: colors.muted),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 10),
+        Semantics(
+          button: true,
+          label: l10n.profileWeakTagStudySemantics(tag.tag),
+          child: RButton(
+            label: l10n.profileWeakTagStudy,
+            variant: RButtonVariant.secondary,
+            expand: false,
+            onPressed: () => context.pushNamed(
+              AppRouteNames.study,
+              queryParameters: {'mode': 'tag', 'tag': tag.tag},
+            ),
+          ),
+        ),
       ],
     );
   }

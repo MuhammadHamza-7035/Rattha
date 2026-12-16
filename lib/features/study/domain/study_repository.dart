@@ -2,10 +2,17 @@ import 'package:rattha/features/decks/domain/deck_domain.dart';
 
 /// One candidate card plus its owning deck in a selected study scope.
 class StudyCard {
-  const StudyCard({required this.card, required this.deckId});
+  const StudyCard({
+    required this.card,
+    required this.deckId,
+    this.tagsText = '',
+  });
 
   final Card card;
   final String deckId;
+
+  /// Raw tag text of the card's note (JSON or comma-separated).
+  final String tagsText;
 }
 
 /// Candidates and limits for one selected deck and all of its descendants.

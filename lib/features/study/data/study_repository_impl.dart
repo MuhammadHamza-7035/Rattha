@@ -29,6 +29,7 @@ class DriftStudyRepository implements study.StudyRepository {
           ];
     final noteRows = await _database.select(_database.notes).get();
     final noteDeck = {for (final note in noteRows) note.id: note.deckId};
+    final noteTags = {for (final note in noteRows) note.id: note.tags};
     final cardRows = await _database.select(_database.cards).get();
     final cardsByDeck = <String, List<study.StudyCard>>{};
     final cardDeckIds = <String, String>{};
@@ -38,7 +39,13 @@ class DriftStudyRepository implements study.StudyRepository {
       cardDeckIds[row.id] = owner;
       cardsByDeck
           .putIfAbsent(owner, () => [])
-          .add(study.StudyCard(card: _cardFromRow(row), deckId: owner));
+          .add(
+            study.StudyCard(
+              card: _cardFromRow(row),
+              deckId: owner,
+              tagsText: noteTags[row.noteId] ?? '',
+            ),
+          );
     }
 
     final logRows =

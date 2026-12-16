@@ -639,6 +639,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studyAllDecks => 'All decks';
 
   @override
+  String studyTagTitle(String tag) {
+    return 'Tag: $tag';
+  }
+
+  @override
   String studyCount(int current, int total) {
     return '$current / $total';
   }
@@ -1009,6 +1014,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileReviewsTooltip => 'Reviews on this day';
+
+  @override
+  String get profileWeakTags => 'Weak tags';
+
+  @override
+  String get profileWeakTagsEmpty => 'Review more cards to see weak tags';
+
+  @override
+  String profileWeakTagReviews(int count) {
+    return '$count reviews';
+  }
+
+  @override
+  String get profileWeakTagStudy => 'Study';
+
+  @override
+  String profileWeakTagStudySemantics(String tag) {
+    return 'Study $tag';
+  }
 
   @override
   String get settingsTitle => 'Settings';

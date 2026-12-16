@@ -307,6 +307,74 @@ void main() {
     expect(queue.first.noteId, 'limit-0');
   });
 
+  test('tag filter studies due cards with that tag across all decks', () async {
+    final first = await decks.create('First');
+    final second = await decks.create('Second');
+    final now = DateTime.now().add(const Duration(minutes: 1));
+
+    final firstGraphs = await cards.addNote(
+      _note(first.id, id: 'first-graphs', tags: const ['Graphs']),
+    );
+    await _setCardState(
+      database,
+      firstGraphs.id,
+      'review',
+      due: now.subtract(const Duration(hours: 4)),
+    );
+    final secondGraphs = await cards.addNote(
+      _note(second.id, id: 'second-graphs', tags: const ['  GRAPHS ']),
+    );
+    await _setCardState(
+      database,
+      secondGraphs.id,
+      'review',
+      due: now.subtract(const Duration(hours: 3)),
+    );
+    final futureGraphs = await cards.addNote(
+      _note(second.id, id: 'future-graphs', tags: const ['graphs']),
+    );
+    await _setCardState(
+      database,
+      futureGraphs.id,
+      'review',
+      due: now.add(const Duration(days: 2)),
+    );
+    final otherTag = await cards.addNote(
+      _note(second.id, id: 'other-tag', tags: const ['trees']),
+    );
+    await _setCardState(
+      database,
+      otherTag.id,
+      'review',
+      due: now.subtract(const Duration(hours: 5)),
+    );
+    final suspendedGraphs = await cards.addNote(
+      _note(first.id, id: 'suspended-graphs', tags: const ['graphs']),
+    );
+    await _setCardState(
+      database,
+      suspendedGraphs.id,
+      'review',
+      due: now.subtract(const Duration(hours: 6)),
+      suspended: true,
+    );
+
+    final queue = await BuildStudyQueue(studyRepository)(
+      tag: ' Graphs ',
+      now: now,
+    );
+
+    expect(queue.map((card) => card.noteId), ['first-graphs', 'second-graphs']);
+
+    final anyway = await BuildStudyQueue(studyRepository)(
+      tag: 'graphs',
+      ignoreDue: true,
+      now: now,
+    );
+    expect(anyway.map((card) => card.noteId), contains('future-graphs'));
+    expect(anyway.any((card) => card.noteId == 'other-tag'), isFalse);
+  });
+
   test('duration labels use compact units', () {
     expect(durationLabel(const Duration(seconds: 20)), '<1m');
     expect(durationLabel(const Duration(minutes: 10)), '10m');
@@ -340,14 +408,14 @@ Future<void> _setCardState(
   );
 }
 
-Note _note(String deckId, {required String id}) {
+Note _note(String deckId, {required String id, List<String> tags = const []}) {
   final now = DateTime.now();
   return Note(
     id: id,
     deckId: deckId,
     question: 'Question $id',
     answer: 'Answer $id',
-    tags: const [],
+    tags: tags,
     reversed: false,
     createdAt: now,
     updatedAt: now,

@@ -15,10 +15,13 @@ final _nextDueProvider = FutureProvider.autoDispose<DateTime?>((ref) {
 
 /// Screen 20 — cozy empty state when nothing is due.
 class NothingDueScreen extends ConsumerWidget {
-  const NothingDueScreen({super.key, this.deckId});
+  const NothingDueScreen({super.key, this.deckId, this.tag});
 
   /// Deck to study if the user taps "Study anyway"; `null` means all decks.
   final String? deckId;
+
+  /// Tag to study if the user taps "Study anyway"; `null` means no tag.
+  final String? tag;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -88,7 +91,12 @@ class NothingDueScreen extends ConsumerWidget {
                 variant: RButtonVariant.tonal,
                 onPressed: () => context.pushReplacementNamed(
                   AppRouteNames.study,
-                  queryParameters: {'deck': deckId ?? 'all', 'anyway': 'true'},
+                  queryParameters: {
+                    'deck': deckId ?? 'all',
+                    'anyway': 'true',
+                    if (tag != null) 'mode': 'tag',
+                    'tag': ?tag,
+                  },
                 ),
               ),
               const SizedBox(height: 10),

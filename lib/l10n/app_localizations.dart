@@ -1165,6 +1165,12 @@ abstract class AppLocalizations {
   /// **'All decks'**
   String get studyAllDecks;
 
+  /// Study top bar title while studying one tag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag: {tag}'**
+  String studyTagTitle(String tag);
+
   /// Progress counter in the study top bar.
   ///
   /// In en, this message translates to:
@@ -1824,6 +1830,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reviews on this day'**
   String get profileReviewsTooltip;
+
+  /// Heading of the weak tags card on Stats.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak tags'**
+  String get profileWeakTags;
+
+  /// Empty state of the weak tags card on Stats.
+  ///
+  /// In en, this message translates to:
+  /// **'Review more cards to see weak tags'**
+  String get profileWeakTagsEmpty;
+
+  /// Number of window answers for a weak tag.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} reviews'**
+  String profileWeakTagReviews(int count);
+
+  /// Starts a tag-filtered study session.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get profileWeakTagStudy;
+
+  /// Screen-reader label for a weak tag's Study button.
+  ///
+  /// In en, this message translates to:
+  /// **'Study {tag}'**
+  String profileWeakTagStudySemantics(String tag);
 
   /// No description provided for @settingsTitle.
   ///

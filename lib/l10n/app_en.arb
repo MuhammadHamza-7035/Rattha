@@ -867,6 +867,11 @@
   "@studyAllDecks": {
     "description": "Deck title in the study top bar when studying every deck."
   },
+  "studyTagTitle": "Tag: {tag}",
+  "@studyTagTitle": {
+    "description": "Study top bar title while studying one tag.",
+    "placeholders": { "tag": { "type": "String", "example": "graphs" } }
+  },
   "studyCount": "{current} / {total}",
   "@studyCount": {
     "description": "Progress counter in the study top bar.",
@@ -1309,6 +1314,28 @@
   "profileEmptyShowcase": "Earn a badge to pin it here.",
   "profileSignInAction": "Sign in",
   "profileReviewsTooltip": "Reviews on this day",
+  "profileWeakTags": "Weak tags",
+  "@profileWeakTags": {
+    "description": "Heading of the weak tags card on Stats."
+  },
+  "profileWeakTagsEmpty": "Review more cards to see weak tags",
+  "@profileWeakTagsEmpty": {
+    "description": "Empty state of the weak tags card on Stats."
+  },
+  "profileWeakTagReviews": "{count} reviews",
+  "@profileWeakTagReviews": {
+    "description": "Number of window answers for a weak tag.",
+    "placeholders": { "count": { "type": "int", "example": "24" } }
+  },
+  "profileWeakTagStudy": "Study",
+  "@profileWeakTagStudy": {
+    "description": "Starts a tag-filtered study session."
+  },
+  "profileWeakTagStudySemantics": "Study {tag}",
+  "@profileWeakTagStudySemantics": {
+    "description": "Screen-reader label for a weak tag's Study button.",
+    "placeholders": { "tag": { "type": "String", "example": "graphs" } }
+  },
   "settingsTitle": "Settings",
   "settingsStudySection": "Study",
   "settingsDailyGoal": "Daily goal",

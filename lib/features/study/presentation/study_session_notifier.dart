@@ -20,6 +20,7 @@ class StudySessionState {
     required List<Card> queue,
     this.deckId,
     this.deckName,
+    this.tag,
     this.index = 0,
     this.flipped = false,
     this.hintShown = false,
@@ -37,6 +38,7 @@ class StudySessionState {
   final List<Card> queue;
   final String? deckId;
   final String? deckName;
+  final String? tag;
   final int index;
   final bool flipped;
   final bool hintShown;
@@ -69,6 +71,7 @@ class StudySessionState {
     List<Card>? queue,
     String? deckId,
     String? deckName,
+    String? tag,
     int? index,
     bool? flipped,
     bool? hintShown,
@@ -85,6 +88,7 @@ class StudySessionState {
     queue: queue ?? this.queue,
     deckId: deckId ?? this.deckId,
     deckName: deckName ?? this.deckName,
+    tag: tag ?? this.tag,
     index: index ?? this.index,
     flipped: flipped ?? this.flipped,
     hintShown: hintShown ?? this.hintShown,
@@ -131,6 +135,7 @@ class StudySessionNotifier extends Notifier<StudySessionState> {
 
   Future<void> start({
     String? deckId,
+    String? tag,
     bool allDue = false,
     bool ignoreDue = false,
     bool quick = false,
@@ -139,10 +144,13 @@ class StudySessionNotifier extends Notifier<StudySessionState> {
         ? await ref.read(buildQuickQueueProvider)()
         : await ref.read(buildStudyQueueProvider)(
             deckId: deckId,
+            tag: tag,
             allDue: allDue,
             ignoreDue: ignoreDue,
           );
-    final deckName = await _resolveDeckName(deckId, allDue: allDue || quick);
+    final deckName = tag == null
+        ? await _resolveDeckName(deckId, allDue: allDue || quick)
+        : null;
     _reviewLogIds.clear();
     _streakEvents.clear();
     _sessionStart = null;
@@ -159,6 +167,7 @@ class StudySessionNotifier extends Notifier<StudySessionState> {
       queue: queue,
       deckId: deckId,
       deckName: deckName,
+      tag: tag,
       startedAt: DateTime.now(),
     );
     await _hydrateCurrent();

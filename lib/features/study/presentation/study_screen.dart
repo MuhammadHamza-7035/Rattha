@@ -27,12 +27,16 @@ class StudyScreen extends ConsumerStatefulWidget {
   const StudyScreen({
     super.key,
     this.deckId,
+    this.tag,
     this.anyway = false,
     this.quick = false,
   });
 
   /// Deck id to study, or `null` for every deck.
   final String? deckId;
+
+  /// Studies due cards carrying this tag across all decks.
+  final String? tag;
 
   /// Studies cards even when they are not due yet ("Study anyway").
   final bool anyway;
@@ -79,7 +83,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         .read(studySessionNotifierProvider.notifier)
         .start(
           deckId: widget.deckId,
-          allDue: widget.deckId == null,
+          tag: widget.tag,
+          allDue: widget.deckId == null || widget.tag != null,
           ignoreDue: widget.anyway,
           quick: widget.quick,
         );
@@ -88,7 +93,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     if (state.currentCard == null) {
       context.pushReplacementNamed(
         AppRouteNames.nothingDue,
-        queryParameters: {'deck': widget.deckId ?? 'all'},
+        queryParameters: {
+          'deck': widget.deckId ?? 'all',
+          if (widget.tag != null) 'tag': widget.tag!,
+        },
       );
       return;
     }
@@ -391,7 +399,11 @@ class _TopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final l10n = AppLocalizations.of(context);
-    final title = state.deckName ?? l10n.studyAllDecks;
+    final title =
+        state.deckName ??
+        (state.tag == null
+            ? l10n.studyAllDecks
+            : l10n.studyTagTitle(state.tag!));
 
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 16, 4),
