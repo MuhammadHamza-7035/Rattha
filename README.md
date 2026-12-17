@@ -8,6 +8,7 @@
 - Study locally with FSRS scheduling, review ratings, hints, undo, and answer formatting.
 - Organize decks and cards, set study preferences, and export/restore a local backup.
 - Earn local XP, levels, streaks, and badges.
+- Quick 5 minute Memory session.
 - Optional Firebase Authentication, profiles, friends, reports/blocks, and leaderboards.
 - Paper, Slate, Sepia, and System appearance options; bundled Nunito and JetBrains Mono fonts.
 
